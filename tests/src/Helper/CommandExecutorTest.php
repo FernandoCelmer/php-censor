@@ -6,10 +6,14 @@ namespace Tests\PHPCensor\Helper;
 
 use Exception;
 use Override;
+use PHPCensor\Exception\BuildTimeoutException;
 use PHPCensor\Helper\CommandExecutor;
 use PHPCensor\Logging\BuildLogger;
 use PHPUnit\Framework\TestCase;
 use Prophecy\PhpUnit\ProphecyTrait;
+
+use function exec;
+use function time;
 
 /**
  * @internal
@@ -92,5 +96,42 @@ class CommandExecutorTest extends TestCase
                 "start 123_X08\x08_X00\x00_Xa4\xa4_5432 end"
             )
         );
+    }
+
+    public function testCommandInsideTheDeadlineRunsNormally(): void
+    {
+        $this->testedExecutor->setDeadline(time() + 60, 60);
+
+        $this->assertTrue($this->testedExecutor->executeCommand(['echo "%s"', 'inside']));
+        $this->assertSame('inside', $this->testedExecutor->getLastOutput());
+    }
+
+    public function testDeadlineKillsTheProcessTree(): void
+    {
+        $this->testedExecutor->setDeadline(time() + 1, 1);
+        $started = time();
+
+        try {
+            $this->testedExecutor->executeCommand(['sh -c "sleep 47 & sleep 47; wait"']);
+            $this->fail('The command should have been stopped.');
+        } catch (BuildTimeoutException $exception) {
+            $this->assertSame('Build exceeded the maximum duration of 1 seconds and was stopped.', $exception->getMessage());
+        }
+
+        $this->assertLessThan(10, time() - $started);
+
+        $survivors = [];
+        exec('pgrep -f "sleep 47"', $survivors);
+
+        $this->assertSame([], $survivors);
+    }
+
+    public function testExpiredDeadlineRefusesNewCommands(): void
+    {
+        $this->testedExecutor->setDeadline(time() - 1, 5);
+
+        $this->expectException(BuildTimeoutException::class);
+
+        $this->testedExecutor->executeCommand(['echo "%s"', 'late']);
     }
 }

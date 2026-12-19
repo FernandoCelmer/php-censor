@@ -13,6 +13,9 @@ use PHPCensor\Store\BuildStore;
 use PHPCensor\Store\SecretStore;
 use PHPUnit\Framework\TestCase;
 
+use function end;
+use function sprintf;
+
 /**
  * @internal
  */
@@ -110,5 +113,71 @@ class BuildDBLogHandlerTest extends TestCase
 
         $this->assertCount(2, $savedLogs);
         $this->assertSame("First line\nSecond line\n", $savedLogs[1]);
+    }
+
+    private function record(string $message): LogRecord
+    {
+        return new LogRecord(
+            datetime: new DateTimeImmutable(),
+            channel: 'php-censor',
+            level: Level::Info,
+            message: $message,
+        );
+    }
+
+    public function testLogIsTruncatedWithAVisibleMarker(): void
+    {
+        $secretStore = $this->createStub(SecretStore::class);
+        $secretStore->method('getAll')->willReturn(['items' => [], 'count' => 0]);
+
+        $savedLogs = [];
+        $build = $this->createStub(Build::class);
+        $build->method('getLog')->willReturn('');
+        $build->method('getBuildPath')->willReturn('/tmp/build/');
+        $build->method('setLog')->willReturnCallback(static function (?string $log) use (&$savedLogs): bool {
+            $savedLogs[] = $log;
+
+            return true;
+        });
+
+        $buildStore = $this->createStub(BuildStore::class);
+        $buildStore->method('save')->willReturn($build);
+
+        $handler = new BuildDBLogHandler($secretStore, $buildStore, $build, Level::Debug, true, 20);
+        $handler->handle($this->record('0123456789'));
+        $handler->handle($this->record('abcdefghijklmnopqrstuvwxyz'));
+        $handler->handle($this->record('never stored'));
+        $handler->close();
+
+        $log = (string) end($savedLogs);
+
+        $this->assertStringStartsWith("0123456789\nabcdefghi\n", $log);
+        $this->assertStringContainsString(sprintf(BuildDBLogHandler::TRUNCATED_MARKER, 20), $log);
+        $this->assertStringNotContainsString('never stored', $log);
+    }
+
+    public function testLogInsideTheLimitIsUnchanged(): void
+    {
+        $secretStore = $this->createStub(SecretStore::class);
+        $secretStore->method('getAll')->willReturn(['items' => [], 'count' => 0]);
+
+        $savedLogs = [];
+        $build = $this->createStub(Build::class);
+        $build->method('getLog')->willReturn('');
+        $build->method('getBuildPath')->willReturn('/tmp/build/');
+        $build->method('setLog')->willReturnCallback(static function (?string $log) use (&$savedLogs): bool {
+            $savedLogs[] = $log;
+
+            return true;
+        });
+
+        $buildStore = $this->createStub(BuildStore::class);
+        $buildStore->method('save')->willReturn($build);
+
+        $handler = new BuildDBLogHandler($secretStore, $buildStore, $build, Level::Debug, true, 1024);
+        $handler->handle($this->record('First line'));
+        $handler->close();
+
+        $this->assertSame("First line\n", end($savedLogs));
     }
 }

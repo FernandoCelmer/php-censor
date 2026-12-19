@@ -6,6 +6,7 @@ namespace PHPCensor\Helper;
 
 use Override;
 use PHPCensor\Common\Exception\RuntimeException;
+use PHPCensor\Exception\BuildTimeoutException;
 use PHPCensor\Logging\BuildLogger;
 use Symfony\Component\Process\Process;
 
@@ -33,7 +34,9 @@ use function shell_exec;
 use function sleep;
 use function sprintf;
 use function str_contains;
+use function time;
 use function trim;
+use function usleep;
 
 /**
  * Handles running system commands with variables.
@@ -74,6 +77,10 @@ class CommandExecutor implements CommandExecutorInterface
     /**
      * Environment variables that should not be inherited.
      */
+    private ?int $deadline = null;
+
+    private ?int $maxDuration = null;
+
     private static array $blacklistEnvVars = [
         'PHP_SELF',
         'SCRIPT_NAME',
@@ -150,8 +157,9 @@ class CommandExecutor implements CommandExecutorInterface
             $status = 0;
         } else {
             $process->setIdleTimeout(600);
+            $this->assertWithinDeadline();
             $process->start(null, $env);
-            $status = $process->wait();
+            $status = $this->waitForProcess($process);
         }
 
         $lastOutput = $this->replaceIllegalCharacters($process->getOutput());
@@ -178,6 +186,67 @@ class CommandExecutor implements CommandExecutorInterface
         $this->logger->logDebug('Execution status: ' . $status);
 
         return $isSuccess;
+    }
+
+    /**
+     * Kills any command still running at the given timestamp; null removes the limit.
+     */
+    public function setDeadline(?int $deadline, ?int $maxDuration = null): void
+    {
+        $this->deadline = $deadline;
+        $this->maxDuration = $maxDuration;
+    }
+
+    private function assertWithinDeadline(): void
+    {
+        if (null !== $this->deadline && time() >= $this->deadline) {
+            throw new BuildTimeoutException($this->timeoutMessage());
+        }
+    }
+
+    private function timeoutMessage(): string
+    {
+        return sprintf('Build exceeded the maximum duration of %d seconds and was stopped.', (int) $this->maxDuration);
+    }
+
+    private function waitForProcess(Process $process): int
+    {
+        if (null === $this->deadline) {
+            return $process->wait();
+        }
+
+        $pid = (int) $process->getPid();
+
+        while ($process->isRunning()) {
+            $process->checkTimeout();
+
+            if (time() >= $this->deadline) {
+                $this->killProcessTree($pid);
+                $process->stop(0);
+
+                throw new BuildTimeoutException($this->timeoutMessage());
+            }
+
+            usleep(100000);
+        }
+
+        return (int) $process->getExitCode();
+    }
+
+    private function killProcessTree(int $pid): void
+    {
+        if ($pid <= 0) {
+            return;
+        }
+
+        $children = [];
+        exec(sprintf('pgrep -P %d 2>/dev/null', $pid), $children);
+
+        foreach ($children as $child) {
+            $this->killProcessTree((int) $child);
+        }
+
+        exec(sprintf('kill -KILL %d 2>/dev/null', $pid));
     }
 
     /**
