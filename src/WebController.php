@@ -9,8 +9,10 @@ use PHPCensor\Common\Application\ConfigurationInterface;
 use PHPCensor\Exception\HttpException;
 use PHPCensor\Exception\HttpException\ForbiddenException;
 use PHPCensor\Model\User;
+use PHPCensor\Security\ClientIpResolver;
 use PHPCensor\Security\CsrfTokenManager;
 use PHPCensor\Security\RequirePost;
+use PHPCensor\Service\AuditLog;
 use PHPCensor\Store\UserStore;
 use ReflectionMethod;
 use Symfony\Component\HttpFoundation\Request;
@@ -210,5 +212,15 @@ abstract class WebController extends Controller
         $userStore = $this->storeRegistry->get('User');
 
         return $userStore->getById((int) $sessionUserId);
+    }
+
+    protected function auditLog(): AuditLog
+    {
+        return new AuditLog($this->storeRegistry)->withRequest($this->request, ClientIpResolver::fromConfiguration($this->configuration));
+    }
+
+    protected function audit(string $event, ?int $projectId = null, array $detail = [], string $result = AuditLog::RESULT_SUCCESS, ?User $user = null): void
+    {
+        $this->auditLog()->record($event, $result, $user ?? $this->getUser(), $projectId, $detail);
     }
 }

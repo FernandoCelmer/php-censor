@@ -24,6 +24,7 @@ use PHPCensor\Security\Authentication\Service;
 use PHPCensor\Security\ClientIpResolver;
 use PHPCensor\Security\LoginThrottle\LoginThrottle;
 use PHPCensor\Security\SessionPolicy;
+use PHPCensor\Service\AuditLog;
 use PHPCensor\Store\LoginAttemptStore;
 use PHPCensor\Store\UserStore;
 use PHPCensor\WebController;
@@ -184,6 +185,7 @@ class SessionController extends WebController
             }
 
             if ($isLoginFailure) {
+                $this->audit(AuditLog::AUTH_LOGIN_FAILED, null, ['login' => $email], AuditLog::RESULT_FAILURE, null);
                 $this->retryAfter = $this->loginThrottle()->recordFailure($email, $clientIp);
 
                 if ($this->retryAfter > 0) {
@@ -357,6 +359,12 @@ class SessionController extends WebController
      */
     public function logout(): Response
     {
+        $user = $this->getUser();
+
+        if (null !== $user) {
+            $this->audit(AuditLog::AUTH_LOGOUT, null, [], AuditLog::RESULT_SUCCESS, $user);
+        }
+
         // Empty the session and give it a new id.
         $this->session->invalidate();
 
@@ -459,6 +467,7 @@ class SessionController extends WebController
         $this->csrfTokenManager->rotateToken();
         $this->session->set('php-censor-user-id', $user->getId());
         $this->sessionPolicy()->start($this->session);
+        $this->audit(AuditLog::AUTH_LOGIN, null, [], AuditLog::RESULT_SUCCESS, $user);
     }
 
     /**

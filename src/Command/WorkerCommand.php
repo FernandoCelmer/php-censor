@@ -13,6 +13,7 @@ use PHPCensor\Common\Application\ConfigurationInterface;
 use PHPCensor\Common\Exception\InvalidArgumentException;
 use PHPCensor\Common\Exception\RuntimeException;
 use PHPCensor\DatabaseManager;
+use PHPCensor\Service\AuditLog;
 use PHPCensor\Service\BuildService;
 use PHPCensor\StoreRegistry;
 use PHPCensor\Worker\BuildWorker;
@@ -102,6 +103,18 @@ class WorkerCommand extends Command
         return false;
     }
 
+    public function recordRegistration(string $queue, bool $periodicalWork): void
+    {
+        new AuditLog($this->storeRegistry)->record(
+            AuditLog::WORKER_REGISTERED,
+            AuditLog::RESULT_SUCCESS,
+            null,
+            null,
+            ['host' => (string) gethostname(), 'queue' => $queue, 'periodical_work' => $periodicalWork],
+            AuditLog::ACTOR_CONSOLE
+        );
+    }
+
     /**
      * @throws Exception
      */
@@ -132,6 +145,7 @@ class WorkerCommand extends Command
             $periodicalWork
         );
 
+        $this->recordRegistration((string) $config['name'], $periodicalWork);
         $worker->startWorker();
 
         return 0;

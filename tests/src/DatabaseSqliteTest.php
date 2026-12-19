@@ -95,12 +95,12 @@ class DatabaseSqliteTest extends TestCase
         $pdo = $databaseManager->getConnection('write')->getPdo();
         $tables = $pdo->query("SELECT name FROM sqlite_master WHERE type = 'table'")->fetchAll(PDO::FETCH_COLUMN);
 
-        foreach (['users', 'projects', 'builds', 'build_metas', 'build_errors', 'secrets', 'webhook_requests', 'user_identities', 'login_attempts'] as $table) {
+        foreach (['users', 'projects', 'builds', 'build_metas', 'build_errors', 'secrets', 'webhook_requests', 'user_identities', 'login_attempts', 'audit_log'] as $table) {
             $this->assertContains($table, $tables);
         }
 
         $this->assertSame(
-            8,
+            9,
             (int) $pdo->query('SELECT COUNT(*) FROM migrations')->fetchColumn()
         );
     }

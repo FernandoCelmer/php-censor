@@ -16,6 +16,7 @@ use PHPCensor\Helper\Lang;
 use PHPCensor\Model\User;
 use PHPCensor\Security\Authentication\Service;
 use PHPCensor\Security\RequirePost;
+use PHPCensor\Service\AuditLog;
 use PHPCensor\Service\UserService;
 use PHPCensor\Store\UserIdentityStore;
 use PHPCensor\Store\UserStore;
@@ -246,7 +247,7 @@ class UserController extends WebController
         $password = $this->getParam('password', null);
         $isAdmin = (bool) $this->getParam('is_admin', 0);
 
-        $this->userService->createUser(
+        $created = $this->userService->createUser(
             $name,
             $email,
             'internal',
@@ -254,6 +255,10 @@ class UserController extends WebController
             $password,
             $isAdmin
         );
+
+        if ($isAdmin) {
+            $this->audit(AuditLog::PERMISSION_CHANGED, null, ['user_id' => $created->getId(), 'is_admin' => true]);
+        }
 
         return new RedirectResponse(APP_URL . 'user');
     }
@@ -309,7 +314,9 @@ class UserController extends WebController
         $password = $locked ? null : $this->getParam('password', null);
 
         // Only admins can promote/demote users.
-        $isAdmin = $user->getIsAdmin();
+        $wasAdmin = (bool) $user->getIsAdmin();
+        $isAdmin = $wasAdmin;
+
         if ($currentUser->getIsAdmin()) {
             $isAdmin = (bool) $this->getParam('is_admin', 0);
         }
@@ -324,6 +331,10 @@ class UserController extends WebController
             $user->getLanguage(),
             $user->getPerPage(),
         );
+
+        if ($wasAdmin !== $isAdmin) {
+            $this->audit(AuditLog::PERMISSION_CHANGED, null, ['user_id' => $user->getId(), 'is_admin' => $isAdmin]);
+        }
 
         return new RedirectResponse(APP_URL . 'user');
     }

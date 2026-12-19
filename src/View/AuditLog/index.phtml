@@ -1,0 +1,77 @@
+<?php
+
+use JasonGrimes\Paginator;
+use PHPCensor\Helper\Lang;
+
+/**
+ * @var array     $entries
+ * @var int       $total
+ * @var array     $filters
+ * @var string[]  $events
+ * @var Paginator $paginator
+ */
+
+?>
+<form class="ap-toolbar" method="get" action="<?= APP_URL; ?>audit-log">
+    <select name="event" class="form-control" aria-label="<?= $this->e(Lang::get('audit_event')); ?>">
+        <option value=""><?= Lang::get('audit_all_events'); ?></option>
+        <?php foreach ($events as $event): ?>
+            <option value="<?= $this->e($event); ?>"<?= $filters['event'] === $event ? ' selected' : ''; ?>><?= $this->e($event); ?></option>
+        <?php endforeach; ?>
+    </select>
+    <select name="result" class="form-control" aria-label="<?= $this->e(Lang::get('audit_result')); ?>">
+        <option value=""><?= Lang::get('audit_all_results'); ?></option>
+        <?php foreach (['success', 'failure'] as $result): ?>
+            <option value="<?= $result; ?>"<?= $filters['result'] === $result ? ' selected' : ''; ?>><?= $result; ?></option>
+        <?php endforeach; ?>
+    </select>
+    <input type="number" min="1" name="project_id" class="form-control" placeholder="<?= $this->e(Lang::get('audit_project')); ?>" value="<?= $this->e((string) $filters['project_id']); ?>">
+    <input type="text" name="actor" class="form-control" placeholder="<?= $this->e(Lang::get('audit_actor')); ?>" value="<?= $this->e($filters['actor']); ?>">
+    <button type="submit" class="btn btn-default"><?= Lang::get('audit_filter'); ?></button>
+</form>
+
+<div class="box">
+    <div class="ap-table-scroll">
+    <table class="table table-hover ap-table-stack">
+        <thead>
+        <tr>
+            <th><?= Lang::get('audit_date'); ?></th>
+            <th><?= Lang::get('audit_event'); ?></th>
+            <th><?= Lang::get('audit_result'); ?></th>
+            <th><?= Lang::get('audit_actor'); ?></th>
+            <th><?= Lang::get('audit_project'); ?></th>
+            <th><?= Lang::get('audit_ip'); ?></th>
+            <th><?= Lang::get('audit_request_id'); ?></th>
+            <th><?= Lang::get('audit_detail'); ?></th>
+        </tr>
+        </thead>
+        <tbody>
+            <?php if (empty($entries)): ?>
+                <tr class="ap-empty-row">
+                    <td colspan="8">
+                        <div class="ap-empty">
+                            <p class="ap-empty-title"><?= Lang::get('audit_none'); ?></p>
+                        </div>
+                    </td>
+                </tr>
+            <?php endif; ?>
+            <?php foreach ($entries as $entry): ?>
+            <tr>
+                <td data-label="<?= Lang::get('audit_date'); ?>"><?= $this->e((string) $entry['create_date']); ?></td>
+                <td data-label="<?= Lang::get('audit_event'); ?>"><?= $this->e((string) $entry['event']); ?></td>
+                <td data-label="<?= Lang::get('audit_result'); ?>"><?= $this->e((string) $entry['result']); ?></td>
+                <td data-label="<?= Lang::get('audit_actor'); ?>"><?= $this->e((string) $entry['actor']); ?></td>
+                <td data-label="<?= Lang::get('audit_project'); ?>"><?= $this->e((string) $entry['project_id']); ?></td>
+                <td data-label="<?= Lang::get('audit_ip'); ?>"><?= $this->e((string) $entry['ip']); ?></td>
+                <td data-label="<?= Lang::get('audit_request_id'); ?>"><?= $this->e((string) $entry['request_id']); ?></td>
+                <td data-label="<?= Lang::get('audit_detail'); ?>"><code><?= $this->e((string) $entry['detail']); ?></code></td>
+            </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+    </div>
+</div>
+
+<?php if ($total > count($entries)): ?>
+    <?= $this->partial('pagination', ['paginator' => $paginator]); ?>
+<?php endif; ?>

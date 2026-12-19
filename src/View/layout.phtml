@@ -134,7 +134,7 @@ $railItem = function (string $path, string $icon, string $label, string $short, 
                 <?php if ($user->getIsAdmin()): ?>
                     <div class="ap-rail-group" role="group" aria-label="<?= $this->e(Lang::get('admin_options')); ?>">
                         <div class="ap-rail-label"><?= Lang::get('admin_options'); ?></div>
-                        <?php foreach ([['project/add', 'plus', 'add_project', 'nav_short_add'], ['group', 'layers', 'project_groups', 'nav_short_groups'], ['secret', 'key-round', 'secrets', 'secrets'], ['user', 'users', 'manage_users', 'nav_short_users']] as [$path, $icon, $label, $short]): ?>
+                        <?php foreach ([['project/add', 'plus', 'add_project', 'nav_short_add'], ['group', 'layers', 'project_groups', 'nav_short_groups'], ['secret', 'key-round', 'secrets', 'secrets'], ['audit-log', 'activity', 'audit_log', 'nav_short_audit'], ['user', 'users', 'manage_users', 'nav_short_users']] as [$path, $icon, $label, $short]): ?>
                             <?php $railItem($path, $icon, $label, $short, $isCurrent($path)); ?>
                         <?php endforeach; ?>
                     </div>

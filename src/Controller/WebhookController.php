@@ -22,7 +22,9 @@ use PHPCensor\Model\Build\BitbucketServerBuild;
 use PHPCensor\Model\Build\GithubBuild;
 use PHPCensor\Model\Project;
 use PHPCensor\Model\WebhookRequest;
+use PHPCensor\Security\ClientIpResolver;
 use PHPCensor\Security\WebhookVerifier;
+use PHPCensor\Service\AuditLog;
 use PHPCensor\Service\BuildService;
 use PHPCensor\Store\BuildStore;
 use PHPCensor\Store\EnvironmentStore;
@@ -232,6 +234,7 @@ class WebhookController extends Controller
                         null,
                         $extra
                     );
+                    $this->auditBuild($build);
 
                     $createdBuilds[] = [
                         'id' => $build->getID(),
@@ -286,6 +289,7 @@ class WebhookController extends Controller
                             null,
                             $extra
                         );
+                        $this->auditBuild($build);
 
                         $createdBuilds[] = [
                             'id' => $build->getID(),
@@ -337,6 +341,7 @@ class WebhookController extends Controller
                 null,
                 $extra
             );
+            $this->auditBuild($build);
 
             return ['status' => 'ok', 'buildID' => $build->getID()];
         }
@@ -1215,7 +1220,7 @@ class WebhookController extends Controller
         $envsUpdated = array_unique($envsUpdated);
         if (!empty($envsUpdated)) {
             foreach ($envsUpdated as $environmentId) {
-                $this->buildService->createBuild(
+                $build = $this->buildService->createBuild(
                     $project,
                     $environmentId,
                     '',
@@ -1225,11 +1230,20 @@ class WebhookController extends Controller
                     null,
                     Build::SOURCE_WEBHOOK_PUSH,
                 );
+                $this->auditBuild($build);
             }
 
             return ['status' => 'ok', 'message' => 'Branch environments updated ' . implode(', ', $envsUpdated)];
         }
 
         return ['status' => 'ignored', 'message' => 'Branch environments not changed'];
+    }
+
+    private function auditBuild(Build $build): void
+    {
+        new AuditLog($this->storeRegistry)
+            ->withRequest($this->request, ClientIpResolver::fromConfiguration($this->configuration))
+            ->record(AuditLog::BUILD_TRIGGERED, AuditLog::RESULT_SUCCESS, null, $build->getProjectId(), ['build_id' => $build->getId(), 'source' => $build->getSource()], AuditLog::ACTOR_WEBHOOK)
+        ;
     }
 }
