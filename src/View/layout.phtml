@@ -26,13 +26,16 @@ $initials = \strtoupper(\implode('', \array_map(static fn (string $part): string
 <head>
     <meta charset="UTF-8">
     <title><?= $this->e($title); ?><?= (!empty($subtitle) ? ' - ' . $this->e($subtitle) : ''); ?></title>
-    <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="<?= $this->e($csrfToken ?? ''); ?>">
 
     <link rel="icon" type="image/svg+xml" href="<?= APP_URL; ?>assets/img/icon.svg">
 
     <link rel="icon" type="image/png" sizes="64x64" href="<?= APP_URL; ?>assets/img/icon.png">
 
+
+    <link rel="icon" type="image/svg+xml" href="<?= APP_URL; ?>assets/img/icon.svg">
+    <link rel="icon" type="image/png" sizes="64x64" href="<?= APP_URL; ?>assets/img/icon.png">
 
     <script src="<?= APP_URL; ?>assets/js/theme.js"></script>
 
