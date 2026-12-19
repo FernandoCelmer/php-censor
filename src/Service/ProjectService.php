@@ -6,6 +6,7 @@ namespace PHPCensor\Service;
 
 use DateTime;
 use PHPCensor\Model\Project;
+use PHPCensor\Security\WebhookVerifier;
 use PHPCensor\Store\ProjectStore;
 use PHPCensor\StoreRegistry;
 use Symfony\Component\Filesystem\Filesystem;
@@ -37,6 +38,7 @@ class ProjectService
         $project = new Project($this->storeRegistry);
         $project->setCreateDate(new DateTime());
         $project->setUserId($userId);
+        $project->setWebhookSecret(WebhookVerifier::generateSecret());
 
         return $this->updateProject($project, $title, $type, $reference, $options);
     }

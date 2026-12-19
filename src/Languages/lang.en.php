@@ -259,6 +259,19 @@ Action CI PHP',
                                 <a href="https://bitbucket.org/%s/admin/services">
                                 Services</a> section of your Bitbucket repository.',
 
+    'webhooks_help_generic' => 'To build this project from a repository hook, send a POST request to the URL below
+                                with the "branch" and "commit" query parameters.',
+    'webhook_secret' => 'Webhook secret',
+    'webhook_secret_missing' => 'No webhook secret is set: every webhook for this project is refused with 403.
+                                An administrator can generate a secret below and add it to the repository webhook.',
+    'webhook_secret_generate' => 'Generate secret',
+    'webhook_secret_rotate' => 'Rotate secret',
+    'webhook_signing_github' => 'Set this value as the webhook "Secret" in GitHub (signature header X-Hub-Signature-256).',
+    'webhook_signing_gitlab' => 'Set this value as the webhook "Secret token" in GitLab (header X-Gitlab-Token).',
+    'webhook_signing_bitbucket' => 'Set this value as the webhook "Secret" in Bitbucket (signature header X-Hub-Signature).',
+    'webhook_signing_gogs' => 'Set this value as the webhook "Secret" in Gogs or Gitea (header X-Gogs-Signature or X-Gitea-Signature).',
+    'webhook_signing_generic' => 'Send this value in the X-Webhook-Token header, or in the "token" query parameter, with every request.',
+
     // Secrets
     'secrets' => 'Secrets',
     'secret' => 'Secret',

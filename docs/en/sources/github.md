@@ -14,3 +14,6 @@ repository, perform the following steps:
 8. Add the public key for the project in Action CI PHP to the deploy keys for the repository on GitHub.
 9. Verify that the initial test delivery was successful. If not, make sure that your Action CI PHP machine is reachable 
 from the internet.
+
+Set the project webhook secret (project page, "Webhooks") as the webhook "Secret".
+The webhook is refused until the project has a webhook secret: see [Webhook verification](../security/webhooks.md).

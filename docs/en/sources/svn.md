@@ -26,7 +26,11 @@ Example of a `post-commit` hook (`hooks/post-commit`):
 #!/bin/sh
 REPOS="$1"
 REV="$2"
-curl -s -X POST "http://php-censor.local/webhook/svn/1?commit=$REV"
+curl -s -X POST -H "X-Webhook-Token: <webhook secret>" "http://php-censor.local/webhook/svn/1?commit=$REV"
 ```
 
 Adjust the project ID and URL to your installation.
+
+Every request must carry the project webhook secret (project page, "Webhooks") in the `X-Webhook-Token`
+header, for example `curl -H "X-Webhook-Token: $WEBHOOK_SECRET" ...`.
+The webhook is refused until the project has a webhook secret: see [Webhook verification](../security/webhooks.md).

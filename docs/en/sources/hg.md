@@ -23,7 +23,11 @@ Example of a Mercurial hook (`.hg/hgrc`):
 
 ```ini
 [hooks]
-changegroup.php-censor = curl -s -X POST "http://php-censor.local/webhook/hg/1?branch=$HG_BRANCH&commit=$HG_NODE"
+changegroup.php-censor = curl -s -X POST -H "X-Webhook-Token: <webhook secret>" "http://php-censor.local/webhook/hg/1?branch=$HG_BRANCH&commit=$HG_NODE"
 ```
 
 Adjust the project ID and URL to your installation.
+
+Every request must carry the project webhook secret (project page, "Webhooks") in the `X-Webhook-Token`
+header, for example `curl -H "X-Webhook-Token: $WEBHOOK_SECRET" ...`.
+The webhook is refused until the project has a webhook secret: see [Webhook verification](../security/webhooks.md).

@@ -54,6 +54,7 @@ class Project extends Model
         'group_id' => 1,
         'create_date' => null,
         'user_id' => null,
+        'webhook_secret' => null,
     ];
 
     protected array $dataTypes = [
@@ -138,6 +139,16 @@ class Project extends Model
     public function setSshPublicKey(?string $value): bool
     {
         return $this->setDataItem('ssh_public_key', $value);
+    }
+
+    public function getWebhookSecret(): ?string
+    {
+        return $this->getDataItem('webhook_secret');
+    }
+
+    public function setWebhookSecret(?string $value): bool
+    {
+        return $this->setDataItem('webhook_secret', $value);
     }
 
     public function getType(): ?string

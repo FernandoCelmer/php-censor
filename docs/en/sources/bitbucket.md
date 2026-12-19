@@ -12,3 +12,6 @@ Bitbucket repository, perform the following steps:
 6. Click on "Hooks" in the left hand menu
 7. Select "POST" from the drop-down and click "Add hook"
 8. Paste the web hook link you copied above, and press save.
+
+Set the project webhook secret (project page, "Webhooks") as the webhook "Secret".
+The webhook is refused until the project has a webhook secret: see [Webhook verification](../security/webhooks.md).

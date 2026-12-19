@@ -22,6 +22,7 @@ use PHPCensor\Model\Build\BitbucketServerBuild;
 use PHPCensor\Model\Build\GithubBuild;
 use PHPCensor\Model\Project;
 use PHPCensor\Model\WebhookRequest;
+use PHPCensor\Security\WebhookVerifier;
 use PHPCensor\Service\BuildService;
 use PHPCensor\Store\BuildStore;
 use PHPCensor\Store\EnvironmentStore;
@@ -73,6 +74,8 @@ class WebhookController extends Controller
 
     private bool $logRequests = false;
 
+    protected WebhookVerifier $webhookVerifier;
+
     /**
      * Initialise the controller, set up stores and services.
      */
@@ -97,6 +100,7 @@ class WebhookController extends Controller
         );
 
         $this->logRequests = (bool) $this->configuration->get('php-censor.webhook.log_requests', false);
+        $this->webhookVerifier = new WebhookVerifier();
     }
 
     /**
@@ -105,6 +109,12 @@ class WebhookController extends Controller
     #[Override]
     public function handleAction(string $action, array $actionParams): Response
     {
+        $refusal = $this->refuseUnverified($action, $actionParams);
+
+        if (null !== $refusal) {
+            return $refusal;
+        }
+
         $response = new JsonResponse();
         try {
             $data = parent::handleAction($action, $actionParams);
@@ -122,6 +132,34 @@ class WebhookController extends Controller
         }
 
         return $response;
+    }
+
+    private function refuseUnverified(string $action, array $actionParams): ?JsonResponse
+    {
+        $projectId = (int) ($actionParams[0] ?? 0);
+        $project = $projectId > 0 ? $this->projectStore->getById($projectId) : null;
+
+        if (!$project instanceof Project) {
+            return null;
+        }
+
+        $secret = (string) $project->getWebhookSecret();
+
+        if ('' === $secret) {
+            return new JsonResponse(
+                ['status' => 'failed', 'error' => 'Webhooks are refused for this project until a webhook secret is set.'],
+                Response::HTTP_FORBIDDEN
+            );
+        }
+
+        if (!$this->webhookVerifier->verify($action, $secret, $this->request)) {
+            return new JsonResponse(
+                ['status' => 'failed', 'error' => 'Missing or invalid webhook signature.'],
+                Response::HTTP_UNAUTHORIZED
+            );
+        }
+
+        return null;
     }
 
     /**

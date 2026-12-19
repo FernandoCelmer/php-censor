@@ -100,7 +100,7 @@ class DatabaseSqliteTest extends TestCase
         }
 
         $this->assertSame(
-            6,
+            7,
             (int) $pdo->query('SELECT COUNT(*) FROM migrations')->fetchColumn()
         );
     }

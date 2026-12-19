@@ -61,6 +61,7 @@ class ProjectTest extends TestCase
             'group_id' => 1,
             'create_date' => null,
             'user_id' => null,
+            'webhook_secret' => null,
         ], $project->getDataArray());
     }
 
