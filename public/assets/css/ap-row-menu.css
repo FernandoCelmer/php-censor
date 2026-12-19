@@ -1,0 +1,91 @@
+.ap-row-menu {
+    display: inline-flex;
+}
+
+.ap-row-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 150ms, background-color 150ms, border-color 150ms;
+}
+
+.ap-row-menu-toggle:hover,
+.ap-row-menu-toggle[aria-expanded="true"] {
+    border-color: var(--border);
+    background: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+.ap-row-menu-toggle .ap-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.ap-row-menu-list {
+    position: fixed;
+    z-index: 1500;
+    min-width: 210px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+}
+
+.ap-row-menu-list[hidden] {
+    display: none;
+}
+
+.ap-row-menu-list > a,
+.ap-row-menu-list > button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 34px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.ap-row-menu-list > a:hover,
+.ap-row-menu-list > button:hover,
+.ap-row-menu-list > a:focus-visible,
+.ap-row-menu-list > button:focus-visible {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+    text-decoration: none;
+    outline: none;
+}
+
+.ap-row-menu-list .ap-icon {
+    width: 16px;
+    height: 16px;
+    color: var(--text-secondary);
+}
+
+.ap-row-menu-divider {
+    height: 1px;
+    margin: 4px 0;
+    background: var(--border);
+}
+
+.ap-row-menu-list > .ap-row-menu-danger,
+.ap-row-menu-list > .ap-row-menu-danger .ap-icon,
+.ap-row-menu-list > .ap-row-menu-danger:hover {
+    color: var(--status-bad);
+}

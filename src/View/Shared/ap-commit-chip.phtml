@@ -1,0 +1,31 @@
+<?php
+
+use PHPCensor\Helper\Lang;
+use PHPCensor\Model\Build;
+
+/**
+ * @var Build $build
+ */
+
+$commitId = (string) $build->getCommitId();
+$hasCommit = '' !== $commitId && 'manual' !== $commitId;
+$email = (string) $build->getCommitterEmail();
+$message = \trim((string) $build->getCommitMessage());
+$details = \array_filter([
+    $commitId,
+    $email,
+    $message,
+], static fn (string $value): bool => '' !== $value);
+
+?>
+<?php if ($hasCommit): ?>
+    <span class="ap-commit-chip">
+        <a class="ap-commit-chip-sha" href="<?= $this->e($build->getCommitLink()); ?>" data-ap-tooltip="<?= $this->e(\implode("\n", $details)); ?>" aria-label="<?= $this->e(Lang::get('commit') . ' ' . $commitId); ?>"><?= $this->e(\substr($commitId, 0, 7)); ?></a>
+        <button type="button" class="ap-commit-chip-copy" data-ap-copy="<?= $this->e($commitId); ?>" data-ap-tooltip="<?= $this->e(Lang::get('copy_commit_hash')); ?>" aria-label="<?= $this->e(Lang::get('copy_commit_hash')); ?>">
+            <?= $this->icon('copy', 'ap-icon ap-copy-idle'); ?>
+            <?= $this->icon('check', 'ap-icon ap-copy-done'); ?>
+        </button>
+    </span>
+<?php else: ?>
+    <span class="ap-muted">&mdash;</span>
+<?php endif; ?>
