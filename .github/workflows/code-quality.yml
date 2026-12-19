@@ -2,9 +2,9 @@ name: Code Quality
 
 on:
   pull_request:
-    branches: ["main", "master"]
+    branches: ["main", "master", "custom"]
   push:
-    branches: ["main", "master"]
+    branches: ["main", "master", "custom"]
   workflow_dispatch:
 
 jobs:

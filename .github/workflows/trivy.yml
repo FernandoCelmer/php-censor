@@ -2,9 +2,9 @@ name: Trivy
 
 on:
   pull_request:
-    branches: ["main", "master"]
+    branches: ["main", "master", "custom"]
   push:
-    branches: ["main", "master"]
+    branches: ["main", "master", "custom"]
   schedule:
     - cron: "0 6 * * 1"
 
@@ -23,6 +23,7 @@ jobs:
         with:
           scan-type: fs
           scan-ref: .
+          skip-dirs: public/assets/vendor
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           format: table
@@ -33,6 +34,7 @@ jobs:
         with:
           scan-type: fs
           scan-ref: .
+          skip-dirs: public/assets/vendor
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           format: sarif

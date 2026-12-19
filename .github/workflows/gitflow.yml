@@ -2,7 +2,7 @@ name: Git-flow
 
 on:
   pull_request:
-    branches: ["main", "master", "develop"]
+    branches: ["main", "master", "develop", "custom"]
 
 jobs:
   gitflow:

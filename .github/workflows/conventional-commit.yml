@@ -2,7 +2,7 @@ name: Conventional commit
 
 on:
   pull_request:
-    branches: ["main", "master", "develop"]
+    branches: ["main", "master", "develop", "custom"]
 
 jobs:
   conventional-commit:
