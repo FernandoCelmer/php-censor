@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.1 — 2026-12-19
+
+### Bug Fixes
+- **webhook:** backfill webhook secrets for existing projects (#84)
+
 ## v0.1.0 — 2026-12-19
 
 ### Features
