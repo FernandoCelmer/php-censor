@@ -16,6 +16,7 @@ Security
 --------
 
 * [Dependency policy](security/dependencies.md)
+* [Login throttling and session protection](security/login.md)
 
 Using Action CI PHP
 ----------------
