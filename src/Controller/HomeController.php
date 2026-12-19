@@ -119,7 +119,7 @@ class HomeController extends WebController
         $filtersView->filters = $filters;
         $this->layout->actions = $filtersView->render();
 
-        $this->view->buildsHtml = $this->renderTimeline(array_slice($builds, 0, $perPage), $filters, $this->currentUserIsAdmin());
+        $this->view->buildsHtml = $this->renderTimeline(array_slice($builds, 0, $perPage), $filters, '');
         $this->view->previousUrl = $page > 1 ? APP_URL . 'home/history?' . http_build_query($query + ['page' => $page - 1]) : '';
         $this->view->nextUrl = count($builds) > $perPage ? APP_URL . 'home/history?' . http_build_query($query + ['page' => $page + 1]) : '';
 
