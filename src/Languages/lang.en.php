@@ -92,6 +92,9 @@ PHP Censor',
     'view_project' => 'View Project',
     'projects_with_build_errors' => 'Build errors',
     'no_build_errors' => 'No build errors',
+    'no_builds_hint' => 'Builds show up here as soon as a project is built.',
+    'no_projects_yet' => 'No projects yet',
+    'no_projects_hint' => 'Add a project to start building it.',
 
     // Timeline:
     'latest_builds' => 'Latest Builds',

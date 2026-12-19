@@ -9,8 +9,20 @@ use PHPCensor\Store\EnvironmentStore;
  * @var EnvironmentStore $environmentStore
  */
 
+if (empty($builds)) {
+    ?>
+    <div class="ap-empty">
+        <i class="fa fa-clock-o" aria-hidden="true"></i>
+        <p class="ap-empty-title"><?= Lang::get('no_builds_yet'); ?></p>
+        <p class="ap-empty-text"><?= Lang::get('no_builds_hint'); ?></p>
+    </div>
+    <?php
+
+    return;
+}
+
 ?>
-<ul class="timeline">
+<ul class="timeline ap-plain-links">
     <?php $last = new DateTime('-1 Year'); ?>
 
     <?php

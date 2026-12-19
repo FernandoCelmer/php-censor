@@ -1,15 +1,23 @@
+<?php
+
+use PHPCensor\Helper\Lang;
+
+?>
 <?php foreach ($groups as $group): ?>
-<div class="box">
+<section class="box ap-panel">
     <div class="box-header">
         <h3 class="box-title"><?= $this->e($group['title']); ?></h3>
-        <div class="box-tools pull-right">
-            <button type="button" class="btn btn-box-tool" data-widget="collapse" data-toggle="tooltip" title="Collapse">
-                <i class="fa fa-minus"></i>
-            </button>
-        </div>
     </div>
     <div class="box-body">
-        <?= $group['summary']; ?>
+        <?php if (empty($group['projects'])): ?>
+            <div class="ap-empty">
+                <i class="fa fa-folder-open-o" aria-hidden="true"></i>
+                <p class="ap-empty-title"><?= Lang::get('no_projects_yet'); ?></p>
+                <p class="ap-empty-text"><?= Lang::get('no_projects_hint'); ?></p>
+            </div>
+        <?php else: ?>
+            <?= $group['summary']; ?>
+        <?php endif; ?>
     </div>
-</div>
+</section>
 <?php endforeach; ?>
