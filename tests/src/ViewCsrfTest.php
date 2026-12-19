@@ -125,7 +125,7 @@ class ViewCsrfTest extends TestCase
         $rendered = $view->render();
 
         $this->assertStringContainsString(
-            '<form method="POST" action="' . APP_URL . 'project/clone/7" style="display: inline-block;">',
+            '<form method="POST" action="' . APP_URL . 'project/clone/7" class="ap-inline">',
             $rendered
         );
         $this->assertStringContainsString(
