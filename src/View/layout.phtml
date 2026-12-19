@@ -204,7 +204,7 @@ $railItem = function (string $path, string $icon, string $label, string $short, 
         </div>
 
         <?php if ($hasContext): ?>
-            <nav class="ap-panel" aria-label="<?= $this->e($contextProject['title']); ?>">
+            <nav class="ap-context-panel" aria-label="<?= $this->e($contextProject['title']); ?>">
                 <a href="<?= APP_URL; ?>" class="ap-panel-link">
                     <?= $this->icon('arrow-left', 'ap-icon'); ?>
                     <span><?= Lang::get('dashboard'); ?></span>
