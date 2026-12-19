@@ -185,6 +185,10 @@ class ProjectController extends WebController
         $this->layout->title = $project->getTitle();
         $this->layout->subtitle = '';
         $this->layout->subtitleIcon = '';
+        $this->setBreadcrumb([
+            ['label' => Lang::get('breadcrumb_projects'), 'url' => APP_URL],
+            ['label' => $project->getTitle(), 'url' => null],
+        ]);
 
         if (!empty($this->view->environment)) {
             $this->layout->subtitleIcon = 'gear';
@@ -437,6 +441,10 @@ class ProjectController extends WebController
     public function add()
     {
         $this->layout->title = Lang::get('add_project');
+        $this->setBreadcrumb([
+            ['label' => Lang::get('breadcrumb_projects'), 'url' => APP_URL],
+            ['label' => Lang::get('add_project'), 'url' => null],
+        ]);
         $this->requireAdmin();
 
         $method = $this->request->getMethod();
@@ -502,6 +510,11 @@ class ProjectController extends WebController
 
         $this->layout->title = $project->getTitle();
         $this->layout->subtitle = Lang::get('edit_project');
+        $this->setBreadcrumb([
+            ['label' => Lang::get('breadcrumb_projects'), 'url' => APP_URL],
+            ['label' => $project->getTitle(), 'url' => APP_URL . 'project/view/' . $project->getId()],
+            ['label' => Lang::get('edit_project'), 'url' => null],
+        ]);
 
         $values = $project->getDataArray();
         $values['environments'] = $project->getEnvironments();

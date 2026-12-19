@@ -145,6 +145,11 @@ class BuildController extends WebController
 
         $this->layout->title = Lang::get('build_n', $buildId);
         $this->layout->subtitle = $build->getProjectTitle();
+        $this->setBreadcrumb([
+            ['label' => Lang::get('breadcrumb_projects'), 'url' => APP_URL],
+            ['label' => $build->getProjectTitle(), 'url' => APP_URL . 'project/view/' . $build->getProjectId()],
+            ['label' => Lang::get('build_n', $buildId), 'url' => null],
+        ]);
 
         switch ($build->getStatus()) {
             case 0:

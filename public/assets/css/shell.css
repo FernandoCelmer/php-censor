@@ -553,3 +553,46 @@ details.ap-nav-group:not([open]) summary.ap-nav-label .fa {
         transition: none;
     }
 }
+
+.ap-breadcrumb {
+    margin-bottom: var(--space-3);
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.ap-breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ap-breadcrumb li {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ap-breadcrumb li + li::before {
+    content: "/";
+    margin-right: var(--space-2);
+    color: var(--border-hover);
+}
+
+.ap-breadcrumb li[aria-current="page"] {
+    color: var(--text-secondary);
+}
+
+.ap-shell .ap-breadcrumb a {
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.ap-shell .ap-breadcrumb a:hover {
+    color: var(--text-primary);
+}

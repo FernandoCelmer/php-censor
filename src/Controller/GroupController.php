@@ -64,6 +64,10 @@ class GroupController extends WebController
         }
 
         $this->layout->title = Lang::get('group_projects');
+        $this->setBreadcrumb([
+            ['label' => Lang::get('dashboard'), 'url' => APP_URL],
+            ['label' => Lang::get('group_projects'), 'url' => null],
+        ]);
         $this->view->groups = $groups;
         $this->view->user = $this->getUser();
     }
@@ -86,6 +90,13 @@ class GroupController extends WebController
         } else {
             $group = new ProjectGroup($this->storeRegistry);
         }
+
+        $this->layout->title = null !== $groupId ? (string) $group->getTitle() : Lang::get('group_add');
+        $this->setBreadcrumb([
+            ['label' => Lang::get('dashboard'), 'url' => APP_URL],
+            ['label' => Lang::get('group_projects'), 'url' => APP_URL . 'group'],
+            ['label' => $this->layout->title, 'url' => null],
+        ]);
 
         if ('POST' === $this->request->getMethod()) {
             $group->setTitle($this->getParam('title'));

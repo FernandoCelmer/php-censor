@@ -71,6 +71,10 @@ class UserController extends WebController
         $this->view->ssoLastLogins = $this->getUser()->getIsAdmin() ? $this->ssoLastLogins() : [];
 
         $this->layout->title = Lang::get('manage_users');
+        $this->setBreadcrumb([
+            ['label' => Lang::get('dashboard'), 'url' => APP_URL],
+            ['label' => Lang::get('manage_users'), 'url' => null],
+        ]);
 
         return $this->view->render();
     }
@@ -123,6 +127,10 @@ class UserController extends WebController
 
         $this->layout->title = $user->getName();
         $this->layout->subtitle = Lang::get('edit_profile');
+        $this->setBreadcrumb([
+            ['label' => Lang::get('dashboard'), 'url' => APP_URL],
+            ['label' => Lang::get('edit_profile'), 'url' => null],
+        ]);
 
         $form = new Form();
 
@@ -208,6 +216,11 @@ class UserController extends WebController
         $this->requireAdmin();
 
         $this->layout->title = Lang::get('add_user');
+        $this->setBreadcrumb([
+            ['label' => Lang::get('dashboard'), 'url' => APP_URL],
+            ['label' => Lang::get('manage_users'), 'url' => APP_URL . 'user'],
+            ['label' => Lang::get('add_user'), 'url' => null],
+        ]);
 
         $method = $this->request->getMethod();
 
@@ -272,6 +285,11 @@ class UserController extends WebController
 
         $this->layout->title = $user->getName();
         $this->layout->subtitle = Lang::get('edit_user');
+        $this->setBreadcrumb([
+            ['label' => Lang::get('dashboard'), 'url' => APP_URL],
+            ['label' => Lang::get('manage_users'), 'url' => APP_URL . 'user'],
+            ['label' => $user->getName(), 'url' => null],
+        ]);
 
         $locked = $this->authentication->isPasswordLocked($user);
         $values = array_merge($user->getDataArray(), $this->request->request->all());
