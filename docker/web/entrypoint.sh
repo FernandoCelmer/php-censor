@@ -63,8 +63,6 @@ main() {
             --admin-password="$ADMIN_PASSWORD" --admin-email="$ADMIN_EMAIL"
     fi
 
-    chown -R www-data:www-data runtime public/artifacts app/config.yml
-
     exec php-fpm -F
 }
 

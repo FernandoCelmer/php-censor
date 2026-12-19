@@ -45,4 +45,6 @@ ENV ADMIN_NAME=admin \
 
 EXPOSE 9000
 
+USER www-data
+
 ENTRYPOINT ["/entrypoint.sh"]

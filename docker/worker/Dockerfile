@@ -28,7 +28,8 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 # Copy source code
 COPY . .
 
-RUN composer install --no-dev --optimize-autoloader --prefer-dist --no-interaction
+RUN composer install --no-dev --optimize-autoloader --prefer-dist --no-interaction \
+    && chown -R www-data:www-data runtime public/artifacts app
 
 COPY --chmod=755 docker/worker/entrypoint.sh /entrypoint.sh
 COPY docker/config.tmpl.yml /config.tmpl.yml
@@ -40,6 +41,10 @@ ENV DB_HOST=db \
     DB_PASSWORD=changePassword \
     SITE_URL=http://php-censor.test \
     BEANSTALK_HOST=queue \
-    BEANSTALK_QUEUE_NAME=php_censor
+    BEANSTALK_QUEUE_NAME=php_censor \
+    HOME=/tmp \
+    COMPOSER_HOME=/tmp/composer
+
+USER www-data
 
 ENTRYPOINT ["/entrypoint.sh"]
