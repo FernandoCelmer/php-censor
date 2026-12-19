@@ -14,8 +14,14 @@ use PHPCensor\Store\EnvironmentStore;
 ?>
 
 <?php if (empty($builds) || !\count($builds)): ?>
-    <tr class="">
-        <td colspan="10"><?= Lang::get('no_builds_yet'); ?></td>
+    <tr class="ap-empty-row">
+        <td colspan="12">
+            <div class="ap-empty">
+                <i class="fa fa-flask" aria-hidden="true"></i>
+                <p class="ap-empty-title"><?= Lang::get('no_builds_yet'); ?></p>
+                <p class="ap-empty-text"><?= Lang::get('no_builds_hint'); ?></p>
+            </div>
+        </td>
     </tr>
 <?php endif; ?>
 
@@ -52,11 +58,11 @@ switch ($build->getStatus()) {
 $branches = $build->getExtra('branches');
 ?>
 <tr>
-    <td><a href="<?= APP_URL ?>build/view/<?= $build->getId(); ?>">#<?= str_pad($build->getId(), 6, '0', STR_PAD_LEFT); ?></a></td>
-    <td><span class='label label-<?= $subClass ?>'><?= $status ?></span></td>
-    <td><?= $build->getCreateDate()->format('Y-m-d H:i:s'); ?></td>
-    <td><?= $build->getSourceHumanize(); ?></td>
-    <td class="hidden-md hidden-sm hidden-xs">
+    <td data-label="<?= Lang::get('id'); ?>"><a href="<?= APP_URL ?>build/view/<?= $build->getId(); ?>">#<?= str_pad($build->getId(), 6, '0', STR_PAD_LEFT); ?></a></td>
+    <td data-label="<?= Lang::get('status'); ?>"><span class='label label-<?= $subClass ?>'><?= $status ?></span></td>
+    <td data-label="<?= Lang::get('date'); ?>"><?= $build->getCreateDate()->format('Y-m-d H:i:s'); ?></td>
+    <td data-label="<?= Lang::get('build_source'); ?>"><?= $build->getSourceHumanize(); ?></td>
+    <td data-label="<?= Lang::get('commit'); ?>">
         <?php
             if (!empty($build->getCommitId())) {
                 print \sprintf(
@@ -70,7 +76,7 @@ $branches = $build->getExtra('branches');
             }
         ?>
     </td>
-    <td>
+    <td data-label="<?= Lang::get('branch'); ?>">
         <?php if (\in_array($build->getSource(), Build::$pullRequestSources, true)): ?>
             <a href="<?= $this->e($build->getRemoteBranchLink()); ?>">
                 <i class="fa fa-code-fork"></i>
@@ -89,7 +95,7 @@ $branches = $build->getExtra('branches');
             </a>
         <?php endif; ?>
     </td>
-    <td>
+    <td data-label="<?= Lang::get('environment'); ?>">
         <?php
             $environmentId = $build->getEnvironmentId();
             $environment   = null;
@@ -103,12 +109,14 @@ $branches = $build->getExtra('branches');
             echo !empty($environment) ? '<i class="fa fa-gear"></i> ' . $this->e($environment) : '—' ;
         ?>
     </td>
-    <td>
+    <td data-label="<?= Lang::get('duration'); ?>">
         <?php if (!\in_array($build->getStatus(), [Build::STATUS_PENDING, Build::STATUS_RUNNING], true)): ?>
             <?= $build->getDuration(); ?> <?= Lang::get('seconds'); ?>
+        <?php else: ?>
+            &mdash;
         <?php endif; ?>
     </td>
-    <td>
+    <td data-label="<?= Lang::get('total_errors'); ?>">
         <?php if (!\in_array($build->getStatus(), [Build::STATUS_PENDING, Build::STATUS_RUNNING], true)): ?>
             <?php $trend = $build->getErrorsTrend(); ?>
             <?php if (1 === $trend['trend']): ?>
@@ -118,9 +126,11 @@ $branches = $build->getExtra('branches');
             <?php else: ?>
                 <?= (int)$build->getErrorsTotal(); ?>
             <?php endif; ?>
+        <?php else: ?>
+            &mdash;
         <?php endif; ?>
     </td>
-    <td>
+    <td data-label="<?= Lang::get('new_errors'); ?>">
         <?php if (!\in_array($build->getStatus(), [Build::STATUS_PENDING, Build::STATUS_RUNNING], true)): ?>
             <?php $newErrorsCount = (int)$build->getErrorsNew(); ?>
             <?php if (0 < $newErrorsCount): ?>
@@ -128,9 +138,11 @@ $branches = $build->getExtra('branches');
             <?php else: ?>
                 <?= $newErrorsCount; ?>
             <?php endif; ?>
+        <?php else: ?>
+            &mdash;
         <?php endif; ?>
     </td>
-    <td>
+    <td data-label="<?= Lang::get('test_coverage'); ?>">
         <?php if (!\in_array($build->getStatus(), [Build::STATUS_PENDING, Build::STATUS_RUNNING], true)): ?>
             <?php $trend = $build->getTestCoverageTrend(); ?>
             <?php if (-1 === $trend['trend']): ?>
@@ -140,18 +152,17 @@ $branches = $build->getExtra('branches');
             <?php else: ?>
                 <?= $build->getTestCoverage(); ?>%
             <?php endif; ?>
+        <?php else: ?>
+            &mdash;
         <?php endif; ?>
     </td>
-    <td>
-        <div class="btn-group btn-group-right">
+    <td class="ap-cell-actions">
+        <div class="ap-row-actions">
             <a class="btn btn-default btn-sm" href="<?= APP_URL; ?>build/view/<?= $build->getId(); ?>"><?= Lang::get('view'); ?></a>
             <?php if ($user->getIsAdmin()): ?>
-            <button class="btn btn-default btn-sm dropdown-toggle" data-toggle="dropdown">
-                <span class="caret"></span>
-            </button>
-            <ul class="dropdown-menu">
-                <li><a href="<?= APP_URL; ?>build/delete/<?= $build->getId(); ?>" class="delete-build"><?= Lang::get('delete_build'); ?></a></li>
-            </ul>
+                <a href="<?= APP_URL; ?>build/delete/<?= $build->getId(); ?>" class="btn btn-ghost btn-sm delete-build" title="<?= $this->e(Lang::get('delete_build')); ?>" aria-label="<?= $this->e(Lang::get('delete_build')); ?>">
+                    <i class="fa fa-trash-o" aria-hidden="true"></i>
+                </a>
             <?php endif; ?>
         </div>
     </td>
