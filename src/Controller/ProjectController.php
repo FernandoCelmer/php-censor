@@ -20,6 +20,7 @@ use PHPCensor\Helper\SshKey;
 use PHPCensor\Model\Build;
 use PHPCensor\Model\Project;
 use PHPCensor\Security\RequirePost;
+use PHPCensor\Security\WebhookVerifier;
 use PHPCensor\Service\BuildService;
 use PHPCensor\Service\ProjectService;
 use PHPCensor\Store\BuildStore;
@@ -367,10 +368,28 @@ class ProjectController extends WebController
         $project->setTitle('CLONE OF: ' . $project->getTitle());
         $project->setCreateDate(new DateTime());
         $project->setUserId($user->getId());
+        $project->setWebhookSecret(WebhookVerifier::generateSecret());
 
         $project = $this->projectStore->save($project);
 
         return new RedirectResponse(APP_URL . 'project/view/' . $project->getId());
+    }
+
+    #[RequirePost]
+    public function rotateWebhookSecret(int $projectId): RedirectResponse
+    {
+        $this->requireAdmin();
+
+        $project = $this->projectStore->getById($projectId);
+
+        if (!$project instanceof Project) {
+            throw new NotFoundException(Lang::get('project_x_not_found', $projectId));
+        }
+
+        $project->setWebhookSecret(WebhookVerifier::generateSecret());
+        $this->projectStore->save($project);
+
+        return new RedirectResponse(APP_URL . 'project/view/' . $projectId);
     }
 
     /**

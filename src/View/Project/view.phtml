@@ -52,12 +52,18 @@ $publicKey = $project->hasSshPrivateKey() ? (string) $project->getSshPublicKey()
 $fingerprint = '' !== $publicKey ? SshKey::getFingerprint($publicKey) : null;
 $algorithm = '' !== $publicKey ? SshKey::getAlgorithm($publicKey) : null;
 $webhookTypes = [
-    Project::TYPE_GITHUB => ['github', 'webhooks_help_github'],
-    Project::TYPE_GITLAB => ['gitlab', 'webhooks_help_gitlab'],
-    Project::TYPE_BITBUCKET => ['bitbucket', 'webhooks_help_bitbucket'],
-    Project::TYPE_BITBUCKET_HG => ['bitbucket', 'webhooks_help_bitbucket'],
-    Project::TYPE_GOGS => ['gogs', 'webhooks_help_gogs'],
+    Project::TYPE_GITHUB => ['github', 'webhooks_help_github', 'webhook_signing_github'],
+    Project::TYPE_GITLAB => ['gitlab', 'webhooks_help_gitlab', 'webhook_signing_gitlab'],
+    Project::TYPE_BITBUCKET => ['bitbucket', 'webhooks_help_bitbucket', 'webhook_signing_bitbucket'],
+    Project::TYPE_BITBUCKET_HG => ['bitbucket', 'webhooks_help_bitbucket', 'webhook_signing_bitbucket'],
+    Project::TYPE_BITBUCKET_SERVER => ['bitbucket', 'webhooks_help_bitbucket', 'webhook_signing_bitbucket'],
+    Project::TYPE_GOGS => ['gogs', 'webhooks_help_gogs', 'webhook_signing_gogs'],
+    Project::TYPE_GIT => ['git', 'webhooks_help_generic', 'webhook_signing_generic'],
+    Project::TYPE_LOCAL => ['git', 'webhooks_help_generic', 'webhook_signing_generic'],
+    Project::TYPE_HG => ['hg', 'webhooks_help_generic', 'webhook_signing_generic'],
+    Project::TYPE_SVN => ['svn', 'webhooks_help_generic', 'webhook_signing_generic'],
 ];
+$webhookSecret = (string) $project->getWebhookSecret();
 $webhook = $webhookTypes[$project->getType()] ?? null;
 $statusUrl = APP_URL . 'build-status/view/' . $project->getId() . '?branch=' . \rawurlencode((string) $project->getDefaultBranch());
 $statusImage = APP_URL . 'build-status/image/' . $project->getId() . '?branch=' . \rawurlencode((string) $project->getDefaultBranch()) . '&label=PHPCensor&style=flat-square';
@@ -219,6 +225,26 @@ $statusImage = APP_URL . 'build-status/image/' . $project->getId() . '?branch=' 
             <div class="ap-accordion-body" id="ap-webhooks" hidden>
                 <p><?= Lang::get($webhook[1], $this->e($project->getReference())); ?></p>
                 <pre class="ap-key-block"><?= $this->e($webhookUrl); ?></pre>
+                <?php if ('' === $webhookSecret): ?>
+                    <p class="alert alert-warning"><?= Lang::get('webhook_secret_missing'); ?></p>
+                <?php endif; ?>
+                <?php if ($user->getIsAdmin()): ?>
+                    <?php if ('' !== $webhookSecret): ?>
+                        <p class="ap-key-label"><?= Lang::get('webhook_secret'); ?></p>
+                        <p><?= Lang::get($webhook[2]); ?></p>
+                        <pre class="ap-key-block"><?= $this->e($webhookSecret); ?></pre>
+                        <button type="button" class="ap-btn ap-btn-secondary ap-btn-sm" data-ap-copy="<?= $this->e($webhookSecret); ?>">
+                            <?= $this->icon('copy', 'ap-icon ap-copy-idle'); ?><?= $this->icon('check', 'ap-icon ap-copy-done'); ?>
+                            <span data-ap-copy-label data-ap-copied="<?= $this->e(Lang::get('copied')); ?>"><?= Lang::get('copy_to_clipboard'); ?></span>
+                        </button>
+                    <?php endif; ?>
+                    <form method="POST" action="<?= $this->e(APP_URL . 'project/rotate-webhook-secret/' . $project->getId()); ?>">
+                        <input type="hidden" name="_csrf" value="<?= $this->e($csrfToken ?? ''); ?>">
+                        <button type="submit" class="ap-btn ap-btn-secondary ap-btn-sm">
+                            <?= $this->icon('refresh-cw'); ?><span><?= Lang::get('' === $webhookSecret ? 'webhook_secret_generate' : 'webhook_secret_rotate'); ?></span>
+                        </button>
+                    </form>
+                <?php endif; ?>
             </div>
         </section>
     <?php endif; ?>

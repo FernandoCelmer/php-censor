@@ -50,6 +50,7 @@ use Tests\PHPCensor\Security\LoginThrottle\InMemoryAttemptStorage;
 use function date;
 use function md5;
 use function password_hash;
+use function strlen;
 
 /**
  * Verifies #[RequirePost] and unified CSRF protection across all protected web controllers.
@@ -823,6 +824,52 @@ class ControllerCsrfProtectionTest extends TestCase
 
         $this->assertInstanceOf(RedirectResponse::class, $response);
         $this->assertStringEndsWith('project/view/99', $response->getTargetUrl());
+        $this->assertSame(64, strlen((string) $project->getWebhookSecret()));
+    }
+
+    public function testProjectRotateWebhookSecretRejectsGetBeforeSideEffects(): void
+    {
+        $this->logInAdmin();
+        $this->session->set(CsrfTokenManager::SESSION_KEY, 'valid-token');
+        $this->projectStore->save(Argument::any())->shouldNotBeCalled();
+
+        $this->expectException(ForbiddenException::class);
+        $this->projectController($this->makeRequest('GET'))->handleAction('rotateWebhookSecret', ['projectId' => 3]);
+    }
+
+    #[DataProvider('invalidCsrfProvider')]
+    public function testProjectRotateWebhookSecretRejectsInvalidCsrf(string $method, array $post, array $headers, bool $withSessionToken): void
+    {
+        $this->logInAdmin();
+
+        if ($withSessionToken) {
+            $this->session->set(CsrfTokenManager::SESSION_KEY, 'valid-token');
+        }
+
+        $this->projectStore->save(Argument::any())->shouldNotBeCalled();
+
+        $this->expectException(ForbiddenException::class);
+        $this->projectController($this->makeRequest($method, $post, $headers))->handleAction('rotateWebhookSecret', ['projectId' => 3]);
+    }
+
+    #[DataProvider('validCsrfProvider')]
+    public function testProjectRotateWebhookSecretReplacesTheSecret(array $post, array $headers): void
+    {
+        $this->logInAdmin();
+        $project = new Project($this->storeRegistry);
+        $project->setId(3);
+        $project->setWebhookSecret('old-secret');
+
+        $this->projectStore->getById(3)->willReturn($project);
+        $this->projectStore->save($project)->willReturn($project)->shouldBeCalledOnce();
+        $this->session->set(CsrfTokenManager::SESSION_KEY, 'valid-token');
+
+        $response = $this->projectController($this->makeRequest('POST', $post, $headers))->handleAction('rotateWebhookSecret', ['projectId' => 3]);
+
+        $this->assertInstanceOf(RedirectResponse::class, $response);
+        $this->assertStringEndsWith('project/view/3', $response->getTargetUrl());
+        $this->assertNotSame('old-secret', $project->getWebhookSecret());
+        $this->assertSame(64, strlen((string) $project->getWebhookSecret()));
     }
 
     private function stubDefaultProjectGroup(): void
