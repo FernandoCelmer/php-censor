@@ -124,22 +124,22 @@ class BitbucketBuild extends GitBuild
             case 0:
             case 1:
                 $status = 'INPROGRESS';
-                $description = 'PHP Censor build running.';
+                $description = 'Action CI PHP build running.';
 
                 break;
             case 2:
                 $status = 'SUCCESSFUL';
-                $description = 'PHP Censor build passed.';
+                $description = 'Action CI PHP build passed.';
 
                 break;
             case 3:
                 $status = 'FAILED';
-                $description = 'PHP Censor build failed.';
+                $description = 'Action CI PHP build failed.';
 
                 break;
             default:
                 $status = 'STOPPED';
-                $description = 'PHP Censor build failed to complete.';
+                $description = 'Action CI PHP build failed to complete.';
 
                 break;
         }
@@ -167,7 +167,7 @@ class BitbucketBuild extends GitBuild
                 'state' => $status,
                 'key' => 'PHP-CENSOR',
                 'url' => $phpCensorUrl . '/build/view/' . $this->getId(),
-                'name' => 'PHP Censor Build #' . $this->getId(),
+                'name' => 'Action CI PHP Build #' . $this->getId(),
                 'description' => $description,
             ],
         ]);

@@ -10,13 +10,13 @@ return [
     'default' => '默认',
 
     // Log in:
-    'log_in_to_app' => '登录 PHP Censor',
+    'log_in_to_app' => '登录 Action CI PHP',
     'login_error' => '邮箱或密码错误',
     'forgotten_password_link' => '忘记密码？',
     'login_with' => '使用 %s 登录',
     'openid_error_generic' => '通过 %s 登录失败，请重试。',
     'openid_error_no_email' => '您的身份提供商未提供电子邮件地址。',
-    'openid_error_not_allowed' => '您的账户无权访问 PHP Censor。',
+    'openid_error_not_allowed' => '您的账户无权访问 Action CI PHP。',
     'openid_error_email_not_verified' => '您的电子邮件地址未经身份提供商验证。',
     'openid_error_account_exists' => '该邮箱对应的账户已存在，请使用密码登录。',
     'reset_openid_account' => '该账户通过单点登录登录，没有可重置的密码。',
@@ -34,7 +34,7 @@ return [
     'reset_no_user_exists' => '不存该该邮箱用户，请检查后重试！',
     'reset_email_body' => '您好 %s,
     
-您收到这封邮件，是因为您或者别人发起了来自PHP Censor的密码重置请求。
+您收到这封邮件，是因为您或者别人发起了来自Action CI PHP的密码重置请求。
 
 如果确实是您发起的，请点击链接去重置您的密码：%ssession/reset-password/%d/%s
 
@@ -42,9 +42,9 @@ return [
 
 多谢,
 
-PHP Censor',
+Action CI PHP',
 
-    'reset_email_title' => '给 %s 来自 PHP Censor 的密码重置邮件',
+    'reset_email_title' => '给 %s 来自 Action CI PHP 的密码重置邮件',
     'reset_invalid' => '密码重置请求失败！',
     'email_address' => '邮箱地址',
     'login' => '登录 / 电子邮件地址',
@@ -147,7 +147,7 @@ PHP Censor',
     'public_key_fingerprint' => '指纹',
     'copy_to_clipboard' => '复制',
     'copied' => '已复制',
-    'build_config' => '该项目 PHP Censor 构建配置文件
+    'build_config' => '该项目 Action CI PHP 构建配置文件
                                 (如果您无法在该项目仓库创建 .php-censor.yml 文件)',
     'default_branch' => '默认分支名称',
     'default_branch_only' => '仅构建默认分支',
@@ -330,18 +330,18 @@ PHP Censor',
     // Settings:
     'settings_saved' => '您的设置已经保存。',
     'settings_check_perms' => '权限不足,您的设置无法保存, 请检查 config.yml 文件.',
-    'settings_cannot_write' => 'PHP Censor 无法写入 config.yml 文件, 在这个问题解决前设置可能无法正常保存',
+    'settings_cannot_write' => 'Action CI PHP 无法写入 config.yml 文件, 在这个问题解决前设置可能无法正常保存',
     'settings_github_linked' => '您的 GitHub 账户已经连接。',
     'settings_github_not_linked' => '您的 GitHub 无法连接。',
     'build_settings' => '构建设置',
     'github_application' => 'GitHub Application',
-    'github_sign_in' => '在使用您的 GitHub 账号之前, 您需要 <a href="%s">登录 GitHub</a> , 并允许 PHP Censor 访问您的账户。',
-    'github_app_linked' => 'PHP Censor 成功连接到您的 GitHub 账户。',
+    'github_sign_in' => '在使用您的 GitHub 账号之前, 您需要 <a href="%s">登录 GitHub</a> , 并允许 Action CI PHP 访问您的账户。',
+    'github_app_linked' => 'Action CI PHP 成功连接到您的 GitHub 账户。',
     'github_where_to_find' => '在哪里可以找到...',
     'github_where_help' => '如果您想使用您自己的应用, 您可以在<a href="https://github.com/settings/applications">applications</a> 的 setting 中 找到相关信息。',
 
     'email_settings' => '邮箱设置',
-    'email_settings_help' => 'PHP Censor在发送构建状态的邮件之前,您需要配置您的SMTP设置如下。',
+    'email_settings_help' => 'Action CI PHP在发送构建状态的邮件之前,您需要配置您的SMTP设置如下。',
 
     'application_id' => 'Application ID',
     'application_secret' => 'Application Secret',
@@ -365,7 +365,7 @@ PHP Censor',
     '3_hours' => '3 小时',
 
     // Plugins
-    'cannot_update_composer' => '由于 composer.json 文件不可写 PHP Censor 无法为您更新该文件, ',
+    'cannot_update_composer' => '由于 composer.json 文件不可写 Action CI PHP 无法为您更新该文件, ',
     'x_has_been_removed' => '%s 已经移除',
     'x_has_been_added' => '%s 已经为您添加至 composer.json , 当您下次执行 composer update 时相关库将会安装',
     'enabled_plugins' => '已启用插件',
@@ -412,12 +412,12 @@ PHP Censor',
 
     // Update
     'update_app' => 'Update the database to reflect modified models.',
-    'updating_app' => 'Updating PHP Censor database: ',
-    'not_installed' => 'PHP Censor does not appear to be installed.',
-    'install_instead' => 'Please install PHP Censor via php-censor:install instead.',
+    'updating_app' => 'Updating Action CI PHP database: ',
+    'not_installed' => 'Action CI PHP does not appear to be installed.',
+    'install_instead' => 'Please install Action CI PHP via php-censor:install instead.',
 
     // Create Build Command
-    'add_to_queue_failed' => '构建已创建，但未能加入构建队列。通常发生在 PHP Censor 配置使用不存在的 beanstalkd 服务器，或 beanstalkd 服务器已停止时。',
+    'add_to_queue_failed' => '构建已创建，但未能加入构建队列。通常发生在 Action CI PHP 配置使用不存在的 beanstalkd 服务器，或 beanstalkd 服务器已停止时。',
 
     // Build Plugins:
     'passing_build' => 'Passing Build',

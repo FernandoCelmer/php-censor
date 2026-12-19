@@ -10,13 +10,13 @@ return [
     'default' => 'Standaard',
 
     // Log in:
-    'log_in_to_app' => 'Log in op PHP Censor',
+    'log_in_to_app' => 'Log in op Action CI PHP',
     'login_error' => 'Incorrect e-mailadres of wachtwoord',
     'forgotten_password_link' => 'Wachtwoord vergeten?',
     'login_with' => 'Inloggen met %s',
     'openid_error_generic' => 'Inloggen via %s is mislukt. Probeer het opnieuw.',
     'openid_error_no_email' => 'Je identiteitsprovider heeft geen e-mailadres opgegeven.',
-    'openid_error_not_allowed' => 'Je account heeft geen toegang tot PHP Censor.',
+    'openid_error_not_allowed' => 'Je account heeft geen toegang tot Action CI PHP.',
     'openid_error_email_not_verified' => 'Je e-mailadres is niet geverifieerd door je identiteitsprovider.',
     'openid_error_account_exists' => 'Er bestaat al een account met dit e-mailadres. Log in met je wachtwoord.',
     'reset_openid_account' => 'Dit account logt in via single sign-on; er is geen wachtwoord om te resetten.',
@@ -35,7 +35,7 @@ je een link on je wachtwoord te resetten.',
     'reset_no_user_exists' => 'Er bestaat geen gebruiker met dit e-mailadres, gelieve opnieuw te proberen.',
     'reset_email_body' => 'Hallo %s,
 
-Je ontvangt deze email omdat jij, of iemand anders, je wachtwoord voor PHP Censor opnieuw wenst in te stellen.
+Je ontvangt deze email omdat jij, of iemand anders, je wachtwoord voor Action CI PHP opnieuw wenst in te stellen.
 
 Indien jij dit was, klik op deze link op je wachtwoord opnieuw in te stellen: %ssession/reset-password/%d/%s
 
@@ -43,9 +43,9 @@ Zoniet, negeer deze e-mail en er zal geen verdere actie ondernomen worden.
 
 Bedankt,
 
-PHP Censor',
+Action CI PHP',
 
-    'reset_email_title' => 'PHP Censor wachtwoord reset voor %s',
+    'reset_email_title' => 'Action CI PHP wachtwoord reset voor %s',
     'reset_invalid' => 'Ongeldig wachtwoord reset verzoek',
     'email_address' => 'E-mailadres',
     'login' => 'Login / Email Address',
@@ -149,7 +149,7 @@ van je gekozen source code hosting platform',
     'public_key_fingerprint' => 'Vingerafdruk',
     'copy_to_clipboard' => 'Kopiëren',
     'copied' => 'Gekopieerd',
-    'build_config' => 'PHP Censor build configuratie voor dit project
+    'build_config' => 'Action CI PHP build configuratie voor dit project
 (indien je geen .php-censor.yml bestand aan de project repository kan toevoegen)',
     'default_branch' => 'Standaard branch naam',
     'default_branch_only' => 'Alleen de standaardbranch bouwen',
@@ -380,21 +380,21 @@ Services</a> sectie van je Bitbucket repository toegevoegd worden.',
     // Settings:
     'settings_saved' => 'Je instellingen werden opgeslagen.',
     'settings_check_perms' => 'Je instellingen konden niet worden opgeslagen, controleer de permissies van je config.yml bestand.',
-    'settings_cannot_write' => 'PHP Censor kan niet schrijven naar je config.yml bestand, instellingen worden mogelijks
+    'settings_cannot_write' => 'Action CI PHP kan niet schrijven naar je config.yml bestand, instellingen worden mogelijks
 niet goed opgeslagen tot dit opgelost is.',
     'settings_github_linked' => 'Je GitHub account werd gelinkt.',
     'settings_github_not_linked' => 'Je GitHub account kon niet gelinkt worden.',
     'build_settings' => 'Build instellingen',
     'github_application' => 'GitHub toepassing',
     'github_sign_in' => 'Vooraleer je GitHub kan gebruiken, dien je <a href="%s">in te loggen</a> en
-PHP Censor toegang te verlenen tot je account.',
+Action CI PHP toegang te verlenen tot je account.',
     'github_app_linked' => 'PHP werd succesvol gelinkt aan je GitHub account.',
     'github_where_to_find' => 'Waar zijn deze te vinden...',
     'github_where_help' => 'Indien je eigenaar bent van de toepassing die je wens te gebruiken, kan je deze informatie
 in je <a href="https://github.com/settings/applications">applications</a> instellingen pagina vinden.',
 
     'email_settings' => 'E-mail instellingen',
-    'email_settings_help' => 'Vooraleer PHP Censor je build status e-mails kan sturen,
+    'email_settings_help' => 'Vooraleer Action CI PHP je build status e-mails kan sturen,
 dien je eerst je SMTP instellingen te configureren.',
 
     'application_id' => 'Toepassings ID',
@@ -419,7 +419,7 @@ dien je eerst je SMTP instellingen te configureren.',
     '3_hours' => '3 uur',
 
     // Plugins
-    'cannot_update_composer' => 'PHP Censor kan composer.json niet aanpassen gezien het niet schrijfbaar is.',
+    'cannot_update_composer' => 'Action CI PHP kan composer.json niet aanpassen gezien het niet schrijfbaar is.',
     'x_has_been_removed' => '%s werd verwijderd.',
     'x_has_been_added' => '%s werd toegevoegd aan composer.json en zal geïnstalleerd worden de volgende
 keer je composer update uitvoert.',
@@ -466,12 +466,12 @@ keer je composer update uitvoert.',
 
     // Update
     'update_app' => 'Update de database naar het beeld van gewijzigde modellen.',
-    'updating_app' => 'PHP Censor database wordt geüpdatet:',
-    'not_installed' => 'PHP Censor lijkt niet geïnstalleerd te zijn.',
-    'install_instead' => 'Gelieve PHP Censor via php-censor:install te installeren.',
+    'updating_app' => 'Action CI PHP database wordt geüpdatet:',
+    'not_installed' => 'Action CI PHP lijkt niet geïnstalleerd te zijn.',
+    'install_instead' => 'Gelieve Action CI PHP via php-censor:install te installeren.',
 
     // Create Build Command
-    'add_to_queue_failed' => 'Build is aangemaakt, maar kon niet aan de buildwachtrij worden toegevoegd. Dit gebeurt meestal wanneer PHP Censor is ingesteld om een beanstalkd-server te gebruiken die niet bestaat, of wanneer je beanstalkd-server is gestopt.',
+    'add_to_queue_failed' => 'Build is aangemaakt, maar kon niet aan de buildwachtrij worden toegevoegd. Dit gebeurt meestal wanneer Action CI PHP is ingesteld om een beanstalkd-server te gebruiken die niet bestaat, of wanneer je beanstalkd-server is gestopt.',
 
     // Build Plugins:
     'passing_build' => 'Slagende build',

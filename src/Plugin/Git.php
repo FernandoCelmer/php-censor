@@ -103,7 +103,7 @@ class Git extends Plugin
     protected function runTagAction($options)
     {
         $tagName = date('Ymd-His');
-        $message = sprintf('Tag created by PHP Censor: %s', date('Y-m-d H:i:s'));
+        $message = sprintf('Tag created by Action CI PHP: %s', date('Y-m-d H:i:s'));
 
         if (array_key_exists('name', $options)) {
             $tagName = $this->builder->interpolate($options['name'], true);

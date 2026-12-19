@@ -33,7 +33,7 @@ final class InitialMigrationV2 extends AbstractMigration
         }
 
         if ($isIssetBuild || ($isIssetBuilds && !$this->getLatestV1Migration())) {
-            throw new RuntimeException('You should upgrade your PHP Censor to latest 1.3 release before you can upgrade it to release 2.0');
+            throw new RuntimeException('You should upgrade your Action CI PHP to latest 1.3 release before you can upgrade it to release 2.0');
         }
 
         return !$isIssetBuilds;

@@ -16,7 +16,7 @@ return [
     'login_with' => 'Log masuk dengan %s',
     'openid_error_generic' => 'Log masuk melalui %s gagal. Sila cuba lagi.',
     'openid_error_no_email' => 'Pembekal identiti anda tidak memberikan alamat e-mel.',
-    'openid_error_not_allowed' => 'Akaun anda tidak dibenarkan mengakses PHP Censor.',
+    'openid_error_not_allowed' => 'Akaun anda tidak dibenarkan mengakses Action CI PHP.',
     'openid_error_email_not_verified' => 'Alamat e-mel anda belum disahkan oleh pembekal identiti anda.',
     'openid_error_account_exists' => 'Akaun dengan e-mel ini sudah wujud. Log masuk dengan kata laluan anda.',
     'reset_openid_account' => 'Akaun ini log masuk melalui single sign-on; tiada kata laluan untuk ditetapkan semula.',
@@ -34,7 +34,7 @@ return [
     'reset_no_user_exists' => 'Tidak ada pengguna yang dijumpai dengan e-mel ini, sila cuba lagi.',
     'reset_email_body' => 'Helo %s,
 
-Kamu mendapatkan email ini dikarenakan kamu, atau orang lain, telah melakukan request password baru di PHP Censor.
+Kamu mendapatkan email ini dikarenakan kamu, atau orang lain, telah melakukan request password baru di Action CI PHP.
 
 Jika ini adalah kamu, silakan ikuti link url ini untuk melanjutkan: %ssession/reset-password/%d/%s
 
@@ -42,7 +42,7 @@ Atau jika tidak, abaikan email ini.
 
 Terima kasih,
 
-PHP Censor',
+Action CI PHP',
 
     'reset_email_title' => 'Kata Laluan Tukar Sensor PHP untuk %s',
     'reset_invalid' => 'Permintaan penetapan semula kata laluan tidak sah.',
@@ -347,7 +347,7 @@ PHP Censor',
                             <a href="https://github.com/settings/applications"> aplikasi </a> kawasan tetapan. ',
 
     'email_settings' => 'Tetapan E-mel',
-    'email_settings_help' => 'Sebelum PHP Censor dapat menghantar e-mel status binaan,
+    'email_settings_help' => 'Sebelum Action CI PHP dapat menghantar e-mel status binaan,
                                 anda perlu mengkonfigurasi tetapan SMTP anda di bawah. ',
 
     'application_id' => 'ID Aplikasi',
@@ -421,13 +421,13 @@ PHP Censor',
 
     // Update
     'update_app' => 'Update pangkalan data untuk menggambarkan model yang diubah.',
-    'updating_app' => 'Updating PHP Censor database: ',
+    'updating_app' => 'Updating Action CI PHP database: ',
     'not_installed' => 'Sensor PHP nampaknya tidak diinstall.',
     'install_instead' => 'Sila pasang Sensor PHP melalui sensor php:Install sebaliknya.',
 
     // Create Build Command
     'add_to_queue_failed' => 'Build created successfully, but failed to add to build queue. This usually happens
-                                when PHP Censor is set to use a beanstalkd server that does not exist,
+                                when Action CI PHP is set to use a beanstalkd server that does not exist,
                                 or your beanstalkd server has stopped.',
 
     // Build Plugins:

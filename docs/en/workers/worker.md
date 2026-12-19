@@ -1,11 +1,11 @@
 Run builds using a worker
 =========================
 
-The PHP Censor Worker runs in the background on your server and waits for new builds to be added to a Beanstalkd queue.
+The Action CI PHP Worker runs in the background on your server and waits for new builds to be added to a Beanstalkd queue.
 Unless already running a build, the worker will pick up and start running new builds almost immediately after their
 creation.
 
-The worker is the recommended way to run PHP Censor builds. You can run several workers all watching one queue,
+The worker is the recommended way to run Action CI PHP builds. You can run several workers all watching one queue,
 allowing jobs to be run simultaneously without the overhead of polling your database.
 
 Pre-Requisites
@@ -16,13 +16,13 @@ Pre-Requisites
 
 * Systemd or [Supervisord](http://supervisord.org/) needs to be installed and running on your server.
 
-Setting up the PHP Censor worker
+Setting up the Action CI PHP worker
 --------------------------------
 
 ### On a new installation
 
-Setting up the worker on a new installation of PHP Censor is as simple as entering the appropriate values for your 
-Beanstalkd server hostname and queue name when running the PHP Censor installer. By default, the installer assumes that 
+Setting up the worker on a new installation of Action CI PHP is as simple as entering the appropriate values for your 
+Beanstalkd server hostname and queue name when running the Action CI PHP installer. By default, the installer assumes that 
 you'll be using beanstalkd on `localhost:11300` and will use the queue name `php-censor-queue`.
 
 ### On an existing installation
@@ -39,7 +39,7 @@ php-censor:
     lifetime:  600
 ```
 
-Running the PHP Censor worker
+Running the Action CI PHP worker
 -----------------------------
 
 ### By Systemd
@@ -73,7 +73,7 @@ Check that it works properly by `systemctl status php-censor@1.service`
 
 ### By Supervisord
 
-Also you can use Supervisord to run the worker. Once you've set up PHP Censor to add your jobs to a beanstalkd queue, 
+Also you can use Supervisord to run the worker. Once you've set up Action CI PHP to add your jobs to a beanstalkd queue, 
 you need to start the worker so that it can pick up and run your builds. On most servers, it is best to manage this 
 using supervisord. The following instructions work on Ubuntu, but will need slight amendments for other distributions.
 
@@ -94,10 +94,10 @@ numprocs=2
 ```
 
 You'll need to edit the '/path/to/php-censor', the `user` value and the `environment` value to suit your server. 
-The user needs to be an actual system user with suitable permissions to execute PHP and PHP Censor.
+The user needs to be an actual system user with suitable permissions to execute PHP and Action CI PHP.
 
 Once you've created this file, simply restart supervisord using the command `service supervisor restart` and 2 
-instances of PHP Censor's worker should start immediately. You can verify this by running the command 
+instances of Action CI PHP's worker should start immediately. You can verify this by running the command 
 `ps aux | grep php-censor`, which should give you output as follows:
 
 ```
@@ -118,4 +118,4 @@ But keep in mind: it won't restart your worker if it fails and can be inconvenie
 with other solutions. So, it's good for debug purposes or as temporary solution.
 
 
-That's it! Now, whenever you create a new build in PHP Censor, it should start building immediately.
+That's it! Now, whenever you create a new build in Action CI PHP, it should start building immediately.

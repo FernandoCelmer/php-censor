@@ -9,13 +9,13 @@ return [
     'default' => 'По умолчанию',
 
     // Log in:
-    'log_in_to_app' => 'Войти в PHP Censor',
+    'log_in_to_app' => 'Войти в Action CI PHP',
     'login_error' => 'Неправильный email или пароль',
     'forgotten_password_link' => 'Забыли пароль?',
     'login_with' => 'Войти через %s',
     'openid_error_generic' => 'Не удалось войти через %s. Попробуйте ещё раз.',
     'openid_error_no_email' => 'Ваш поставщик идентификации не передал адрес электронной почты.',
-    'openid_error_not_allowed' => 'Вашей учётной записи запрещён доступ к PHP Censor.',
+    'openid_error_not_allowed' => 'Вашей учётной записи запрещён доступ к Action CI PHP.',
     'openid_error_email_not_verified' => 'Ваш адрес электронной почты не подтверждён поставщиком идентификации.',
     'openid_error_account_exists' => 'Учётная запись с этой почтой уже существует. Войдите с паролем.',
     'reset_openid_account' => 'Эта учётная запись входит через единый вход (SSO); пароля для сброса нет.',
@@ -33,7 +33,7 @@ return [
     'reset_no_user_exists' => 'Пользователь с таким email-адресом не найден, пожалуйста, попробуйте еще раз.',
     'reset_email_body' => 'Привет %s,
 
-Вы получили это письмо, потому что вы или кто-то другой запросили сброс пароля в PHP Censor.
+Вы получили это письмо, потому что вы или кто-то другой запросили сброс пароля в Action CI PHP.
 
 Если это были вы, пожалуйста, перейдите по ссылке для сброса пароля: %ssession/reset-password/%d/%s,
 
@@ -41,9 +41,9 @@ return [
 
 Спасибо,
 
-PHP Censor',
+Action CI PHP',
 
-    'reset_email_title' => 'Сброс пароля PHP Censor для %s',
+    'reset_email_title' => 'Сброс пароля Action CI PHP для %s',
     'reset_invalid' => 'Некорректный запрос на сброс пароля.',
     'email_address' => 'Email',
     'login' => 'Логин / Email',
@@ -143,7 +143,7 @@ PHP Censor',
     'public_key_fingerprint' => 'Отпечаток',
     'copy_to_clipboard' => 'Копировать',
     'copied' => 'Скопировано',
-    'build_config' => 'Конфигурация сборки проекта для PHP Censor
+    'build_config' => 'Конфигурация сборки проекта для Action CI PHP
                        (если вы не добавили файл .php-censor.yml в репозиторий вашего проекта)',
     'default_branch' => 'Ветка по умолчанию',
     'default_branch_only' => 'Собирать только ветку по умолчанию',
@@ -328,20 +328,20 @@ PHP Censor',
     // Settings:
     'settings_saved' => 'Ваши настройки были сохранены.',
     'settings_check_perms' => 'Ваши настройки не могут быть сохранены, проверьте права на файл настроек config.yml.',
-    'settings_cannot_write' => 'PHP Censor не может записать config.yml файл, настройки не могут быть сохранены корректно, пока это не будет исправлено.',
+    'settings_cannot_write' => 'Action CI PHP не может записать config.yml файл, настройки не могут быть сохранены корректно, пока это не будет исправлено.',
     'settings_github_linked' => 'Ваш GitHub аккаунт привязан.',
     'settings_github_not_linked' => 'Ваш GitHub аккаунт не может быть привязан.',
     'build_settings' => 'Настройки сборки',
     'github_application' => 'GitHub приложение',
     'github_sign_in' => 'Перед тем как начать использовать GitHub аккаунт, вам необходимо <a href="%s">войти</a> и разрешить доступ для
-                            PHP Censor до вашего аккаунта.',
-    'github_app_linked' => 'PHP Censor успешно привязал GitHub аккаунт.',
+                            Action CI PHP до вашего аккаунта.',
+    'github_app_linked' => 'Action CI PHP успешно привязал GitHub аккаунт.',
     'github_where_to_find' => 'Где это найти...',
     'github_where_help' => 'Если вы владелец приложения, которое вы хотели бы использовать, то вы можете найти информацию об этом в разделе
     <a href="https://github.com/settings/applications">applications</a> настроек.',
 
     'email_settings' => 'Настройки email',
-    'email_settings_help' => 'Перед тем, как PHP Censor начнет отсылать статус сборок по почте,
+    'email_settings_help' => 'Перед тем, как Action CI PHP начнет отсылать статус сборок по почте,
                                 вам необходимо настроить параметры SMTP ниже.',
 
     'application_id' => 'ID приложения',
@@ -366,7 +366,7 @@ PHP Censor',
     '3_hours' => '3 часов',
 
     // Plugins
-    'cannot_update_composer' => 'PHP Censor не может обновить composer.json, если он недоступен на запись.',
+    'cannot_update_composer' => 'Action CI PHP не может обновить composer.json, если он недоступен на запись.',
     'x_has_been_removed' => '%s был удален.',
     'x_has_been_added' => '%s был добавлен в composer.json и будет установлен, как только вы запустите composer update.',
     'enabled_plugins' => 'Включенные плагины',
@@ -414,12 +414,12 @@ PHP Censor',
 
     // Update
     'update_app' => 'Обновите базу данных с учетом обновленных моделей.',
-    'updating_app' => 'Обновление базы данных PHP Censor: ',
-    'not_installed' => 'PHP Censor не может быть установлен.',
-    'install_instead' => 'Пожалуйста, установите PHP Censor с помощью команды php-censor:install.',
+    'updating_app' => 'Обновление базы данных Action CI PHP: ',
+    'not_installed' => 'Action CI PHP не может быть установлен.',
+    'install_instead' => 'Пожалуйста, установите Action CI PHP с помощью команды php-censor:install.',
 
     // Create Build Command
-    'add_to_queue_failed' => 'Сборка успешно создана, но возникла проблема при добавлении сборки в очередь. Обычно такое происходит, когда PHP Censor пытается работать с несуществующим или остановленным сервером очередей Beanstalkd.',
+    'add_to_queue_failed' => 'Сборка успешно создана, но возникла проблема при добавлении сборки в очередь. Обычно такое происходит, когда Action CI PHP пытается работать с несуществующим или остановленным сервером очередей Beanstalkd.',
 
     // Build Plugins:
     'passing_build' => 'Успех сборки',

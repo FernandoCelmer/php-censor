@@ -77,7 +77,7 @@ class EmailNotify extends Plugin
 
         $sendFailures = $this->sendSeparateEmails(
             $addresses,
-            sprintf('PHP Censor - %s - %s', $projectName, $buildStatus),
+            sprintf('Action CI PHP - %s - %s', $projectName, $buildStatus),
             $body
         );
 

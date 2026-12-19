@@ -1,7 +1,7 @@
 Automatically building commits pushed to Subversion
 ===================================================
 
-PHP Censor can build [Subversion](https://subversion.apache.org/) (Svn) repositories. Subversion has no built-in
+Action CI PHP can build [Subversion](https://subversion.apache.org/) (Svn) repositories. Subversion has no built-in
 webhooks, so a build is triggered from a repository hook script by sending an HTTP request to:
 
 ```

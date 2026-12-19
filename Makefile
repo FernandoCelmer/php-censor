@@ -52,7 +52,7 @@ rector: php-info install ## Run Rector check
 rector-fix: php-info install ## Run Rector fix
 	$(PHP) vendor/bin/rector --clear-cache
 
-run-worker: php-info install ## Run PHP Censor worker
+run-worker: php-info install ## Run Action CI PHP worker
 	$(PHP) bin/console php-censor:worker -v
 
 .PHONY: php-info list install install-force update tests-unit tests-unit-coverage tests tests-coverage up-test-dbs down-test-dbs mutation-test code-style-fix psalm rector rector-fix run-worker

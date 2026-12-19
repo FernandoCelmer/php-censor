@@ -11,7 +11,7 @@ Requirements
 * A database: MySQL/MariaDB, PostgreSQL or SQLite.
 * Beanstalkd and a process manager (Systemd or Supervisord) if you are going to use the [worker](workers/worker.md).
 
-* Go to the directory in which you want to install PHP Censor, for example: `/var/www`:
+* Go to the directory in which you want to install Action CI PHP, for example: `/var/www`:
 
 ```bash
 cd /var/www
@@ -43,7 +43,7 @@ aptitude install beanstalkd
 /etc/init.d/beanstalkd start
 ```
 
-* Install PHP Censor itself:
+* Install Action CI PHP itself:
 
 ```bash
 cd ./php-censor.local
@@ -91,9 +91,9 @@ cd ./php-censor.local
 ```
 
 * [Add a virtual host to your web server](virtual_host.md), pointing to the `public` directory within your new
-  PHP Censor directory. You'll need to set up rewrite rules to point all non-existent requests to PHP Censor;
+  Action CI PHP directory. You'll need to set up rewrite rules to point all non-existent requests to Action CI PHP;
 
-* [Set up the PHP Censor Worker](workers/worker.md);
+* [Set up the Action CI PHP Worker](workers/worker.md);
 
 ## Running locally with SQLite
 
@@ -109,5 +109,5 @@ php -S 127.0.0.1:8080 -t public public/index.php
 
 ## Installing via Docker
 
-If you want to install PHP Censor as a Docker container, you can use
+If you want to install Action CI PHP as a Docker container, you can use
 [php-censor/docker-php-censor](https://github.com/php-censor/docker-php-censor) project.

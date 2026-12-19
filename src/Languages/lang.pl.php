@@ -10,13 +10,13 @@ return [
     'default' => 'Domyślne',
 
     // Log in:
-    'log_in_to_app' => 'Zaloguj się do PHP Censor',
+    'log_in_to_app' => 'Zaloguj się do Action CI PHP',
     'login_error' => 'Nieprawidłowy email lub hasło',
     'forgotten_password_link' => 'Zapomniałeś hasła?',
     'login_with' => 'Zaloguj się przez %s',
     'openid_error_generic' => 'Logowanie przez %s nie powiodło się. Spróbuj ponownie.',
     'openid_error_no_email' => 'Twój dostawca tożsamości nie przekazał adresu e-mail.',
-    'openid_error_not_allowed' => 'Twoje konto nie ma dostępu do PHP Censor.',
+    'openid_error_not_allowed' => 'Twoje konto nie ma dostępu do Action CI PHP.',
     'openid_error_email_not_verified' => 'Twój adres e-mail nie został zweryfikowany przez dostawcę tożsamości.',
     'openid_error_account_exists' => 'Konto z tym adresem e-mail już istnieje. Zaloguj się hasłem.',
     'reset_openid_account' => 'To konto loguje się przez jednokrotne logowanie (SSO); nie ma hasła do zresetowania.',
@@ -35,7 +35,7 @@ resetujący hasło.',
     'reset_no_user_exists' => 'Użytkownik o takim emailu nie istnieje. Spróbuj jeszcze raz.',
     'reset_email_body' => 'Witaj %s,
 
-Otrzymałeś ten email ponieważ Ty, lub ktoś inny, wysłał prośbę o zmianę hasła w PHP Censor.
+Otrzymałeś ten email ponieważ Ty, lub ktoś inny, wysłał prośbę o zmianę hasła w Action CI PHP.
 
 Jeśli to faktycznie Ty, kliknij w następujący link aby zresetować hasło: %ssession/reset-password/%d/%s
 
@@ -43,9 +43,9 @@ Jeśli nie, zignoruj tego emaila i wszystko pozostanie bez zmian,
 
 Pozdrawiamy,
 
-PHP Censor',
+Action CI PHP',
 
-    'reset_email_title' => 'Reset Hasła PHP Censor dla %s',
+    'reset_email_title' => 'Reset Hasła Action CI PHP dla %s',
     'reset_invalid' => 'Prośba o zmianę hasła jest nieważna.',
     'email_address' => 'Adres email',
     'login' => 'Login / Email Address',
@@ -149,7 +149,7 @@ od wybranego kodu źródłowego platformy hostingowej.',
     'public_key_fingerprint' => 'Odcisk',
     'copy_to_clipboard' => 'Kopiuj',
     'copied' => 'Skopiowano',
-    'build_config' => 'PHP Censor zbudowało config dla tego projektu
+    'build_config' => 'Action CI PHP zbudowało config dla tego projektu
 (jeśli nie możesz dodać pliku .php-censor.yml do repozytorium projektu)',
     'default_branch' => 'Domyślna nazwa gałęzi',
     'default_branch_only' => 'Buduj tylko domyślną gałąź',
@@ -380,20 +380,20 @@ Services</a> repozytoria Bitbucket.',
     // Settings:
     'settings_saved' => 'Ustawienia zostały zapisane.',
     'settings_check_perms' => 'Twoje ustawienia nie mogły zostać zapisane. Sprawdź uprawnienia do pliku config.yml.',
-    'settings_cannot_write' => 'PHP Censor nie może zapisać do pliku config.yml. Dopóty nie będzie można poprawnie zachować ustawie,
+    'settings_cannot_write' => 'Action CI PHP nie może zapisać do pliku config.yml. Dopóty nie będzie można poprawnie zachować ustawie,
 dopóki nie będzie to naprawione.',
     'settings_github_linked' => 'Połaczono z Twoim kontem Github',
     'settings_github_not_linked' => 'Nie udało się połaczyć z Twoim kontem Github',
     'build_settings' => 'Ustawienia budowania',
     'github_application' => 'Aplikacja GitHub',
-    'github_sign_in' => 'Zanim będzie można zacząć korzystać z GitHub, musisz najpierw  <a href="%s">Sign in</a>, a następnie udzielić dostęp dla PHP Censor do Twojego konta.',
-    'github_app_linked' => 'PHP Censor zostało pomyślnie połączone z konten GitHub.',
+    'github_sign_in' => 'Zanim będzie można zacząć korzystać z GitHub, musisz najpierw  <a href="%s">Sign in</a>, a następnie udzielić dostęp dla Action CI PHP do Twojego konta.',
+    'github_app_linked' => 'Action CI PHP zostało pomyślnie połączone z konten GitHub.',
     'github_where_to_find' => 'Gdzie można znaleźć...',
     'github_where_help' => 'Jeśli to jest Twoja aplikacjia i chcesz jej użyć to więcej informacji znajdziesz w sekcji ustawień:
  <a href="https://github.com/settings/applications">applications</a>',
 
     'email_settings' => 'Ustawienia Email',
-    'email_settings_help' => 'Aby PHP Censor mógł wysyłać emaile z stanem budowy, musisz najpierw skonfigurować poniższe ustawienia SMTP.',
+    'email_settings_help' => 'Aby Action CI PHP mógł wysyłać emaile z stanem budowy, musisz najpierw skonfigurować poniższe ustawienia SMTP.',
 
     'application_id' => 'ID Aplikacji',
     'application_secret' => 'Klucz Secret aplikacji',
@@ -417,7 +417,7 @@ dopóki nie będzie to naprawione.',
     '3_hours' => '3 Godzinach',
 
     // Plugins
-    'cannot_update_composer' => 'PHP Censor nie może zaktualizować copmposer.json, ponieważ nie ma uprawnień do zapisu.',
+    'cannot_update_composer' => 'Action CI PHP nie może zaktualizować copmposer.json, ponieważ nie ma uprawnień do zapisu.',
     'x_has_been_removed' => 'Usunięto %s. ',
     'x_has_been_added' => 'Dodano %s do composer.json. Zostanie zainstalowane po
 wywołaniu polecenia composer update.',
@@ -464,12 +464,12 @@ wywołaniu polecenia composer update.',
 
     // Update
     'update_app' => 'Zaktualizuj bazę danych zgodnie ze zmodyfikowanymi modelami.',
-    'updating_app' => 'Aktualizacja bazy danych PHP Censor:',
-    'not_installed' => 'Wygląda na to, że PHP Censor nie jest zainstalowane.',
-    'install_instead' => 'Proszę zainstalować PHP Censor poprzez php-censor:install',
+    'updating_app' => 'Aktualizacja bazy danych Action CI PHP:',
+    'not_installed' => 'Wygląda na to, że Action CI PHP nie jest zainstalowane.',
+    'install_instead' => 'Proszę zainstalować Action CI PHP poprzez php-censor:install',
 
     // Create Build Command
-    'add_to_queue_failed' => 'Budowanie zostało utworzone, ale nie udało się dodać go do kolejki budowań. Zwykle dzieje się tak, gdy PHP Censor jest skonfigurowany do korzystania z nieistniejącego serwera beanstalkd lub gdy serwer beanstalkd został zatrzymany.',
+    'add_to_queue_failed' => 'Budowanie zostało utworzone, ale nie udało się dodać go do kolejki budowań. Zwykle dzieje się tak, gdy Action CI PHP jest skonfigurowany do korzystania z nieistniejącego serwera beanstalkd lub gdy serwer beanstalkd został zatrzymany.',
 
     // Build Plugins:
     'passing_build' => 'Pomijanie Budowania',

@@ -1,12 +1,12 @@
-Project Build Configurations in PHP Censor
+Project Build Configurations in Action CI PHP
 ==========================================
 
 Configuration methods
 ---------------------
 
-For builds configuration *PHP Censor* uses description in YAML (Like in [Travis CI](https://travis-ci.org)).
+For builds configuration *Action CI PHP* uses description in YAML (Like in [Travis CI](https://travis-ci.org)).
 
-There are several ways of configuring build in *PHP Censor* project:
+There are several ways of configuring build in *Action CI PHP* project:
 
 1. Adding a project without any config (The easiest way).  
 
@@ -133,7 +133,7 @@ deploy:
   deployer_step:
     plugin:      deployer
     webhook_url: "http://deployer.local/deploy/QZaF1bMIUqbMFTmKDmgytUuykRN0cjCgW9SooTnwkIGETAYhDTTYoR8C431t"
-    reason:      "PHP Censor Build #%BUILD_ID% - %COMMIT_MESSAGE%"
+    reason:      "Action CI PHP Build #%BUILD_ID% - %COMMIT_MESSAGE%"
     update_only: true
 
 complete:
@@ -271,7 +271,7 @@ plugin executable file**. Possible option values are:
     * `local` - In the first place search in the build directory `vendor/bin`, then - in `global`, then - in `system`, 
 then - in `priority_path`;
 
-    * `global` - In the first place search in the directory `vendor/bin` *PHP Censor*,  then - in `local`, then - in 
+    * `global` - In the first place search in the directory `vendor/bin` *Action CI PHP*,  then - in `local`, then - in 
 `system`, then - in `priority_path`;
     
     * `system` - In the first place search among the system utilities (`/bin`, `/usr/bin` etc., use `which`), then - 

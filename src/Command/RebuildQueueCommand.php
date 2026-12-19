@@ -30,7 +30,7 @@ class RebuildQueueCommand extends Command
     {
         $this
             ->setName('php-censor:rebuild-queue')
-            ->setDescription('Rebuilds the PHP Censor worker queue.')
+            ->setDescription('Rebuilds the Action CI PHP worker queue.')
         ;
     }
 

@@ -32,7 +32,7 @@ use function substr;
 use function trim;
 
 /**
- * Account policy: maps validated OpenID Connect claims to a PHP Censor user
+ * Account policy: maps validated OpenID Connect claims to a Action CI PHP user
  * (known identity, email linking, auto-creation, admin sync).
  */
 class AccountResolver

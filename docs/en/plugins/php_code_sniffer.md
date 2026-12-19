@@ -57,6 +57,6 @@ The following general options can also be used:
 * **binary_path** [string, optional] - Allows you to provide a path to the binary vendor/bin, or a system-provided.
 * **priority_path** [string, optional] - Priority path for locating the plugin binary (Allowable values: 
   `local` (Local current build path) | 
-  `global` (Global PHP Censor 'vendor/bin' path) |
+  `global` (Global Action CI PHP 'vendor/bin' path) |
   `system` (OS System binaries path, /bin:/usr/bin etc.). 
   Default order: local -> global -> system)

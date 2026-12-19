@@ -58,7 +58,7 @@ class InstallCommand extends Command
                 'url',
                 null,
                 InputOption::VALUE_OPTIONAL,
-                'PHP Censor installation URL'
+                'Action CI PHP installation URL'
             )
             ->addOption('db-type', null, InputOption::VALUE_OPTIONAL, 'Database type')
             ->addOption('db-host', null, InputOption::VALUE_OPTIONAL, 'Database host')
@@ -116,7 +116,7 @@ class InstallCommand extends Command
                 'Take config from file and ignore options'
             )
 
-            ->setDescription('Install PHP Censor')
+            ->setDescription('Install Action CI PHP')
         ;
     }
 
@@ -131,7 +131,7 @@ class InstallCommand extends Command
 
         $output->writeln('');
         $output->writeln('<info>***************************************</info>');
-        $output->writeln('<info>*  Welcome to PHP Censor installation *</info>');
+        $output->writeln('<info>*  Welcome to Action CI PHP installation *</info>');
         $output->writeln('<info>***************************************</info>');
         $output->writeln('');
 
@@ -181,8 +181,8 @@ class InstallCommand extends Command
 
             if (!empty($content)) {
                 $output->writeln(
-                    '<error>The PHP Censor config file exists and is not empty. ' .
-                    'PHP Censor is already installed!</error>'
+                    '<error>The Action CI PHP config file exists and is not empty. ' .
+                    'Action CI PHP is already installed!</error>'
                 );
 
                 return false;
@@ -204,7 +204,7 @@ class InstallCommand extends Command
 
         if (!(version_compare(\PHP_VERSION, '8.4.0') >= 0)) {
             $output->writeln('');
-            $output->writeln('<error>PHP Censor requires at least PHP 8.4! Installed PHP ' . \PHP_VERSION . '</error>');
+            $output->writeln('<error>Action CI PHP requires at least PHP 8.4! Installed PHP ' . \PHP_VERSION . '</error>');
             $errors = true;
         }
 
@@ -224,7 +224,7 @@ class InstallCommand extends Command
             if (!function_exists($function)) {
                 $output->writeln('');
                 $output->writeln(
-                    '<error>PHP Censor needs to be able to call the ' . $function .
+                    '<error>Action CI PHP needs to be able to call the ' . $function .
                     '() function. Is it disabled in php.ini?</error>'
                 );
                 $errors = true;
@@ -232,7 +232,7 @@ class InstallCommand extends Command
         }
 
         if ($errors) {
-            throw new RuntimeException('PHP Censor cannot be installed, as not all requirements are met. Please review the errors above before continuing.');
+            throw new RuntimeException('Action CI PHP cannot be installed, as not all requirements are met. Please review the errors above before continuing.');
         }
 
         $output->writeln('');
@@ -294,7 +294,7 @@ class InstallCommand extends Command
                 'max_files' => 0,
             ],
             'email_settings' => [
-                'from_address' => 'PHP Censor <no-reply@php-censor.local>',
+                'from_address' => 'Action CI PHP <no-reply@php-censor.local>',
                 'smtp_address' => null,
                 'smtp_port' => null,
                 'smtp_username' => null,
@@ -561,7 +561,7 @@ class InstallCommand extends Command
             return true;
         } catch (Throwable $ex) {
             $output->writeln(
-                '<error>PHP Censor could not connect to database with the details provided. ' .
+                '<error>Action CI PHP could not connect to database with the details provided. ' .
                 'Please try again.</error>'
             );
             $output->writeln('<error>' . $ex->getMessage() . '</error>');
@@ -654,7 +654,7 @@ class InstallCommand extends Command
 
             $output->writeln('<info>Default project group created!</info>');
         } catch (Throwable $ex) {
-            $output->writeln('<error>PHP Censor failed to create default project group!</error>');
+            $output->writeln('<error>Action CI PHP failed to create default project group!</error>');
             $output->writeln('<error>' . $ex->getMessage() . '</error>');
 
             return false;

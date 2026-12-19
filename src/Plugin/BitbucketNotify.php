@@ -250,7 +250,7 @@ class BitbucketNotify extends Plugin
         $this->buildStatusRequest($endpoint, 'post', [
             'state' => $state,
             'key' => 'php-censor',
-            'name' => 'PHP Censor',
+            'name' => 'Action CI PHP',
             'url' => APP_URL . 'build/view/' . $this->getBuild()->getId(),
             'description' => '',
         ]);

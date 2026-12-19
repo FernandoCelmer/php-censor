@@ -1,169 +1,87 @@
-[![Minimum PHP version: 8.4.0](https://img.shields.io/badge/php-8.4.0%2B-blue.svg?label=PHP)](https://packagist.org/packages/php-censor/php-censor)
-[![Actions](https://github.com/php-censor/php-censor/actions/workflows/ci.yaml/badge.svg)](https://github.com/php-censor/php-censor/actions)
-[![PHP Censor](http://ci.corpsee.com/build-status/image/2?branch=master&label=PHP%20Censor)](http://ci.corpsee.com/build-status/view/2?branch=master)
-[![Coverage](http://ci.corpsee.com/build-status/phpunit-coverage-image/2?branch=master&label=Coverage)](http://ci.corpsee.com/build-status/view/2?branch=master)
-[![Latest Version](https://img.shields.io/packagist/v/php-censor/php-censor.svg?label=Version)](https://packagist.org/packages/php-censor/php-censor)
-[![Total downloads](https://img.shields.io/packagist/dt/php-censor/php-censor.svg?label=Downloads)](https://packagist.org/packages/php-censor/php-censor)
-[![License](https://img.shields.io/packagist/l/php-censor/php-censor.svg?label=License)](https://packagist.org/packages/php-censor/php-censor)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/actionplatform/action-ci-php/main/docs/assets/icon.svg" alt="Action CI PHP" width="120">
+</p>
 
-# Action CI PHP
+<p align="center">
+  <strong>Self-hosted continuous integration for PHP. Every push built, tested and reported.</strong>
+</p>
 
-**Action CI PHP** is an open source, self-hosted, continuous integration server for PHP projects 
-based on [PHP Censor](https://github.com/php-censor/php-censor), itself a [PHPCI](https://github.com/dancryer/PHPCI) fork.
+<p align="center">
+  <a href="https://github.com/actionplatform/action-ci-php/actions"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/actionplatform/action-ci-php/ci.yaml?branch=main&style=flat-square&label=CI"></a>
+  <img alt="PHP 8.4+" src="https://img.shields.io/badge/PHP-8.4%2B-777bb4?style=flat-square&logo=php&logoColor=white">
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-BSD--2--Clause-blue?style=flat-square"></a>
+</p>
 
-You can learn more about PHP Censor releases at the [release page](/docs/en/releases.md).
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="Action CI PHP dashboard" width="900">
+</p>
 
-[![Dashboard](docs/screenshots/dashboard.png)](docs/screenshots/dashboard.png)
+---
 
-More [screenshots](docs/en/screenshots.md).
+Hosted CI bills by the minute and keeps your code on someone else's machines. **Action CI PHP** runs on your own server: it clones the repository, installs Composer dependencies, runs your tests and code checks, and tells you what broke, with the full log one click away.
 
-* [System requirements](#system-requirements)
-* [Features](#features)
-* [Changelog](#changelog)
-* [Installing](#installing)
-* [Updating](#updating)
-* [Configuring project](#configuring-project)
-* [Migrations](#migrations)
-* [Code style](#code-style)
-* [Tests](#tests)
-* [Documentation](#documentation)
-* [License](#license)
+Part of [Action Platform](https://actionplatform.io). It follows the same UI, the same git-flow and the same release flow as the platform, and it builds on [PHP Censor](https://github.com/php-censor/php-censor).
 
-## System requirements
+## Why
 
-* Unix-like OS (**Windows isn't supported**);
+- **Your server, your data.** No per-minute billing, no code leaving your network.
+- **Zero config to start.** Add a project and it runs Composer, PHPUnit, PHPCodeSniffer, PHPMessDetector, PHPCpd, PHPLoc, lint and technical-debt checks without a config file.
+- **One file when you need more.** Drop a `.php-censor.yml` in the repository to choose plugins, order and failure rules.
+- **Every source.** GitHub, GitLab, Bitbucket, Gogs, plain Git, Mercurial, Subversion or a local directory.
+- **Know when it breaks.** Email, Slack, Telegram, IRC, XMPP and webhooks, plus build status images for your README.
+- **Sign in your way.** Built-in accounts, LDAP or OpenID Connect.
+- **Errors reported.** Set `SENTRY_DSN` and unhandled errors from the web app and the workers reach Sentry.
 
-* PHP 8.4+ (with OpenSSL support and enabled functions: `exec()`, `shell_exec()` and `proc_open()`);
+## Quick start
 
-* Web-server (Nginx or Apache2);
+```bash
+git clone https://github.com/actionplatform/action-ci-php.git
+cd action-ci-php
+composer install --no-dev
+./bin/console php-censor:install
+```
 
-* Database (MySQL/MariaDB, PostgreSQL or SQLite);
+Point your web server at `public/`, run the worker with `./bin/console php-censor:worker`, then open the site and add your first project. See [Installing](docs/en/installing.md) for the web server, queue and database options, or run it with [Docker](docs/en/installing.md#installing-via-docker).
 
-* Beanstalkd queue;
+Requires PHP 8.4+ with OpenSSL and `exec()`, `shell_exec()` and `proc_open()` enabled, a web server (Nginx or Apache), MySQL, PostgreSQL or SQLite, and Beanstalkd for the worker queue. Unix-like systems only.
 
-## Features
-
-* Clone project from [GitHub](docs/en/sources/github.md), [Bitbucket](docs/en/sources/bitbucket.md) (Git/Hg), 
-[GitLab](docs/en/sources/gitlab.md), [Git](docs/en/sources/git.md), Hg (Mercurial), SVN (Subversion) or from local 
-directory;
-
-* Set up and tear down database tests for [PostgreSQL](docs/en/plugins/pgsql.md), [MySQL](docs/en/plugins/mysql.md) or 
-[SQLite](docs/en/plugins/sqlite.md);
-
-* Install [Composer](docs/en/plugins/composer.md) dependencies;
-
-* Run tests for PHPUnit, Atoum, Behat, Codeception and PHPSpec;
-
-* Check code via Lint, PHPParallelLint, Pdepend, PHPCodeSniffer, PHPCpd, PHPCsFixer, PHPDocblockChecker, PHPLoc, 
-PHPMessDetector, PHPTalLint and TechnicalDebt;
-
-* Run through any combination of the other [supported plugins](docs/en/README.md#plugins), including Campfire, 
-CleanBuild, CopyBuild, Deployer, Env, Git, Grunt, Gulp, PackageBuild, Phar, Phing, Shell and Wipe;
-
-* Send notifications to Email, XMPP, Slack, IRC and 
-[Telegram](docs/en/plugins/telegram_notify.md);
-
-* Use your LDAP-server for authentication;
-
-## Changelog
-
-[Versions changelog](CHANGELOG.md).
-
-## Installing
-
-See [Installing](docs/en/installing.md) section in documentation;
-
-## Updating
-
-See [Updating](docs/en/updating.md) section in documentation;
-
-## Configuring project
-
-There are several ways to set up the project:
-
-* Add project without any project config (Runs "zero-config" plugins, including: Composer, TechnicalDebt, PHPLoc, 
-PHPCpd, PHPCodeSniffer, PHPMessDetector, PHPDocblockChecker, PHPParallelLint, PHPUnit and Codeception);
-
-* Similar to [Travis CI](https://travis-ci.org), to support PHP Censor in your project, you simply need to add a 
-`.php-censor.yml` file to the root of your repository;
-
-* Add project config in PHP Censor project page (And it will cancel file config from project repository);
-
-The project config should look something like this:
+## Configure a project
 
 ```yml
 setup:
   composer:
-    action:    "install"
-    directory: "."
+    action: "install"
 test:
   php_unit:
     config: "phpunit.xml"
-  php_mess_detector:
-    allow_failures: true
   php_code_sniffer:
     standard: "PSR12"
-  php_cpd:
-    allow_failures: true
 complete:
   email_notify:
-    default_mailto_address: admin@php-censor.local
+    default_mailto_address: team@example.com
 ```
 
-More details about [configuring project](docs/en/configuring_project.md) in documentation.
+Every option is in [Configuring a project](docs/en/configuring_project.md) and the [plugin reference](docs/en/README.md#plugins).
 
-## Error reporting
+## What it runs
 
-Set `SENTRY_DSN` (or `php-censor.sentry.dsn` in `app/config.yml`) to send unhandled errors from the web app and the console commands to Sentry. `SENTRY_ENVIRONMENT` (or `php-censor.sentry.environment`) names the environment, `production` by default. Without a DSN nothing is sent.
-
-## Migrations
-
-Run to apply latest migrations:
-
-```bash
-cd /path/to/php-censor
-./bin/console php-censor-migrations:migrate
-```
-
-Run to create a new migration:
-
-```bash
-cd /path/to/php-censor
-./bin/console php-censor-migrations:create NewMigrationName
-```
-
-## Code style
-
-```bash
-cd /path/to/php-censor
-
-./vendor/bin/php-cs-fixer fix --allow-risky=yes
-```
-
-## Tests
-
-For Phar plugin tests set `phar.readonly` setting to Off (`0`) in `php.ini` config. Otherwise, the tests will be skipped.
-
-### Only unit tests
-
-```bash
-# Run PHPUnit unit tests without database tests
-make tests-unit
-make tests-unit-coverage
-```
-
-### All tests including integration tests with DB
-
-```bash
-# Run all PHPUnit tests including database tests (starts MySQL and PostgreSQL in Docker)
-make tests
-make tests-coverage
-```
+Tests: PHPUnit, Atoum, Behat, Codeception, PHPSpec. Checks: Lint, PHPParallelLint, Pdepend, PHPCodeSniffer, PHPCpd, PHPCsFixer, PHPDocblockChecker, PHPLoc, PHPMessDetector, PHPTalLint, TechnicalDebt. Also: Composer, CopyBuild, Deployer, Env, Git, Grunt, Gulp, PackageBuild, Phar, Phing, Shell, Wipe and database setup for MySQL, PostgreSQL and SQLite.
 
 ## Documentation
 
-[Full PHP Censor documentation](docs/en/README.md).
+Start at the [documentation index](docs/en/README.md). Useful pages: [Installing](docs/en/installing.md), [Updating](docs/en/updating.md), [Configuring the application](docs/en/configuring_application.md), [Workers](docs/en/workers/worker.md) and [Build status images](docs/en/status.md). Release history is in the [changelog](CHANGELOG.md).
+
+## Contributing
+
+Branches follow git-flow, commits follow Conventional Commits, one pull request per change.
+
+```bash
+./vendor/bin/php-cs-fixer fix --allow-risky=yes
+make tests-unit
+```
+
+Database tests run with `make tests`. The Phar plugin tests need `phar.readonly = 0` in `php.ini`.
 
 ## License
 
-PHP Censor is open source software licensed under the [BSD-2-Clause license](LICENSE).
+BSD-2-Clause. See [LICENSE](LICENSE). Based on PHP Censor, copyright its contributors.

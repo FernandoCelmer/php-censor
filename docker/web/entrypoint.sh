@@ -32,7 +32,7 @@ parse_args() {
     fi
 }
 
-# Check whether PHP Censor database is already initialized
+# Check whether Action CI PHP database is already initialized
 is_installed() {
     php -r '
         $dsn = sprintf("%s:host=%s;port=%s;dbname=%s", getenv("DB_TYPE"), getenv("DB_HOST"), getenv("DB_PORT"), getenv("DB_NAME"));

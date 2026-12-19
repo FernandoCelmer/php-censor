@@ -1,7 +1,7 @@
 Updating
 ========
 
-* Go to your PHP Censor directory (to `/var/www/php-censor.local` for example):
+* Go to your Action CI PHP directory (to `/var/www/php-censor.local` for example):
 
     ```bash
     cd /var/www/php-censor.local

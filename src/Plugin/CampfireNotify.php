@@ -51,7 +51,7 @@ class CampfireNotify extends Plugin
 
         $this->message = $options['message'];
         $version = $this->builder->interpolate('%SYSTEM_VERSION%');
-        $this->userAgent = 'PHP Censor/' . $version;
+        $this->userAgent = 'Action CI PHP/' . $version;
 
         if (isset($options['verbose']) && $options['verbose']) {
             $this->verbose = true;

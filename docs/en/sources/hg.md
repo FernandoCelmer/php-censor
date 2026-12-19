@@ -1,7 +1,7 @@
 Automatically building commits pushed to Mercurial
 ==================================================
 
-PHP Censor can build [Mercurial](https://www.mercurial-scm.org/) (Hg) repositories, including repositories hosted on
+Action CI PHP can build [Mercurial](https://www.mercurial-scm.org/) (Hg) repositories, including repositories hosted on
 Bitbucket (see [Bitbucket (Hg)](bitbucket.md)).
 
 Since Mercurial has no built-in webhook support, trigger a build from your repository hook (for example the

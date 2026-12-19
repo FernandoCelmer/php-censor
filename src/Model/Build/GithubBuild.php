@@ -130,22 +130,22 @@ class GithubBuild extends GitBuild
             case 0:
             case 1:
                 $status = 'pending';
-                $description = 'PHP Censor build running.';
+                $description = 'Action CI PHP build running.';
 
                 break;
             case 2:
                 $status = 'success';
-                $description = 'PHP Censor build passed.';
+                $description = 'Action CI PHP build passed.';
 
                 break;
             case 3:
                 $status = 'failure';
-                $description = 'PHP Censor build failed.';
+                $description = 'Action CI PHP build failed.';
 
                 break;
             default:
                 $status = 'error';
-                $description = 'PHP Censor build failed to complete.';
+                $description = 'Action CI PHP build failed to complete.';
 
                 break;
         }
@@ -166,7 +166,7 @@ class GithubBuild extends GitBuild
                 'state' => $status,
                 'target_url' => $phpCensorUrl . '/build/view/' . $this->getId(),
                 'description' => $description,
-                'context' => 'PHP Censor',
+                'context' => 'Action CI PHP',
             ],
         ]);
 
