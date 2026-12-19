@@ -144,5 +144,7 @@ docker compose -f docker/docker-compose.mysql.yml exec web getent hosts db      
 curl -I http://127.0.0.1:8080/                                                    # login page
 ```
 
+Container hardening, resource limits and how to tune them: [Docker hardening](security/docker.md).
+
 To use the original single-image setup, see
 [php-censor/docker-php-censor](https://github.com/php-censor/docker-php-censor).

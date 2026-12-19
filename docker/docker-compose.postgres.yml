@@ -1,13 +1,29 @@
 name: php-censor-postgres
 
+x-hardening: &hardening
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  restart: unless-stopped
+
 services:
   db:
+    <<: *hardening
     image: postgres:19-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
-    restart: unless-stopped
+    user: postgres
     env_file:
       - ./env/database.pgsql.env
     volumes:
       - postgres_data:/var/lib/postgresql
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid
+      - /var/run/postgresql:size=1m,mode=1777,noexec,nosuid
+    mem_limit: ${DB_MEM_LIMIT:-1g}
+    memswap_limit: ${DB_MEM_LIMIT:-1g}
+    cpus: ${DB_CPUS:-1.0}
+    pids_limit: ${DB_PIDS_LIMIT:-512}
     healthcheck:
       test: ["CMD-SHELL", "pg_isready --host=127.0.0.1 --username=$$POSTGRES_USER --dbname=$$POSTGRES_DB"]
       interval: 2s
@@ -16,15 +32,25 @@ services:
     networks:
       - backend
   queue:
+    <<: *hardening
     image: "schickling/beanstalkd@sha256:19a928e3563973219e44f6c29df2a71103c7db894692ae94b7d0760837877e73"
-    restart: unless-stopped
+    user: "65534:65534"
+    mem_limit: ${QUEUE_MEM_LIMIT:-128m}
+    memswap_limit: ${QUEUE_MEM_LIMIT:-128m}
+    cpus: ${QUEUE_CPUS:-0.5}
+    pids_limit: ${QUEUE_PIDS_LIMIT:-64}
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 11300"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
     networks:
       - queue
   web:
+    <<: *hardening
     build:
       context: ..
       dockerfile: docker/web/Dockerfile
-    restart: unless-stopped
     env_file:
       - ./env/phpcensor.env
     environment:
@@ -34,31 +60,57 @@ services:
       db:
         condition: service_healthy
       queue:
-        condition: service_started
+        condition: service_healthy
     volumes:
       - ./artifacts:/var/www/html/public/artifacts
+      - web_runtime:/var/www/html/runtime
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid
+      - /var/www/html/app:size=1m,uid=82,gid=82,mode=0700,noexec,nosuid
+    mem_limit: ${WEB_MEM_LIMIT:-512m}
+    memswap_limit: ${WEB_MEM_LIMIT:-512m}
+    cpus: ${WEB_CPUS:-1.0}
+    pids_limit: ${WEB_PIDS_LIMIT:-256}
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 9000"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 60s
     networks:
       - frontend
       - backend
       - queue
   nginx:
+    <<: *hardening
     build:
       context: ..
       dockerfile: docker/nginx/Dockerfile
-    restart: unless-stopped
     ports:
-      - "8080:80"
+      - "8080:8080"
     depends_on:
-      - web
+      web:
+        condition: service_healthy
     volumes:
       - ./artifacts:/var/www/html/public/artifacts:ro
+    tmpfs:
+      - /tmp:size=64m,mode=1777,noexec,nosuid
+    mem_limit: ${NGINX_MEM_LIMIT:-128m}
+    memswap_limit: ${NGINX_MEM_LIMIT:-128m}
+    cpus: ${NGINX_CPUS:-0.5}
+    pids_limit: ${NGINX_PIDS_LIMIT:-64}
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 8080"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
     networks:
       - frontend
   worker:
+    <<: *hardening
     build:
       context: ..
       dockerfile: docker/worker/Dockerfile
-    restart: unless-stopped
     env_file:
       - ./env/phpcensor.env
     environment:
@@ -68,11 +120,25 @@ services:
       db:
         condition: service_healthy
       queue:
-        condition: service_started
+        condition: service_healthy
       web:
         condition: service_started
     volumes:
       - ./artifacts:/var/www/html/public/artifacts
+      - worker_runtime:/var/www/html/runtime
+    tmpfs:
+      - /tmp:size=${WORKER_TMP_SIZE:-512m},mode=1777
+      - /var/www/html/app:size=1m,uid=82,gid=82,mode=0700,noexec,nosuid
+    mem_limit: ${WORKER_MEM_LIMIT:-1g}
+    memswap_limit: ${WORKER_MEM_LIMIT:-1g}
+    cpus: ${WORKER_CPUS:-2.0}
+    pids_limit: ${WORKER_PIDS_LIMIT:-512}
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f '[b]in/console php-censor:worker' > /dev/null"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 60s
     networks:
       - backend
       - queue
@@ -92,3 +158,5 @@ networks:
 
 volumes:
   postgres_data:
+  web_runtime:
+  worker_runtime:
