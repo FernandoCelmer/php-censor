@@ -17,13 +17,13 @@
     color: var(--text-primary);
 }
 
-.ap-ui .content a:not(.btn):not(.small-box-footer) {
+.ap-ui .content a:not(.btn):not(.small-box-footer):not(.pagination a):not(.dropdown-menu a):not(.nav a) {
     text-decoration: underline;
     text-decoration-color: var(--border-hover);
     text-underline-offset: 3px;
 }
 
-.ap-ui .content a:not(.btn):not(.small-box-footer):hover {
+.ap-ui .content a:not(.btn):not(.small-box-footer):not(.pagination a):not(.dropdown-menu a):not(.nav a):hover {
     text-decoration-color: var(--text-primary);
 }
 
@@ -436,6 +436,7 @@
 
 .ap-ui .label,
 .ap-ui .badge {
+    background-color: transparent !important;
     display: inline-flex;
     align-items: center;
     padding: 2px 8px;
@@ -451,33 +452,35 @@
 .ap-ui .label-success,
 .ap-ui .badge-success {
     border-color: color-mix(in srgb, var(--status-ok) 30%, transparent);
-    background: color-mix(in srgb, var(--status-ok) 10%, transparent);
-    color: var(--status-ok);
+    background: color-mix(in srgb, var(--status-ok) 10%, transparent) !important;
+    color: var(--status-ok) !important;
 }
 
 .ap-ui .label-warning,
 .ap-ui .badge-warning {
     border-color: color-mix(in srgb, var(--status-warn) 30%, transparent);
-    background: color-mix(in srgb, var(--status-warn) 10%, transparent);
-    color: var(--status-warn);
+    background: color-mix(in srgb, var(--status-warn) 10%, transparent) !important;
+    color: var(--status-warn) !important;
 }
 
 .ap-ui .label-danger,
 .ap-ui .badge-danger {
     border-color: color-mix(in srgb, var(--status-bad) 30%, transparent);
-    background: color-mix(in srgb, var(--status-bad) 10%, transparent);
-    color: var(--status-bad);
+    background: color-mix(in srgb, var(--status-bad) 10%, transparent) !important;
+    color: var(--status-bad) !important;
 }
 
 .ap-ui .label-info,
 .ap-ui .label-primary,
 .ap-ui .badge-info {
     border-color: color-mix(in srgb, var(--status-run) 30%, transparent);
-    background: color-mix(in srgb, var(--status-run) 10%, transparent);
-    color: var(--status-run);
+    background: color-mix(in srgb, var(--status-run) 10%, transparent) !important;
+    color: var(--status-run) !important;
 }
 
 .ap-ui .alert {
+    background-color: var(--surface) !important;
+    color: var(--text-primary) !important;
     margin-bottom: var(--space-4);
     padding: var(--space-3) var(--space-4);
     border: 1px solid var(--border);
@@ -489,22 +492,22 @@
 
 .ap-ui .alert-success {
     border-color: color-mix(in srgb, var(--status-ok) 30%, transparent);
-    background: color-mix(in srgb, var(--status-ok) 8%, var(--surface));
+    background: color-mix(in srgb, var(--status-ok) 8%, var(--surface)) !important;
 }
 
 .ap-ui .alert-warning {
     border-color: color-mix(in srgb, var(--status-warn) 30%, transparent);
-    background: color-mix(in srgb, var(--status-warn) 8%, var(--surface));
+    background: color-mix(in srgb, var(--status-warn) 8%, var(--surface)) !important;
 }
 
 .ap-ui .alert-danger {
     border-color: color-mix(in srgb, var(--status-bad) 30%, transparent);
-    background: color-mix(in srgb, var(--status-bad) 8%, var(--surface));
+    background: color-mix(in srgb, var(--status-bad) 8%, var(--surface)) !important;
 }
 
 .ap-ui .alert-info {
     border-color: color-mix(in srgb, var(--status-run) 30%, transparent);
-    background: color-mix(in srgb, var(--status-run) 8%, var(--surface));
+    background: color-mix(in srgb, var(--status-run) 8%, var(--surface)) !important;
 }
 
 .ap-ui .alert a {
@@ -515,7 +518,7 @@
     display: inline-flex;
     flex-wrap: wrap;
     gap: var(--space-1);
-    margin: var(--space-4) 0 0;
+    margin: var(--space-4) 0;
 }
 
 .ap-ui .pagination > li > a,
@@ -722,4 +725,156 @@
 
 .ap-ui .control-group.error .help-block {
     color: var(--status-bad);
+}
+
+.ap-ui .timeline::before {
+    background: var(--border);
+}
+
+.ap-ui .timeline > li > .timeline-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--text-primary);
+    box-shadow: none;
+}
+
+.ap-ui .timeline > li > .timeline-item > .timeline-header {
+    border-bottom-color: var(--border-subtle);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.ap-ui .timeline > li > .timeline-item > .time,
+.ap-ui .timeline-body .ap-muted {
+    color: var(--text-muted);
+}
+
+.ap-ui .timeline > li > .fa {
+    border: 1px solid var(--border);
+    background: var(--surface) !important;
+    color: var(--text-secondary) !important;
+    box-shadow: none;
+}
+
+.ap-ui .timeline > li > .fa.bg-green {
+    color: var(--status-ok) !important;
+}
+
+.ap-ui .timeline > li > .fa.bg-red {
+    color: var(--status-bad) !important;
+}
+
+.ap-ui .timeline > li > .fa.bg-yellow {
+    color: var(--status-warn) !important;
+}
+
+.ap-ui .timeline > li > .fa.bg-blue,
+.ap-ui .timeline > li > .fa.bg-aqua {
+    color: var(--status-run) !important;
+}
+
+.ap-ui .timeline > .time-label > span {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    background: var(--surface-hover) !important;
+    color: var(--text-secondary) !important;
+    font-size: var(--text-xs);
+    font-weight: 500;
+}
+
+.ap-ui .ap-muted {
+    color: var(--text-muted);
+}
+
+.ap-ui .arrow_trend_positive {
+    color: var(--status-ok);
+}
+
+.ap-ui .arrow_trend_negative {
+    color: var(--status-bad);
+}
+
+.ap-ui .ap-num {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.ap-ui .ap-break {
+    word-break: break-all;
+    overflow-wrap: anywhere;
+}
+
+.ap-ui .ap-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+}
+
+.ap-ui .ap-toolbar form {
+    display: inline-flex;
+}
+
+.ap-ui #log pre,
+.ap-ui .ap-log {
+    max-height: 70vh;
+    margin: 0;
+    padding: var(--space-4);
+    overflow: auto;
+    border: 0;
+    border-radius: 0;
+    background: #0a0a0a;
+    color: #e5e5e5;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.ap-ui .project-box {
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.ap-ui.skin-green .ap-page-title h1::before,
+.ap-ui.skin-red .ap-page-title h1::before,
+.ap-ui.skin-yellow .ap-page-title h1::before,
+.ap-ui.skin-blue .ap-page-title h1::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 10px;
+    border-radius: var(--radius-full);
+    vertical-align: middle;
+}
+
+.ap-ui.skin-green .ap-page-title h1::before {
+    background: var(--status-ok);
+}
+
+.ap-ui.skin-red .ap-page-title h1::before {
+    background: var(--status-bad);
+}
+
+.ap-ui.skin-yellow .ap-page-title h1::before {
+    background: var(--status-warn);
+}
+
+.ap-ui.skin-blue .ap-page-title h1::before {
+    background: var(--status-run);
+}
+
+.ap-ui .ap-ml {
+    margin-left: 10px;
+}
+
+.ap-ui .ap-inline {
+    display: inline-block;
+}
+
+.ap-ui .ap-toolbar::before,
+.ap-ui .ap-toolbar::after {
+    display: none;
 }
