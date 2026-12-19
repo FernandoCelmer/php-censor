@@ -354,7 +354,7 @@ details.ap-rail-group:not([open]) .ap-rail-chevron {
     color: var(--text-muted);
 }
 
-.ap-panel {
+.ap-context-panel {
     display: flex;
     flex-direction: column;
     width: 220px;
@@ -796,7 +796,7 @@ details.ap-rail-group:not([open]) .ap-rail-chevron {
         overflow: visible;
     }
 
-    .ap-panel {
+    .ap-context-panel {
         order: 3;
         width: auto;
         padding: 8px 0;
