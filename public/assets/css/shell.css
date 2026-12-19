@@ -66,7 +66,7 @@ body.ap-shell {
     flex-shrink: 0;
 }
 
-.ap-shell .ap-sidebar-close {
+.ap-shell .ap-brand .ap-sidebar-close {
     display: none;
 }
 
@@ -278,8 +278,8 @@ details.ap-nav-group:not([open]) summary.ap-nav-label .fa {
     background: var(--background);
 }
 
-.ap-shell .ap-menu-button,
-.ap-shell .ap-topbar-brand {
+.ap-shell .ap-topbar .ap-menu-button,
+.ap-shell .ap-topbar .ap-topbar-brand {
     display: none;
 }
 
@@ -477,7 +477,7 @@ details.ap-nav-group:not([open]) summary.ap-nav-label .fa {
         opacity: 0.8;
     }
 
-    .ap-shell .ap-sidebar-close {
+    .ap-shell .ap-brand .ap-sidebar-close {
         display: inline-flex;
     }
 
@@ -486,11 +486,11 @@ details.ap-nav-group:not([open]) summary.ap-nav-label .fa {
         background: var(--sidebar);
     }
 
-    .ap-shell .ap-topbar-brand {
+    .ap-shell .ap-topbar .ap-topbar-brand {
         display: inline;
     }
 
-    .ap-shell .ap-menu-button {
+    .ap-shell .ap-topbar .ap-menu-button {
         display: inline-flex;
         order: 10;
     }
