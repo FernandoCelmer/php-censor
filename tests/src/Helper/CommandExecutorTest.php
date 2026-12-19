@@ -13,7 +13,15 @@ use PHPUnit\Framework\TestCase;
 use Prophecy\PhpUnit\ProphecyTrait;
 
 use function exec;
+use function file_get_contents;
+use function sprintf;
+use function str_starts_with;
+use function sys_get_temp_dir;
 use function time;
+use function trim;
+use function uniqid;
+use function unlink;
+use function usleep;
 
 /**
  * @internal
@@ -108,11 +116,12 @@ class CommandExecutorTest extends TestCase
 
     public function testDeadlineKillsTheProcessTree(): void
     {
+        $pidFile = sys_get_temp_dir() . '/deadline-' . uniqid() . '.pid';
         $this->testedExecutor->setDeadline(time() + 1, 1);
         $started = time();
 
         try {
-            $this->testedExecutor->executeCommand(['sh -c "sleep 47 & sleep 47; wait"']);
+            $this->testedExecutor->executeCommand(['sh -c "sleep 47 & echo \$! > %s; wait"', $pidFile]);
             $this->fail('The command should have been stopped.');
         } catch (BuildTimeoutException $exception) {
             $this->assertSame('Build exceeded the maximum duration of 1 seconds and was stopped.', $exception->getMessage());
@@ -120,10 +129,28 @@ class CommandExecutorTest extends TestCase
 
         $this->assertLessThan(10, time() - $started);
 
-        $survivors = [];
-        exec('pgrep -f "sleep 47"', $survivors);
+        $pid = (int) file_get_contents($pidFile);
+        unlink($pidFile);
 
-        $this->assertSame([], $survivors);
+        $this->assertGreaterThan(0, $pid);
+        $this->assertFalse($this->isAlive($pid));
+    }
+
+    private function isAlive(int $pid): bool
+    {
+        for ($attempt = 0; $attempt < 30; ++$attempt) {
+            $status = 0;
+            $output = [];
+            exec(sprintf('ps -o stat= -p %d', $pid), $output, $status);
+
+            if (0 !== $status || [] === $output || str_starts_with(trim($output[0]), 'Z')) {
+                return false;
+            }
+
+            usleep(100000);
+        }
+
+        return true;
     }
 
     public function testExpiredDeadlineRefusesNewCommands(): void
