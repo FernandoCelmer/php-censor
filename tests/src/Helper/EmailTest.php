@@ -50,7 +50,7 @@ class EmailTest extends TestCase
         ;
 
         $this->assertSame([
-            'test@test.test' => 'PHP Censor',
+            'test@test.test' => 'Action CI PHP',
         ], $this->email->getFrom());
     }
 }
