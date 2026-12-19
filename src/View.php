@@ -7,6 +7,7 @@ namespace PHPCensor;
 use JsonException;
 use PHPCensor\Common\Exception\RuntimeException;
 use PHPCensor\Helper\Asset;
+use PHPCensor\Helper\Icon;
 
 use function extract;
 use function file_exists;
@@ -74,6 +75,11 @@ class View
     public function asset(string $path): string
     {
         return Asset::url($path);
+    }
+
+    public function icon(string $name, string $class = 'ap-icon'): string
+    {
+        return Icon::svg($name, $class);
     }
 
     public function e(mixed $value): string

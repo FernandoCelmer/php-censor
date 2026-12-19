@@ -183,6 +183,7 @@ class ProjectController extends WebController
         $this->view->user = $this->getUser();
 
         $this->layout->title = $project->getTitle();
+        $this->setProjectContext($projectId);
         $this->layout->subtitle = '';
         $this->layout->subtitleIcon = '';
         $this->setBreadcrumb([
@@ -509,6 +510,7 @@ class ProjectController extends WebController
         }
 
         $this->layout->title = $project->getTitle();
+        $this->setProjectContext((int) $projectId);
         $this->layout->subtitle = Lang::get('edit_project');
         $this->setBreadcrumb([
             ['label' => Lang::get('breadcrumb_projects'), 'url' => APP_URL],
