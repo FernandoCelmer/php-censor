@@ -18,4 +18,6 @@ require_once \dirname(__DIR__) . '/bootstrap.php';
 $request = Request::createFromGlobals();
 $application = new Application($configuration, $storeRegistry, $request, $session);
 
+header_remove('X-Powered-By');
+
 $application->handleRequest()->send();
