@@ -6,12 +6,10 @@
 [![Total downloads](https://img.shields.io/packagist/dt/php-censor/php-censor.svg?label=Downloads)](https://packagist.org/packages/php-censor/php-censor)
 [![License](https://img.shields.io/packagist/l/php-censor/php-censor.svg?label=License)](https://packagist.org/packages/php-censor/php-censor)
 
-<p align="center">
-    <img width="500" height="auto" src="docs/images/php-censor-black.png" alt="PHP Censor" />
-</p>
+# Action CI PHP
 
-**PHP Censor** is an open source, self-hosted, continuous integration server for PHP projects 
-([PHPCI](https://github.com/dancryer/PHPCI) fork).
+**Action CI PHP** is an open source, self-hosted, continuous integration server for PHP projects 
+based on [PHP Censor](https://github.com/php-censor/php-censor), itself a [PHPCI](https://github.com/dancryer/PHPCI) fork.
 
 You can learn more about PHP Censor releases at the [release page](/docs/en/releases.md).
 
