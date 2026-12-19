@@ -376,7 +376,7 @@ class UserControllerOpenidTest extends TestCase
         $this->assertStringContainsString('Sign-in method', $html);
         $this->assertStringContainsString('Last SSO sign-in', $html);
         // Account created by the OpenID Connect provider: provider label and last sign-in.
-        $this->assertMatchesRegularExpression('~SSO</span>\s*Authentik\s*</td>\s*<td class="user-last-sso">2026-12-08 21:55~', $html);
+        $this->assertMatchesRegularExpression('~SSO</span>\s*Authentik\s*</td>\s*<td class="user-last-sso"[^>]*>2026-12-08 21:55~', $html);
         // Local account linked to an identity keeps its key and is flagged as linked.
         $this->assertMatchesRegularExpression('~internal\s*<span class="label label-default">SSO linked</span>~', $html);
         $this->assertStringContainsString('2026-12-01 08:00', $html);

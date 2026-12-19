@@ -116,7 +116,7 @@ class ViewTest extends TestCase
         $rendered = $view->render();
 
         $this->assertStringContainsString(
-            '<td><a href="' . $expectedHref . '">' . $expectedFileHtml . '</a></td>',
+            '<td data-label="File"><a href="' . $expectedHref . '">' . $expectedFileHtml . '</a></td>',
             $rendered
         );
         $this->assertSame(2, substr_count($rendered, '<a href="' . $expectedHref . '">'));

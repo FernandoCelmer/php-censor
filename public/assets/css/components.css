@@ -854,11 +854,46 @@
     overflow: auto;
     border: 0;
     border-radius: 0;
-    background: #0a0a0a;
-    color: #e5e5e5;
+    background: var(--background);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
     font-size: 12px;
     line-height: 1.6;
-    white-space: pre-wrap;
+    white-space: pre;
+    tab-size: 4;
+}
+
+.ap-ui .ap-log span,
+.ap-ui #log pre span {
+    padding: 0;
+    border: 0;
+    font: inherit;
+}
+
+.ap-ui pre code {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+}
+
+.ap-ui pre {
+    max-width: 100%;
+    overflow: auto;
+}
+
+.ap-ui .ap-actions .btn-danger {
+    border-color: color-mix(in srgb, var(--action-danger) 45%, var(--border));
+    background: transparent;
+    color: var(--status-bad);
+}
+
+.ap-ui .ap-actions .btn-danger:hover,
+.ap-ui .ap-actions .btn-danger:focus {
+    border-color: var(--action-danger);
+    background: color-mix(in srgb, var(--action-danger) 12%, transparent);
+    color: var(--status-bad);
 }
 
 .ap-ui .project-box {
@@ -1511,4 +1546,31 @@
     .ap-ui .ap-form-actions > .btn {
         flex: 1;
     }
+}
+
+.ap-ui .ap-toolbar-end {
+    justify-content: flex-end;
+}
+
+.ap-ui .box > .ap-table-scroll > .table {
+    margin: 0;
+}
+
+.ap-ui .ap-table-stack > tbody > tr > td.ap-cell-actions {
+    text-align: right;
+}
+
+@media (max-width: 767px) {
+    .ap-ui .ap-toolbar-end > .btn,
+    .ap-ui .ap-toolbar-end > .btn-group,
+    .ap-ui .ap-toolbar-end > .btn-group > .btn {
+        width: 100%;
+    }
+}
+
+.ap-ui .table > tbody > tr.warning > td,
+.ap-ui .table > tbody > tr.success > td,
+.ap-ui .table > tbody > tr.danger > td,
+.ap-ui .table > tbody > tr.info > td {
+    background-color: transparent;
 }

@@ -291,7 +291,8 @@ use PHPCensor\Model\Environment;
                     </div>
                 </div>
             <?php endif; ?>
-            <table class="errors-table table table-hover">
+            <div class="ap-table-scroll">
+            <table class="errors-table table table-hover ap-table-stack">
                 <thead>
                     <tr>
                         <th><?= Lang::get('is_new'); ?></th>
@@ -306,6 +307,7 @@ use PHPCensor\Model\Environment;
                     <?= $data['error_html']; ?>
                 </tbody>
             </table>
+            </div>
             <div id="paginator">
                 <?= $paginator; ?>
             </div>
