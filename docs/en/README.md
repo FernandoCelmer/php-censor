@@ -16,6 +16,7 @@ Security
 --------
 
 * [Dependency policy](security/dependencies.md)
+* [Threat model](security/threat-model.md)
 * [Login throttling and session protection](security/login.md)
 * [Webhook verification](security/webhooks.md)
 * [Project roles](security/roles.md)

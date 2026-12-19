@@ -98,6 +98,10 @@ Tests: PHPUnit, Atoum, Behat, Codeception, PHPSpec. Checks: Lint, PHPParallelLin
 
 Start at the [documentation index](docs/en/README.md). Useful pages: [Installing](docs/en/installing.md), [Updating](docs/en/updating.md), [Configuring the application](docs/en/configuring_application.md), [Workers](docs/en/workers/worker.md) and [Build status images](docs/en/status.md). Release history is in the [changelog](CHANGELOG.md).
 
+## Security
+
+Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md). The [threat model](docs/en/security/threat-model.md) lists the trust boundaries and the isolation a deployment needs before it builds third-party code.
+
 ## Contributing
 
 Branches follow git-flow, commits follow Conventional Commits, one pull request per change.
