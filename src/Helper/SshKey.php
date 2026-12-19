@@ -34,7 +34,10 @@ use function rtrim;
 use function sprintf;
 use function str_contains;
 use function str_replace;
+use function str_starts_with;
 use function stream_get_contents;
+use function strtok;
+use function strtolower;
 use function strtr;
 use function sys_get_temp_dir;
 use function trim;
@@ -177,6 +180,28 @@ class SshKey
         }
 
         return 'SHA256:' . rtrim(base64_encode(hash('sha256', $blob, true)), '=');
+    }
+
+    /**
+     * Short algorithm name of a public key ("ED25519", "RSA", "ECDSA"), read from its type prefix.
+     */
+    public static function getAlgorithm(?string $publicKey): ?string
+    {
+        $type = strtolower((string) strtok(trim((string) $publicKey), " \t"));
+
+        if ('' === $type) {
+            return null;
+        }
+
+        $security = str_starts_with($type, 'sk-') ? '-SK' : '';
+
+        return match (true) {
+            str_contains($type, 'ed25519') => 'ED25519' . $security,
+            str_contains($type, 'ecdsa') => 'ECDSA' . $security,
+            str_contains($type, 'rsa') => 'RSA',
+            str_contains($type, 'dss') => 'DSA',
+            default => null,
+        };
     }
 
     /**
