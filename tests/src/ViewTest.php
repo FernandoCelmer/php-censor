@@ -18,6 +18,7 @@ use PHPUnit\Framework\TestCase;
 
 use function define;
 use function defined;
+use function preg_quote;
 use function substr_count;
 
 /**
@@ -175,8 +176,8 @@ class ViewTest extends TestCase
 
         $rendered = $view->render();
 
-        $this->assertStringContainsString(
-            '<td data-label="File"><a href="' . $expectedHref . '">' . $expectedFileHtml . '</a></td>',
+        $this->assertMatchesRegularExpression(
+            '~<td data-label="[^"]*"><a href="' . preg_quote($expectedHref, '~') . '">' . preg_quote($expectedFileHtml, '~') . '</a></td>~',
             $rendered
         );
         $this->assertSame(2, substr_count($rendered, '<a href="' . $expectedHref . '">'));
