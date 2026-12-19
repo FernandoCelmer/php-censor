@@ -149,7 +149,7 @@ class DatabaseSqliteTest extends TestCase
      */
     private function migrate(Application $application, array $options): void
     {
-        $input = [];
+        $input = ['migrate'];
 
         foreach ($options as $name => $value) {
             $input[] = $name . '=' . $value;
