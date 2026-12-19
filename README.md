@@ -32,6 +32,19 @@ Part of [Action Platform](https://actionplatform.io). It follows the same UI, th
 - **Sign in your way.** Built-in accounts, LDAP or OpenID Connect.
 - **Errors reported.** Set `SENTRY_DSN` and unhandled errors from the web app and the workers reach Sentry.
 
+## A look inside
+
+<p align="center">
+  <img src="docs/screenshots/project.png" alt="Builds of a project: search, filters, sortable columns and a split Build now button" width="900">
+</p>
+<p align="center">
+  <img src="docs/screenshots/builds-row-menu.png" alt="Row menu: view, logs, rebuild, rebuild with debug, copy link, delete" width="900">
+</p>
+<p align="center">
+  <img src="docs/screenshots/build-log.png" alt="Build log" width="440">
+  <img src="docs/screenshots/build-errors.png" alt="Build errors" width="440">
+</p>
+
 ## Quick start
 
 ```bash
