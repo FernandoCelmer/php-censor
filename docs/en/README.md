@@ -11,6 +11,11 @@ Getting Started
 * [Updating Action CI PHP](updating.md)
 * [Configuring Action CI PHP](configuring_application.md)
 
+Security
+--------
+
+* [Dependency policy](security/dependencies.md)
+
 Using Action CI PHP
 ----------------
 
