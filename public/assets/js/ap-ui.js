@@ -241,6 +241,7 @@
     window.ApUi = {
         copy: copyText,
         flashCopied: flashCopied,
-        closeMenu: closeMenu
+        closeMenu: closeMenu,
+        hideTooltip: hideTooltip
     };
 })(window, document);

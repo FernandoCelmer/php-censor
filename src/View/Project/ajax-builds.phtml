@@ -1,180 +1,139 @@
 <?php
 
+use PHPCensor\Helper\BuildFilter;
+use PHPCensor\Helper\Duration;
 use PHPCensor\Helper\Lang;
 use PHPCensor\Model\Build;
+use PHPCensor\Model\Project;
 use PHPCensor\Model\User;
 use PHPCensor\Store\EnvironmentStore;
 
 /**
  * @var Build[]          $builds
+ * @var Project          $project
+ * @var BuildFilter      $filter
  * @var EnvironmentStore $environmentStore
  * @var User             $user
  */
 
-?>
+$environmentNames = [];
 
-<?php if (empty($builds) || !\count($builds)): ?>
-    <tr class="ap-empty-row">
-        <td colspan="12">
+?>
+<?php if (!$builds): ?>
+    <tr class="ap-builds-empty">
+        <td colspan="13">
             <div class="ap-empty">
-                <i class="fa fa-flask" aria-hidden="true"></i>
-                <p class="ap-empty-title"><?= Lang::get('no_builds_yet'); ?></p>
-                <p class="ap-empty-text"><?= Lang::get('no_builds_hint'); ?></p>
+                <?php if ($filter->hasFilters()): ?>
+                    <?= $this->icon('search'); ?>
+                    <p class="ap-empty-title"><?= Lang::get('no_builds_match'); ?></p>
+                    <p class="ap-empty-text"><?= Lang::get('no_builds_match_hint'); ?></p>
+                    <a class="ap-btn ap-btn-secondary" href="<?= $this->e(APP_URL . 'project/view/' . $project->getId()); ?>" data-builds-clear><?= Lang::get('clear_filters'); ?></a>
+                <?php else: ?>
+                    <?= $this->icon('hammer'); ?>
+                    <p class="ap-empty-title"><?= Lang::get('no_builds_yet'); ?></p>
+                    <p class="ap-empty-text"><?= Lang::get('no_builds_hint'); ?></p>
+                <?php endif; ?>
             </div>
         </td>
     </tr>
 <?php endif; ?>
 
 <?php foreach ($builds as $build): ?>
+    <?php
+    $finished = !\in_array($build->getStatus(), [Build::STATUS_PENDING, Build::STATUS_RUNNING], true);
+    $started = $build->getStartDate() ?? $build->getCreateDate();
+    $extraBranches = $build->getExtra('branches');
+    $branchTitle = (string) $build->getBranch()
+        . ($extraBranches ? ' + ' . \implode(', ', $extraBranches) : '')
+        . ($build->getTag() ? ' / ' . $build->getTag() : '');
+    $environmentId = $build->getEnvironmentId();
 
-<?php
-switch ($build->getStatus()) {
-    case 0:
-        $cls      = 'active';
-        $subClass = 'info blink-item';
-        $status   = Lang::get('pending');
+    if ($environmentId && !\array_key_exists($environmentId, $environmentNames)) {
+        $environmentNames[$environmentId] = $environmentStore->getById($environmentId)?->getName();
+    }
 
-    break;
-
-    case 1:
-        $cls      = 'warning';
-        $subClass = 'warning blink-item';
-        $status   = Lang::get('running');
-    break;
-
-    case 2:
-        $cls      = 'success';
-        $subClass = 'success';
-        $status   = Lang::get('success');
-    break;
-
-    case 3:
-        $cls      = 'danger';
-        $subClass = 'danger';
-        $status   = Lang::get('failed');
-    break;
-}
-
-$branches = $build->getExtra('branches');
-?>
-<tr>
-    <td data-label="<?= Lang::get('id'); ?>"><a href="<?= APP_URL ?>build/view/<?= $build->getId(); ?>">#<?= str_pad($build->getId(), 6, '0', STR_PAD_LEFT); ?></a></td>
-    <td data-label="<?= Lang::get('status'); ?>"><span class='label label-<?= $subClass ?>'><?= $status ?></span></td>
-    <td data-label="<?= Lang::get('date'); ?>"><?= $build->getCreateDate()->format('Y-m-d H:i:s'); ?></td>
-    <td data-label="<?= Lang::get('build_source'); ?>"><?= $build->getSourceHumanize(); ?></td>
-    <td data-label="<?= Lang::get('commit'); ?>">
-        <?php
-            if (!empty($build->getCommitId())) {
-                print \sprintf(
-                    '<a href="%s">%s %s</a>',
-                    $this->e($build->getCommitLink()),
-                    $this->e(substr((string) $build->getCommitId(), 0, 7)),
-                    $build->getCommitterEmail() ? ('(' . $this->e($build->getCommitterEmail()) . ')') : ''
-                );
-            } else {
-                print '&mdash;';
-            }
-        ?>
-    </td>
-    <td data-label="<?= Lang::get('branch'); ?>">
-        <?php if (\in_array($build->getSource(), Build::$pullRequestSources, true)): ?>
-            <a href="<?= $this->e($build->getRemoteBranchLink()); ?>">
-                <i class="fa fa-code-fork"></i>
-                <?= $this->e($build->getRemoteBranch()); ?> :
-            </a>
-        <?php endif; ?>
-        <a href="<?= $this->e($build->getBranchLink()); ?>">
-            <i class="fa fa-code-fork"></i>
-            <?= $this->e($build->getBranch()); ?>
-        </a>
-        <?= $branches ? ' + ' . $this->e(\implode(', ', $branches)) : ''; ?>
-        <?php if ($tag = $build->getTag()): ?> /
-             <a href="<?= $this->e($build->getTagLink()); ?>">
-                <i class="fa fa-tag"></i>
-                 <?= $this->e($tag); ?>
-            </a>
-        <?php endif; ?>
-    </td>
-    <td data-label="<?= Lang::get('environment'); ?>">
-        <?php
-            $environmentId = $build->getEnvironmentId();
-            $environment   = null;
-            if ($environmentId) {
-                $environmentObject = $environmentStore->getById($environmentId);
-                if ($environmentObject) {
-                    $environment = $environmentObject->getName();
-                }
-            }
-
-            echo !empty($environment) ? '<i class="fa fa-gear"></i> ' . $this->e($environment) : '—' ;
-        ?>
-    </td>
-    <td data-label="<?= Lang::get('duration'); ?>">
-        <?php if (!\in_array($build->getStatus(), [Build::STATUS_PENDING, Build::STATUS_RUNNING], true)): ?>
-            <?= $build->getDuration(); ?> <?= Lang::get('seconds'); ?>
-        <?php else: ?>
-            &mdash;
-        <?php endif; ?>
-    </td>
-    <td data-label="<?= Lang::get('total_errors'); ?>">
-        <?php if (!\in_array($build->getStatus(), [Build::STATUS_PENDING, Build::STATUS_RUNNING], true)): ?>
-            <?php $trend = $build->getErrorsTrend(); ?>
-            <?php if (1 === $trend['trend']): ?>
-                <span class="arrow_trend_positive"><?= (int)$build->getErrorsTotal(); ?> (<?= $trend['delta']; ?>)</span><i class="fa fa-arrow-down arrow_trend_positive"></i>
-            <?php elseif (-1 === $trend['trend']): ?>
-                <span class="arrow_trend_negative"><?= (int)$build->getErrorsTotal(); ?> (+<?= $trend['delta']; ?>)</span><i class="fa fa-arrow-up arrow_trend_negative"></i>
+    $environment = $environmentId ? $environmentNames[$environmentId] : null;
+    $errors = (int) $build->getErrorsTotal();
+    $newErrors = (int) $build->getErrorsNew();
+    $coverage = $build->getTestCoverage();
+    ?>
+    <tr data-build-id="<?= (int) $build->getId(); ?>" data-build-status="<?= (int) $build->getStatus(); ?>">
+        <td data-col="build" class="ap-col-build">
+            <a href="<?= $this->e(APP_URL . 'build/view/' . $build->getId()); ?>">#<?= \str_pad((string) $build->getId(), 6, '0', STR_PAD_LEFT); ?></a>
+        </td>
+        <td data-col="status"><?= $this->partial('Shared/ap-status-badge', ['build' => $build]); ?></td>
+        <td data-col="branch" class="ap-col-branch">
+            <span class="ap-branch" data-ap-tooltip="<?= $this->e($branchTitle); ?>">
+                <?= $this->icon('git-branch'); ?>
+                <span class="ap-branch-name">
+                    <?php if (\in_array($build->getSource(), Build::$pullRequestSources, true)): ?>
+                        <a href="<?= $this->e($build->getRemoteBranchLink()); ?>"><?= $this->e($build->getRemoteBranch()); ?></a> :
+                    <?php endif; ?>
+                    <a href="<?= $this->e($build->getBranchLink()); ?>"><?= $this->e($build->getBranch()); ?></a><?= $extraBranches ? ' + ' . $this->e(\implode(', ', $extraBranches)) : ''; ?>
+                    <?php if ($tag = $build->getTag()): ?>
+                        / <a href="<?= $this->e($build->getTagLink()); ?>"><?= $this->e($tag); ?></a>
+                    <?php endif; ?>
+                </span>
+            </span>
+        </td>
+        <td data-col="commit"><?= $this->partial('Shared/ap-commit-chip', ['build' => $build]); ?></td>
+        <td data-col="started" class="ap-nowrap">
+            <?php if ($started): ?>
+                <time datetime="<?= $this->e($started->format(DATE_ATOM)); ?>" data-ap-tooltip="<?= $this->e($started->format('l, F j, Y H:i:s T (P)')); ?>"><?= $this->e($started->format('M j, H:i:s')); ?></time>
             <?php else: ?>
-                <?= (int)$build->getErrorsTotal(); ?>
+                <span class="ap-muted">&mdash;</span>
             <?php endif; ?>
-        <?php else: ?>
-            &mdash;
-        <?php endif; ?>
-    </td>
-    <td data-label="<?= Lang::get('new_errors'); ?>">
-        <?php if (!\in_array($build->getStatus(), [Build::STATUS_PENDING, Build::STATUS_RUNNING], true)): ?>
-            <?php $newErrorsCount = (int)$build->getErrorsNew(); ?>
-            <?php if (0 < $newErrorsCount): ?>
-                <span class="arrow_trend_negative"><?= $newErrorsCount; ?></span>
+        </td>
+        <td data-col="duration" class="ap-nowrap ap-num">
+            <?php if (Build::STATUS_RUNNING === $build->getStatus() && $build->getStartDate()): ?>
+                <span data-running-since="<?= $build->getStartDate()->getTimestamp(); ?>"><?= Duration::format($build->getDuration()); ?></span>
+            <?php elseif ($finished && $build->getStartDate()): ?>
+                <?= Duration::format($build->getDuration()); ?>
             <?php else: ?>
-                <?= $newErrorsCount; ?>
+                <span class="ap-muted">&mdash;</span>
             <?php endif; ?>
-        <?php else: ?>
-            &mdash;
-        <?php endif; ?>
-    </td>
-    <td data-label="<?= Lang::get('test_coverage'); ?>">
-        <?php if (!\in_array($build->getStatus(), [Build::STATUS_PENDING, Build::STATUS_RUNNING], true)): ?>
-            <?php $trend = $build->getTestCoverageTrend(); ?>
-            <?php if (-1 === $trend['trend']): ?>
-                <span class="arrow_trend_positive"><?= $build->getTestCoverage(); ?>% (+<?= $trend['delta']; ?>%)</span><i class="fa fa-arrow-up arrow_trend_positive"></i>
-            <?php elseif (1 === $trend['trend']): ?>
-                <span class="arrow_trend_negative"><?= $build->getTestCoverage(); ?>% (<?= $trend['delta']; ?>%)</span><i class="fa fa-arrow-down arrow_trend_negative"></i>
+        </td>
+        <td data-col="errors" class="ap-num">
+            <?php if (!$finished): ?>
+                <span class="ap-muted">&mdash;</span>
+            <?php elseif ($errors > 0): ?>
+                <a class="ap-errors-count" href="<?= $this->e(APP_URL . 'build/view/' . $build->getId() . '#errors'); ?>"><?= $errors; ?></a>
+                <?php if ($newErrors > 0): ?>
+                    <span class="ap-errors-new">+<?= $newErrors; ?></span>
+                <?php endif; ?>
             <?php else: ?>
-                <?= $build->getTestCoverage(); ?>%
+                <span class="ap-zero">0</span>
             <?php endif; ?>
-        <?php else: ?>
-            &mdash;
-        <?php endif; ?>
-    </td>
-    <td class="ap-cell-actions">
-        <div class="ap-row-actions">
-            <a class="btn btn-default btn-sm" href="<?= APP_URL; ?>build/view/<?= $build->getId(); ?>"><?= Lang::get('view'); ?></a>
-            <?php if ($user->getIsAdmin()): ?>
-                <a href="<?= APP_URL; ?>build/delete/<?= $build->getId(); ?>" class="btn btn-ghost btn-sm delete-build" title="<?= $this->e(Lang::get('delete_build')); ?>" aria-label="<?= $this->e(Lang::get('delete_build')); ?>">
-                    <i class="fa fa-trash-o" aria-hidden="true"></i>
-                </a>
+        </td>
+        <td data-col="new_errors" class="ap-num">
+            <?php if (!$finished): ?>
+                <span class="ap-muted">&mdash;</span>
+            <?php elseif ($newErrors > 0): ?>
+                <a class="ap-errors-count" href="<?= $this->e(APP_URL . 'build/view/' . $build->getId() . '#errors'); ?>"><?= $newErrors; ?></a>
+            <?php else: ?>
+                <span class="ap-zero">0</span>
             <?php endif; ?>
-        </div>
-    </td>
-</tr>
+        </td>
+        <td data-col="coverage" class="ap-num">
+            <?php if ($finished && null !== $coverage && '' !== $coverage): ?>
+                <?= $this->e(\number_format((float) $coverage, 2)); ?>%
+            <?php else: ?>
+                <span class="ap-muted">&mdash;</span>
+            <?php endif; ?>
+        </td>
+        <td data-col="environment">
+            <?= $environment ? $this->e($environment) : '<span class="ap-muted">&mdash;</span>'; ?>
+        </td>
+        <td data-col="source" class="ap-nowrap"><?= $this->e($build->getSourceHumanize()); ?></td>
+        <td data-col="author" class="ap-col-author">
+            <?php if ($build->getCommitterEmail()): ?>
+                <span class="ap-truncate" data-ap-tooltip="<?= $this->e($build->getCommitterEmail()); ?>"><?= $this->e($build->getCommitterEmail()); ?></span>
+            <?php else: ?>
+                <span class="ap-muted">&mdash;</span>
+            <?php endif; ?>
+        </td>
+        <td data-col="actions" class="ap-col-actions">
+            <?= $this->partial('Shared/ap-row-menu', ['build' => $build, 'user' => $user, 'archived' => (bool) $project->getArchived()]); ?>
+        </td>
+    </tr>
 <?php endforeach; ?>
-
-<script>
-    $(document).ready(function() {
-        $('.delete-build').on('click', function (e) {
-            e.preventDefault();
-            confirmDelete(e.currentTarget.href)
-                .onCloseConfirmed = function () {window.location = window.location.href};
-        });
-    });
-</script>

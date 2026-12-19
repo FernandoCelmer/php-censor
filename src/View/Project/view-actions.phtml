@@ -1,0 +1,69 @@
+<?php
+
+use PHPCensor\Helper\BuildFilter;
+use PHPCensor\Helper\Lang;
+use PHPCensor\Model\Project;
+use PHPCensor\Model\User;
+
+/**
+ * @var Project     $project
+ * @var User        $user
+ * @var BuildFilter $filter
+ * @var string      $csrfToken
+ */
+
+$buildQuery = '' !== $filter->environment
+    ? ['type' => 'environment', 'id' => $filter->environment]
+    : ('' !== $filter->branch ? ['type' => 'branch', 'id' => $filter->branch] : []);
+$buildLink = static function (array $extra = []) use ($project, $buildQuery): string {
+    $query = \array_merge($buildQuery, $extra);
+
+    return APP_URL . 'project/build/' . $project->getId() . ($query ? '?' . \http_build_query($query) : '');
+};
+
+?>
+<div class="ap-builds-actions">
+    <?php if ($user->getIsAdmin()): ?>
+        <a class="ap-btn ap-btn-secondary" href="<?= $this->e(APP_URL . 'project/edit/' . $project->getId()); ?>">
+            <?= $this->icon('pencil'); ?><span><?= Lang::get('edit_project'); ?></span>
+        </a>
+    <?php endif; ?>
+
+    <?php if (!$project->getArchived()): ?>
+        <div class="ap-split btn-group">
+            <a class="ap-btn ap-btn-primary ap-split-main" id="build-now" href="<?= $this->e($buildLink()); ?>">
+                <?= $this->icon('play'); ?><span><?= Lang::get('build_now'); ?></span>
+            </a>
+            <button type="button" class="ap-btn ap-btn-primary ap-split-toggle dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="<?= $this->e(Lang::get('build_now_options')); ?>">
+                <?= $this->icon('chevron-down'); ?>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-right ap-menu-list">
+                <li><a href="<?= $this->e($buildLink()); ?>"><?= $this->icon('play'); ?><?= Lang::get('build_now'); ?></a></li>
+                <?php if ($user->getIsAdmin()): ?>
+                    <li><a href="<?= $this->e($buildLink(['debug' => 1])); ?>"><?= $this->icon('bug'); ?><?= Lang::get('build_now_debug'); ?></a></li>
+                <?php endif; ?>
+            </ul>
+        </div>
+    <?php endif; ?>
+
+    <div class="btn-group">
+        <button type="button" class="ap-btn ap-btn-secondary ap-btn-icon dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="<?= $this->e(Lang::get('more_actions')); ?>">
+            <?= $this->icon('ellipsis'); ?>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-right ap-menu-list">
+            <li>
+                <form method="POST" action="<?= $this->e(APP_URL . 'project/clone/' . $project->getId()); ?>">
+                    <input type="hidden" name="_csrf" value="<?= $this->e($csrfToken); ?>">
+                    <button type="submit"><?= $this->icon('copy'); ?><?= Lang::get('clone_project'); ?></button>
+                </form>
+            </li>
+            <?php if ($user->getIsAdmin()): ?>
+                <li class="divider" role="separator"></li>
+                <li><a href="#" id="delete-old-builds"><?= $this->icon('archive'); ?><?= Lang::get('delete_old_builds'); ?></a></li>
+                <li><a href="#" id="delete-all-builds"><?= $this->icon('trash-2'); ?><?= Lang::get('delete_all_builds'); ?></a></li>
+                <li class="divider" role="separator"></li>
+                <li class="ap-menu-danger"><a href="#" id="delete-project"><?= $this->icon('trash-2'); ?><?= Lang::get('delete_project'); ?></a></li>
+            <?php endif; ?>
+        </ul>
+    </div>
+</div>

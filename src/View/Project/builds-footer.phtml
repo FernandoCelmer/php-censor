@@ -1,0 +1,48 @@
+<?php
+
+use PHPCensor\Helper\BuildFilter;
+use PHPCensor\Helper\Lang;
+
+/**
+ * @var BuildFilter $filter
+ * @var int         $total
+ * @var int         $count
+ * @var string      $baseUrl
+ */
+
+$last = $filter->pageCount($total);
+$from = $total ? $filter->offset() + 1 : 0;
+$to = $filter->offset() + $count;
+$url = static function (int $page) use ($filter, $baseUrl): string {
+    $query = $filter->toQuery(['page' => 1 === $page ? '' : $page]);
+
+    return $baseUrl . ($query ? '?' . \http_build_query($query) : '');
+};
+
+?>
+<p class="ap-builds-range"><?= Lang::get('showing_x_y_of_z_builds', $from, $to, $total); ?></p>
+<?php if ($last > 1): ?>
+    <nav class="ap-pager" aria-label="<?= $this->e(Lang::get('pagination_label')); ?>">
+        <?php if ($filter->page > 1): ?>
+            <a class="ap-pager-item" href="<?= $this->e($url($filter->page - 1)); ?>" data-page="<?= $filter->page - 1; ?>" aria-label="<?= $this->e(Lang::get('previous_page')); ?>"><?= $this->icon('chevron-left'); ?></a>
+        <?php else: ?>
+            <span class="ap-pager-item is-disabled" aria-disabled="true"><?= $this->icon('chevron-left'); ?></span>
+        <?php endif; ?>
+
+        <?php foreach ($filter->pageWindow($total) as $page): ?>
+            <?php if (null === $page): ?>
+                <span class="ap-pager-gap" aria-hidden="true">&hellip;</span>
+            <?php elseif ($page === $filter->page): ?>
+                <span class="ap-pager-item is-active" aria-current="page"><?= $page; ?></span>
+            <?php else: ?>
+                <a class="ap-pager-item" href="<?= $this->e($url($page)); ?>" data-page="<?= $page; ?>"><?= $page; ?></a>
+            <?php endif; ?>
+        <?php endforeach; ?>
+
+        <?php if ($filter->page < $last): ?>
+            <a class="ap-pager-item" href="<?= $this->e($url($filter->page + 1)); ?>" data-page="<?= $filter->page + 1; ?>" aria-label="<?= $this->e(Lang::get('next_page')); ?>"><?= $this->icon('chevron-right'); ?></a>
+        <?php else: ?>
+            <span class="ap-pager-item is-disabled" aria-disabled="true"><?= $this->icon('chevron-right'); ?></span>
+        <?php endif; ?>
+    </nav>
+<?php endif; ?>
