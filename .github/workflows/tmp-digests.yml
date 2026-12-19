@@ -1,0 +1,12 @@
+name: tmp-digests
+on:
+  push:
+    branches: ["chore/54-image-digests-dependabot"]
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for i in mysql:lts postgres:19-alpine schickling/beanstalkd:latest php:8.4-fpm-alpine nginx:1.27-alpine php:8.4-alpine; do
+            echo "DIGEST $i $(docker buildx imagetools inspect $i | awk '/^Digest:/{print $2; exit}')"
+          done
