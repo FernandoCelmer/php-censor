@@ -17,6 +17,7 @@ use Throwable;
 use function array_filter;
 use function array_map;
 use function array_reverse;
+use function array_values;
 use function count;
 use function implode;
 use function json_decode;
@@ -252,6 +253,141 @@ class BuildStore extends Store
         }
 
         return [];
+    }
+
+    /**
+     * Return the newest builds of each given project, keyed by project id, in one query.
+     *
+     * @param int[] $projectIds
+     *
+     * @return array<int, Build[]>
+     */
+    public function getLatestBuildsByProjects(array $projectIds, int $perProject = 5): array
+    {
+        $result = [];
+
+        if ([] === $projectIds) {
+            return $result;
+        }
+
+        $params = $this->projectParams($projectIds);
+        $query = 'SELECT * FROM (SELECT ' . $this->summaryColumns() . ', ROW_NUMBER() OVER (PARTITION BY {{project_id}} ORDER BY {{id}} DESC) AS {{rn}} FROM {{' . $this->tableName . '}} WHERE {{project_id}} IN (' . implode(', ', array_keys($params)) . ')) {{ranked}} WHERE {{rn}} <= :per_project ORDER BY {{project_id}} ASC, {{id}} DESC';
+        $stmt = $this->databaseManager->getConnection('read')->prepare($query);
+
+        foreach ($params as $name => $value) {
+            $stmt->bindValue($name, $value, PDO::PARAM_INT);
+        }
+
+        $stmt->bindValue(':per_project', $perProject, PDO::PARAM_INT);
+
+        if (!$stmt->execute()) {
+            return $result;
+        }
+
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            unset($row['rn']);
+            $result[(int) $row['project_id']][] = new Build($this->storeRegistry, $row);
+        }
+
+        return $result;
+    }
+
+    /**
+     * Return the number of builds of each given project, keyed by project id.
+     *
+     * @param int[] $projectIds
+     *
+     * @return array<int, int>
+     */
+    public function getCountsByProjects(array $projectIds): array
+    {
+        $result = [];
+
+        if ([] === $projectIds) {
+            return $result;
+        }
+
+        $params = $this->projectParams($projectIds);
+        $query = 'SELECT {{project_id}}, COUNT(1) AS {{total}} FROM {{' . $this->tableName . '}} WHERE {{project_id}} IN (' . implode(', ', array_keys($params)) . ') GROUP BY {{project_id}}';
+        $stmt = $this->databaseManager->getConnection('read')->prepare($query);
+
+        foreach ($params as $name => $value) {
+            $stmt->bindValue($name, $value, PDO::PARAM_INT);
+        }
+
+        if (!$stmt->execute()) {
+            return $result;
+        }
+
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            $result[(int) $row['project_id']] = (int) $row['total'];
+        }
+
+        return $result;
+    }
+
+    /**
+     * Return the newest builds of the given projects, optionally of one status, without the log.
+     *
+     * @param int[] $projectIds
+     *
+     * @return Build[]
+     */
+    public function getLatestFiltered(array $projectIds, ?int $status, int $limit = 10, int $offset = 0): array
+    {
+        if ([] === $projectIds) {
+            return [];
+        }
+
+        $params = $this->projectParams($projectIds);
+        $query = 'SELECT ' . $this->summaryColumns() . ' FROM {{' . $this->tableName . '}} WHERE {{project_id}} IN (' . implode(', ', array_keys($params)) . ')';
+
+        if (null !== $status) {
+            $query .= ' AND {{status}} = :status';
+        }
+
+        $query .= ' ORDER BY {{create_date}} DESC, {{id}} DESC LIMIT :limit OFFSET :offset';
+        $stmt = $this->databaseManager->getConnection('read')->prepare($query);
+
+        foreach ($params as $name => $value) {
+            $stmt->bindValue($name, $value, PDO::PARAM_INT);
+        }
+
+        if (null !== $status) {
+            $stmt->bindValue(':status', $status, PDO::PARAM_INT);
+        }
+
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+
+        if (!$stmt->execute()) {
+            return [];
+        }
+
+        return array_map(fn (array $row): Build => new Build($this->storeRegistry, $row), $stmt->fetchAll(PDO::FETCH_ASSOC));
+    }
+
+    /**
+     * @param int[] $projectIds
+     *
+     * @return array<string, int>
+     */
+    private function projectParams(array $projectIds): array
+    {
+        $params = [];
+
+        foreach (array_values($projectIds) as $index => $projectId) {
+            $params[':p' . $index] = (int) $projectId;
+        }
+
+        return $params;
+    }
+
+    private function summaryColumns(): string
+    {
+        $columns = ['id', 'parent_id', 'project_id', 'commit_id', 'status', 'branch', 'tag', 'create_date', 'start_date', 'finish_date', 'committer_email', 'commit_message', 'extra', 'environment_id', 'source', 'user_id', 'errors_total', 'errors_total_previous', 'errors_new', 'test_coverage', 'test_coverage_previous'];
+
+        return implode(', ', array_map(static fn (string $column): string => '{{' . $column . '}}', $columns));
     }
 
     /**
