@@ -14,7 +14,7 @@
             </label>
         <?php endforeach; ?>
 
-        <?php if (isset($error)): ?>
+        <?php if (!empty($error)): ?>
             <span class="help-block"><?= $this->e($error); ?></span>
         <?php endif; ?>
     </div>

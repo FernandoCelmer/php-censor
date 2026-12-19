@@ -1,4 +1,4 @@
-<div class="control-group <?= $this->e($containerClass); ?> <?= (isset($error) ? 'error' : ''); ?>">
+<div class="control-group <?= $this->e($containerClass); ?> <?= (!empty($error) ? 'error' : ''); ?>">
     <?php if ($label): ?>
         <label class="control-label" for="<?= $this->e($id); ?>"><?= $this->e($label); ?></label>
     <?php endif; ?>
@@ -6,7 +6,7 @@
         <textarea rows="<?= $this->e($rows); ?>" id="<?= $this->e($id); ?>" class="<?= $this->e($class); ?>"
                   name="<?= $this->e($name); ?>" <?= $required ? ' required' : '' ?>><?= isset($value) ? $this->e($value) : '' ?></textarea>
 
-        <?php if (isset($error)): ?>
+        <?php if (!empty($error)): ?>
             <span class="help-block"><?= $this->e($error); ?></span>
         <?php endif; ?>
     </div>
