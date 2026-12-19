@@ -103,6 +103,7 @@ class ControllerCsrfProtectionTest extends TestCase
         $this->secretStore = $this->prophesize(SecretStore::class);
         $this->projectStore = $this->prophesize(ProjectStore::class);
         $this->buildStore = $this->prophesize(BuildStore::class);
+        $this->buildStore->countByProject(Argument::any())->willReturn(0);
         $environmentStore = $this->prophesize(EnvironmentStore::class);
         $environmentStore->getByProjectId(Argument::any())->willReturn(['items' => []]);
         $this->buildFactory = $this->prophesize(BuildFactory::class);

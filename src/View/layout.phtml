@@ -218,6 +218,9 @@ $railItem = function (string $path, string $icon, string $label, string $short, 
                     <a href="<?= $this->e($href); ?>" class="ap-panel-link<?= $active ? ' is-active' : ''; ?>"<?= $active ? ' aria-current="page"' : ''; ?>>
                         <?= $this->icon($icon, 'ap-icon'); ?>
                         <span><?= $this->e($label); ?></span>
+                        <?php if ($icon === 'hammer' && isset($contextProject['builds'])): ?>
+                            <span class="ap-panel-count"><?= (int) $contextProject['builds']; ?></span>
+                        <?php endif; ?>
                     </a>
                 <?php endforeach; ?>
             </nav>
