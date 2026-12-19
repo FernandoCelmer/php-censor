@@ -16,7 +16,7 @@ use function array_values;
 use function count;
 use function explode;
 use function is_callable;
-use function is_numeric;
+use function preg_match;
 
 /**
  * @author Dan Cryer <dan@block8.co.uk>
@@ -100,7 +100,7 @@ class Router
             }
 
             foreach ($pathParts as &$pathPart) {
-                if (is_numeric($pathPart)) {
+                if (self::isCanonicalInteger($pathPart)) {
                     $pathPart = (int) $pathPart;
                 }
             }
@@ -121,5 +121,10 @@ class Router
         }
 
         return null;
+    }
+
+    private static function isCanonicalInteger(string $value): bool
+    {
+        return 1 === preg_match('/^(0|[1-9][0-9]*)$/', $value) && (string) (int) $value === $value;
     }
 }

@@ -7,6 +7,7 @@ namespace PHPCensor\Controller;
 use Exception;
 use Override;
 use PHPCensor\Exception\HttpException;
+use PHPCensor\Exception\HttpException\NotFoundException;
 use PHPCensor\Model\Build;
 use PHPCensor\Model\Project;
 use PHPCensor\Store\BuildStore;
@@ -124,6 +125,12 @@ class WidgetAllProjectsController extends WebController
      */
     public function update(int $projectId): Response
     {
+        $project = $this->projectStore->getById($projectId);
+
+        if (null === $project) {
+            throw new NotFoundException('Project with id: ' . $projectId . ' not found');
+        }
+
         $count = $this->buildStore->getWhere(
             ['project_id' => $projectId],
             1,
@@ -132,7 +139,7 @@ class WidgetAllProjectsController extends WebController
         );
         $counts = $count['count'];
 
-        $this->view->project = $this->projectStore->getById($projectId);
+        $this->view->project = $project;
         $this->view->builds = $this->buildStore->getLatestBuilds($projectId);
         $this->view->successful = $this->buildStore->getLastBuildByStatus($projectId, Build::STATUS_SUCCESS);
         $this->view->failed = $this->buildStore->getLastBuildByStatus($projectId, Build::STATUS_FAILED);

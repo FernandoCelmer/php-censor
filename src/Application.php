@@ -7,6 +7,7 @@ namespace PHPCensor;
 use PHPCensor\Common\Application\ConfigurationInterface;
 use PHPCensor\Exception\HttpException;
 use PHPCensor\Exception\HttpException\NotFoundException;
+use PHPCensor\Http\ActionArguments;
 use PHPCensor\Http\Router;
 use PHPCensor\Model\User;
 use PHPCensor\Store\UserStore;
@@ -17,6 +18,7 @@ use Symfony\Component\HttpFoundation\Session\Session;
 use Throwable;
 
 use function class_exists;
+use function error_log;
 use function in_array;
 use function is_callable;
 use function lcfirst;
@@ -124,6 +126,8 @@ class Application
             throw new NotFoundException('Controller ' . $this->toPhpName($this->route['controller']) . ' does not have action ' . $action . '!');
         }
 
+        ActionArguments::assertValid($this->getController(), $action, $this->route['args']);
+
         return $this->getController()->handleAction($action, $this->route['args']);
     }
 
@@ -164,8 +168,10 @@ class Application
             $response->setStatusCode($ex->getErrorCode());
             $response->setContent($view->render());
         } catch (Throwable $ex) {
+            error_log((string) $ex);
+
             $view = new View('exception');
-            $view->exception = $ex;
+            $view->exception = new HttpException('An unexpected error occurred.');
 
             $response = new Response();
 

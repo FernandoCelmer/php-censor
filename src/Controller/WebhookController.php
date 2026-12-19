@@ -113,6 +113,9 @@ class WebhookController extends Controller
                 unset($data['responseCode']);
             }
             $response->setData($data);
+        } catch (HttpException $ex) {
+            $response->setStatusCode($ex->getErrorCode());
+            $response->setData(['status' => 'failed', 'error' => $ex->getMessage()]);
         } catch (Throwable $ex) {
             $response->setStatusCode(500);
             $response->setData(['status' => 'failed', 'error' => $ex->getMessage()]);
@@ -322,6 +325,10 @@ class WebhookController extends Controller
 
         /** @var Project $project */
         $project = $this->projectStore->getById($projectId);
+
+        if (!$project instanceof Project) {
+            throw new NotFoundException('Project with id: ' . $projectId . ' not found');
+        }
 
         if (!in_array($project->getType(), $expectedType, true)) {
             throw new NotFoundException('Wrong project type: ' . $project->getType());

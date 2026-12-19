@@ -332,6 +332,11 @@ class ProjectController extends WebController
 
         /** @var Project $project */
         $project = $this->projectStore->getById($projectId);
+
+        if (!$project instanceof Project) {
+            throw new NotFoundException(Lang::get('project_x_not_found', $projectId));
+        }
+
         $this->projectService->deleteProject($project);
 
         return new RedirectResponse(APP_URL);
@@ -353,6 +358,11 @@ class ProjectController extends WebController
 
         /** @var Project $project */
         $project = $this->projectStore->getById($projectId);
+
+        if (!$project instanceof Project) {
+            throw new NotFoundException(Lang::get('project_x_not_found', $projectId));
+        }
+
         $project->setId(null);
         $project->setTitle('CLONE OF: ' . $project->getTitle());
         $project->setCreateDate(new DateTime());
