@@ -37,6 +37,7 @@ $initials = \strtoupper(\implode('', \array_map(static fn (string $part): string
     <link href="<?= APP_URL; ?>assets/css/main.css" rel="stylesheet" type="text/css" />
 
     <link href="<?= APP_URL; ?>assets/css/tokens.css" rel="stylesheet" type="text/css" />
+    <link href="<?= APP_URL; ?>assets/css/components.css" rel="stylesheet" type="text/css" />
     <link href="<?= APP_URL; ?>assets/css/shell.css" rel="stylesheet" type="text/css" />
 
     <link href="<?= APP_URL; ?>assets/vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
@@ -65,7 +66,7 @@ $initials = \strtoupper(\implode('', \array_map(static fn (string $part): string
     </script>
 
 </head>
-<body class="app-layout ap-shell <?= (!empty($skin) ? 'skin-' . $this->e($skin) : 'skin-black'); ?>">
+<body class="app-layout ap-shell ap-ui <?= (!empty($skin) ? 'skin-' . $this->e($skin) : 'skin-black'); ?>">
 <div class="ap-app">
     <aside class="ap-sidebar" id="ap-sidebar" aria-label="<?= Lang::get('toggle_navigation'); ?>">
         <div class="ap-brand">

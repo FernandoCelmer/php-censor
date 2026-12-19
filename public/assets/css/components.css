@@ -1,0 +1,880 @@
+.ap-ui {
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+}
+
+.ap-ui h1,
+.ap-ui h2,
+.ap-ui h3,
+.ap-ui h4,
+.ap-ui h5,
+.ap-ui h6 {
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+}
+
+.ap-ui a {
+    color: var(--text-primary);
+}
+
+.ap-ui .content a:not(.btn):not(.small-box-footer):not(.pagination a):not(.dropdown-menu a):not(.nav a) {
+    text-decoration: underline;
+    text-decoration-color: var(--border-hover);
+    text-underline-offset: 3px;
+}
+
+.ap-ui .content a:not(.btn):not(.small-box-footer):not(.pagination a):not(.dropdown-menu a):not(.nav a):hover {
+    text-decoration-color: var(--text-primary);
+}
+
+.ap-ui code,
+.ap-ui pre,
+.ap-ui kbd {
+    font-family: var(--font-mono);
+}
+
+.ap-ui code {
+    padding: 1px 5px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface-hover);
+    color: var(--text-primary);
+    font-size: 12px;
+}
+
+.ap-ui pre {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface-hover);
+    color: var(--text-primary);
+    font-size: 12px;
+}
+
+.ap-ui hr {
+    border-top-color: var(--border);
+}
+
+.ap-ui .text-muted,
+.ap-ui small,
+.ap-ui .help-block {
+    color: var(--text-muted);
+}
+
+.ap-ui .box,
+.ap-ui .nav-tabs-custom,
+.ap-ui .info-box {
+    overflow: hidden;
+    margin-bottom: var(--space-6);
+    border: 1px solid var(--border);
+    border-top-width: 1px;
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--text-primary);
+    box-shadow: none;
+}
+
+.ap-ui .box.box-primary,
+.ap-ui .box.box-info,
+.ap-ui .box.box-success,
+.ap-ui .box.box-warning,
+.ap-ui .box.box-danger,
+.ap-ui .box.box-default {
+    border-top-color: var(--border);
+}
+
+.ap-ui .box-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    min-height: 48px;
+    padding: var(--space-2) var(--space-4);
+    border-bottom: 1px solid var(--border);
+    color: var(--text-primary);
+}
+
+.ap-ui .box-header.with-border {
+    border-bottom: 1px solid var(--border);
+}
+
+.ap-ui .box-header::before,
+.ap-ui .box-header::after {
+    display: none;
+}
+
+.ap-ui .box-header .box-title,
+.ap-ui .dashboard-box-title {
+    flex: 1;
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.ap-ui .box-header > .fa {
+    color: var(--text-secondary);
+}
+
+.ap-ui .box-tools {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.ap-ui .box-body {
+    padding: var(--space-4);
+    background: transparent;
+    color: var(--text-primary);
+}
+
+.ap-ui .box-body.no-padding {
+    padding: 0;
+}
+
+.ap-ui .box-footer {
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--border);
+    background: transparent;
+}
+
+.ap-ui .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: 36px;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: none;
+    transition: background-color 150ms, border-color 150ms, color 150ms;
+}
+
+.ap-ui .btn:hover,
+.ap-ui .btn:focus,
+.ap-ui .btn.active,
+.ap-ui .open > .dropdown-toggle.btn {
+    border-color: var(--border-hover);
+    background: var(--surface-hover);
+    color: var(--text-primary);
+    box-shadow: none;
+}
+
+.ap-ui .btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 1px var(--text-primary);
+}
+
+.ap-ui .btn.disabled,
+.ap-ui .btn[disabled] {
+    opacity: 0.4;
+}
+
+.ap-ui .btn-sm,
+.ap-ui .btn-xs,
+.ap-ui .btn-group-sm > .btn {
+    height: 32px;
+    padding: 0 var(--space-3);
+    font-size: 13px;
+}
+
+.ap-ui .btn-xs {
+    height: 26px;
+    padding: 0 var(--space-2);
+    font-size: var(--text-xs);
+}
+
+.ap-ui .btn-lg {
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 7px;
+}
+
+.ap-ui .btn-block {
+    display: flex;
+    width: 100%;
+}
+
+.ap-ui .btn-primary,
+.ap-ui .btn-success,
+.ap-ui .btn-info {
+    border-color: var(--action-primary);
+    background: var(--action-primary);
+    color: var(--action-primary-text);
+}
+
+.ap-ui .btn-primary:hover,
+.ap-ui .btn-primary:focus,
+.ap-ui .btn-success:hover,
+.ap-ui .btn-success:focus,
+.ap-ui .btn-info:hover,
+.ap-ui .btn-info:focus,
+.ap-ui .open > .dropdown-toggle.btn-success {
+    border-color: var(--action-primary-hover);
+    background: var(--action-primary-hover);
+    color: var(--action-primary-text);
+}
+
+.ap-ui .btn-danger {
+    border-color: var(--action-danger);
+    background: var(--action-danger);
+    color: #ffffff;
+}
+
+.ap-ui .btn-danger:hover,
+.ap-ui .btn-danger:focus {
+    border-color: var(--action-danger-hover);
+    background: var(--action-danger-hover);
+    color: #ffffff;
+}
+
+.ap-ui .btn-warning {
+    border-color: var(--border);
+    background: transparent;
+    color: var(--status-warn);
+}
+
+.ap-ui .btn-box-tool {
+    height: 28px;
+    padding: 0 6px;
+    border: 0;
+    color: var(--text-secondary);
+}
+
+.ap-ui .btn-group {
+    display: inline-flex;
+}
+
+.ap-ui .btn-group > .btn + .btn,
+.ap-ui .btn-group > .btn + .dropdown-toggle {
+    margin-left: -1px;
+}
+
+.ap-ui .caret {
+    border-top-color: currentColor;
+}
+
+.ap-ui .dropdown-menu {
+    min-width: 180px;
+    margin-top: 4px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+    font-size: var(--text-sm);
+}
+
+.ap-ui .dropdown-menu > li > a {
+    padding: 6px 10px;
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.ap-ui .dropdown-menu > li > a:hover,
+.ap-ui .dropdown-menu > li > a:focus {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+.ap-ui .dropdown-menu > .divider {
+    margin: 4px 0;
+    background: var(--border);
+}
+
+.ap-ui .form-control,
+.ap-ui input[type="text"],
+.ap-ui input[type="email"],
+.ap-ui input[type="password"],
+.ap-ui input[type="number"],
+.ap-ui input[type="url"],
+.ap-ui select,
+.ap-ui textarea {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--background);
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+    box-shadow: none;
+}
+
+.ap-ui .form-control,
+.ap-ui select.form-control {
+    height: 36px;
+    padding: 0 var(--space-3);
+}
+
+.ap-ui textarea.form-control {
+    height: auto;
+    min-height: 84px;
+    padding: var(--space-2) var(--space-3);
+    line-height: 1.45;
+}
+
+.ap-ui .form-control::placeholder {
+    color: var(--text-muted);
+}
+
+.ap-ui .form-control:focus,
+.ap-ui select:focus,
+.ap-ui textarea:focus {
+    border-color: var(--text-primary);
+    outline: none;
+    box-shadow: 0 0 0 1px var(--text-primary);
+}
+
+.ap-ui .form-control[disabled],
+.ap-ui .form-control[readonly] {
+    background: var(--surface-hover);
+    color: var(--text-secondary);
+}
+
+.ap-ui .form-group {
+    margin-bottom: var(--space-4);
+}
+
+.ap-ui .control-label,
+.ap-ui label {
+    margin-bottom: var(--space-1);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.ap-ui .checkbox label,
+.ap-ui .radio label {
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--text-primary);
+}
+
+.ap-ui input[type="checkbox"],
+.ap-ui input[type="radio"] {
+    accent-color: var(--action-primary);
+}
+
+.ap-ui .has-error .form-control {
+    border-color: var(--status-bad);
+}
+
+.ap-ui .has-error .help-block,
+.ap-ui .has-error .control-label {
+    color: var(--status-bad);
+}
+
+.ap-ui fieldset {
+    margin-bottom: var(--space-4);
+}
+
+.ap-ui legend {
+    margin-bottom: var(--space-3);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--border);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.ap-ui .table {
+    margin-bottom: 0;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+}
+
+.ap-ui .table > thead > tr > th {
+    height: 36px;
+    padding: 0 var(--space-3);
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    vertical-align: middle;
+    white-space: nowrap;
+    color: var(--text-secondary);
+}
+
+.ap-ui .table > tbody > tr > td,
+.ap-ui .table > tbody > tr > th,
+.ap-ui .table > tfoot > tr > td {
+    padding: var(--space-2) var(--space-3);
+    border-top: 1px solid var(--border-subtle);
+    vertical-align: middle;
+}
+
+.ap-ui .table > thead > tr > th:first-child,
+.ap-ui .table > tbody > tr > td:first-child {
+    padding-left: var(--space-4);
+}
+
+.ap-ui .table > thead > tr > th:last-child,
+.ap-ui .table > tbody > tr > td:last-child {
+    padding-right: var(--space-4);
+}
+
+.ap-ui .table-striped > tbody > tr:nth-of-type(odd) {
+    background: transparent;
+}
+
+.ap-ui .table-hover > tbody > tr:hover,
+.ap-ui .table > tbody > tr.active > td {
+    background: var(--surface-hover);
+}
+
+.ap-ui .table-bordered,
+.ap-ui .table-bordered > thead > tr > th,
+.ap-ui .table-bordered > tbody > tr > td {
+    border-color: var(--border-subtle);
+}
+
+.ap-ui .label,
+.ap-ui .badge {
+    background-color: transparent !important;
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    background: transparent;
+    font-size: var(--text-xs);
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--text-secondary);
+}
+
+.ap-ui .label-success,
+.ap-ui .badge-success {
+    border-color: color-mix(in srgb, var(--status-ok) 30%, transparent);
+    background: color-mix(in srgb, var(--status-ok) 10%, transparent) !important;
+    color: var(--status-ok) !important;
+}
+
+.ap-ui .label-warning,
+.ap-ui .badge-warning {
+    border-color: color-mix(in srgb, var(--status-warn) 30%, transparent);
+    background: color-mix(in srgb, var(--status-warn) 10%, transparent) !important;
+    color: var(--status-warn) !important;
+}
+
+.ap-ui .label-danger,
+.ap-ui .badge-danger {
+    border-color: color-mix(in srgb, var(--status-bad) 30%, transparent);
+    background: color-mix(in srgb, var(--status-bad) 10%, transparent) !important;
+    color: var(--status-bad) !important;
+}
+
+.ap-ui .label-info,
+.ap-ui .label-primary,
+.ap-ui .badge-info {
+    border-color: color-mix(in srgb, var(--status-run) 30%, transparent);
+    background: color-mix(in srgb, var(--status-run) 10%, transparent) !important;
+    color: var(--status-run) !important;
+}
+
+.ap-ui .alert {
+    background-color: var(--surface) !important;
+    color: var(--text-primary) !important;
+    margin-bottom: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+}
+
+.ap-ui .alert-success {
+    border-color: color-mix(in srgb, var(--status-ok) 30%, transparent);
+    background: color-mix(in srgb, var(--status-ok) 8%, var(--surface)) !important;
+}
+
+.ap-ui .alert-warning {
+    border-color: color-mix(in srgb, var(--status-warn) 30%, transparent);
+    background: color-mix(in srgb, var(--status-warn) 8%, var(--surface)) !important;
+}
+
+.ap-ui .alert-danger {
+    border-color: color-mix(in srgb, var(--status-bad) 30%, transparent);
+    background: color-mix(in srgb, var(--status-bad) 8%, var(--surface)) !important;
+}
+
+.ap-ui .alert-info {
+    border-color: color-mix(in srgb, var(--status-run) 30%, transparent);
+    background: color-mix(in srgb, var(--status-run) 8%, var(--surface)) !important;
+}
+
+.ap-ui .alert a {
+    color: inherit;
+}
+
+.ap-ui .pagination {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin: var(--space-4) 0;
+}
+
+.ap-ui .pagination > li > a,
+.ap-ui .pagination > li > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    float: none;
+    min-width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.ap-ui .pagination > li > a:hover,
+.ap-ui .pagination > li > a:focus {
+    border-color: var(--border-hover);
+    background: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+.ap-ui .pagination > .active > a,
+.ap-ui .pagination > .active > a:hover,
+.ap-ui .pagination > .active > span {
+    border-color: var(--action-primary);
+    background: var(--action-primary);
+    color: var(--action-primary-text);
+}
+
+.ap-ui .pagination > .disabled > span {
+    border-color: transparent;
+    color: var(--text-muted);
+}
+
+.ap-ui .nav-tabs {
+    border-bottom: 1px solid var(--border);
+}
+
+.ap-ui .nav-tabs > li > a {
+    margin-right: var(--space-1);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.ap-ui .nav-tabs > li > a:hover {
+    background: transparent;
+    color: var(--text-primary);
+}
+
+.ap-ui .nav-tabs > li.active > a,
+.ap-ui .nav-tabs > li.active > a:hover,
+.ap-ui .nav-tabs > li.active > a:focus {
+    border: 0;
+    border-bottom: 2px solid var(--text-primary);
+    background: transparent;
+    color: var(--text-primary);
+}
+
+.ap-ui .nav-tabs-custom > .nav-tabs {
+    border-bottom-color: var(--border);
+}
+
+.ap-ui .nav-tabs-custom > .nav-tabs > li {
+    border-top: 0;
+}
+
+.ap-ui .nav-tabs-custom > .tab-content {
+    background: transparent;
+}
+
+.ap-ui .modal-content {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-lg);
+}
+
+.ap-ui .modal-header,
+.ap-ui .modal-footer {
+    border-color: var(--border);
+}
+
+.ap-ui .modal-title {
+    font-size: var(--text-base);
+    font-weight: 600;
+}
+
+.ap-ui .close {
+    color: var(--text-primary);
+    text-shadow: none;
+    opacity: 0.6;
+}
+
+.ap-ui .modal-backdrop.in {
+    background: var(--background);
+    opacity: 0.8;
+}
+
+.ap-ui .small-box {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface) !important;
+    color: var(--text-primary) !important;
+    box-shadow: none;
+}
+
+.ap-ui .small-box > .inner {
+    padding: var(--space-4);
+}
+
+.ap-ui .small-box h3,
+.ap-ui .small-box p {
+    color: var(--text-primary);
+}
+
+.ap-ui .small-box .icon {
+    color: var(--text-primary);
+    opacity: 0.08;
+}
+
+.ap-ui .small-box-footer {
+    border-top: 1px solid var(--border);
+    background: transparent !important;
+    color: var(--text-secondary) !important;
+}
+
+.ap-ui .small-box-footer:hover {
+    background: var(--surface-hover) !important;
+    color: var(--text-primary) !important;
+}
+
+.ap-ui .small-box-footer.bg-green {
+    color: var(--status-ok) !important;
+}
+
+.ap-ui .small-box-footer.bg-red {
+    color: var(--status-bad) !important;
+}
+
+.ap-ui .small-box-footer.bg-yellow {
+    color: var(--status-warn) !important;
+}
+
+.ap-ui .small-box-footer.bg-blue {
+    color: var(--status-run) !important;
+}
+
+.ap-ui .bg-gray {
+    background: var(--surface-hover) !important;
+    color: var(--text-muted) !important;
+}
+
+.ap-ui .progress {
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: var(--surface-selected);
+    box-shadow: none;
+}
+
+.ap-ui .progress-bar {
+    background: var(--action-primary);
+    box-shadow: none;
+}
+
+.ap-ui .well {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface-hover);
+    box-shadow: none;
+}
+
+.ap-ui .popover,
+.ap-ui .tooltip-inner {
+    border-color: var(--border);
+    background: var(--surface);
+    color: var(--text-primary);
+}
+
+.ap-ui .CodeMirror {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.ap-ui .control-group {
+    margin-bottom: var(--space-4);
+}
+
+.ap-ui .control-group.error .form-control {
+    border-color: var(--status-bad);
+}
+
+.ap-ui .control-group.error .help-block {
+    color: var(--status-bad);
+}
+
+.ap-ui .timeline::before {
+    background: var(--border);
+}
+
+.ap-ui .timeline > li > .timeline-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    color: var(--text-primary);
+    box-shadow: none;
+}
+
+.ap-ui .timeline > li > .timeline-item > .timeline-header {
+    border-bottom-color: var(--border-subtle);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.ap-ui .timeline > li > .timeline-item > .time,
+.ap-ui .timeline-body .ap-muted {
+    color: var(--text-muted);
+}
+
+.ap-ui .timeline > li > .fa {
+    border: 1px solid var(--border);
+    background: var(--surface) !important;
+    color: var(--text-secondary) !important;
+    box-shadow: none;
+}
+
+.ap-ui .timeline > li > .fa.bg-green {
+    color: var(--status-ok) !important;
+}
+
+.ap-ui .timeline > li > .fa.bg-red {
+    color: var(--status-bad) !important;
+}
+
+.ap-ui .timeline > li > .fa.bg-yellow {
+    color: var(--status-warn) !important;
+}
+
+.ap-ui .timeline > li > .fa.bg-blue,
+.ap-ui .timeline > li > .fa.bg-aqua {
+    color: var(--status-run) !important;
+}
+
+.ap-ui .timeline > .time-label > span {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    background: var(--surface-hover) !important;
+    color: var(--text-secondary) !important;
+    font-size: var(--text-xs);
+    font-weight: 500;
+}
+
+.ap-ui .ap-muted {
+    color: var(--text-muted);
+}
+
+.ap-ui .arrow_trend_positive {
+    color: var(--status-ok);
+}
+
+.ap-ui .arrow_trend_negative {
+    color: var(--status-bad);
+}
+
+.ap-ui .ap-num {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.ap-ui .ap-break {
+    word-break: break-all;
+    overflow-wrap: anywhere;
+}
+
+.ap-ui .ap-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-5);
+}
+
+.ap-ui .ap-toolbar form {
+    display: inline-flex;
+}
+
+.ap-ui #log pre,
+.ap-ui .ap-log {
+    max-height: 70vh;
+    margin: 0;
+    padding: var(--space-4);
+    overflow: auto;
+    border: 0;
+    border-radius: 0;
+    background: #0a0a0a;
+    color: #e5e5e5;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.ap-ui .project-box {
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.ap-ui.skin-green .ap-page-title h1::before,
+.ap-ui.skin-red .ap-page-title h1::before,
+.ap-ui.skin-yellow .ap-page-title h1::before,
+.ap-ui.skin-blue .ap-page-title h1::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 10px;
+    border-radius: var(--radius-full);
+    vertical-align: middle;
+}
+
+.ap-ui.skin-green .ap-page-title h1::before {
+    background: var(--status-ok);
+}
+
+.ap-ui.skin-red .ap-page-title h1::before {
+    background: var(--status-bad);
+}
+
+.ap-ui.skin-yellow .ap-page-title h1::before {
+    background: var(--status-warn);
+}
+
+.ap-ui.skin-blue .ap-page-title h1::before {
+    background: var(--status-run);
+}
+
+.ap-ui .ap-ml {
+    margin-left: 10px;
+}
+
+.ap-ui .ap-inline {
+    display: inline-block;
+}
+
+.ap-ui .ap-toolbar::before,
+.ap-ui .ap-toolbar::after {
+    display: none;
+}
