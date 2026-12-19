@@ -11,12 +11,12 @@ use PHPCensor\Helper\Lang;
 <?php endif; ?>
 <?= $form; ?>
 
-<a style="margin-top: -22px;" class="pull-right" href="<?= APP_URL; ?>session/forgot-password">
+<a class="ap-session-link" href="<?= APP_URL; ?>session/forgot-password">
     <?= Lang::get('forgotten_password_link'); ?>
 </a>
 
 <?php if (!empty($openidProviders)): ?>
-    <div style="margin-top: 20px;">
+    <div class="ap-session-providers">
         <?php foreach ($openidProviders as $key => $label): ?>
             <a class="btn btn-default btn-block" href="<?= $this->e(APP_URL . 'session/openid-login/' . $key); ?>">
                 <?= $this->e(Lang::get('login_with', $label)); ?>
