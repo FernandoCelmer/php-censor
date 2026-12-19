@@ -132,3 +132,18 @@ body.ap-session {
     margin-bottom: var(--space-4);
     color: var(--text-secondary);
 }
+
+.ap-session-card .box,
+.ap-session-card .box-header,
+.ap-session-card .box-body {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--text-primary);
+}
+
+.ap-session-card .box-title,
+.ap-session-card label,
+.ap-session-card .control-label {
+    color: var(--text-primary);
+}
