@@ -79,6 +79,28 @@ class DatabaseConnectionTest extends TestCase
         );
     }
 
+    public function testQuoteNamesForSQLite(): void
+    {
+        $databaseConnection = new DatabaseConnection('sqlite::memory:');
+
+        $this->assertSame(
+            'SELECT "test_table"."id","test", "date" FROM "test_table" WHERE "condition" > 2',
+            $databaseConnection->quoteNames(
+                'SELECT {{test_table}}.{{id}},{{test}}, {{date}} FROM {{test_table}} WHERE {{condition}} > 2'
+            )
+        );
+    }
+
+    public function testSQLiteConnectionEnforcesForeignKeys(): void
+    {
+        $databaseConnection = new DatabaseConnection('sqlite::memory:');
+
+        $this->assertSame(
+            1,
+            (int) $databaseConnection->getPdo()->query('PRAGMA foreign_keys')->fetchColumn()
+        );
+    }
+
     #[DataProvider('providePrepareCases')]
     public function testPrepare($result, array $option): void
     {

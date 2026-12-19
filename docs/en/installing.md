@@ -5,10 +5,10 @@ Requirements
 ------------
 
 * PHP **8.4** or newer (CLI and web SAPI).
-* PHP extensions: `PDO` (with the `pdo_mysql` or `pdo_pgsql` driver for your database), `openssl`, `json`, `curl`,
+* PHP extensions: `PDO` (with the `pdo_mysql`, `pdo_pgsql` or `pdo_sqlite` driver for your database), `openssl`, `json`, `curl`,
   `dom`, `libxml`, `SimpleXML` and `bcmath`.
 * The `exec`, `shell_exec` and `proc_open` functions must not be disabled in `php.ini` (the installer checks this).
-* A database: MySQL/MariaDB or PostgreSQL.
+* A database: MySQL/MariaDB, PostgreSQL or SQLite.
 * Beanstalkd and a process manager (Systemd or Supervisord) if you are going to use the [worker](workers/worker.md).
 
 * Go to the directory in which you want to install PHP Censor, for example: `/var/www`:
@@ -29,7 +29,8 @@ composer create-project \
 Or download [latest archive](https://github.com/php-censor/php-censor/releases/latest) from GitHub, unzip it and run
 `composer install`.
 
-* Create an empty database for your application (MySQL/MariaDB or PostgreSQL);
+* Create an empty database for your application (MySQL/MariaDB or PostgreSQL). SQLite needs no database server: the
+  installer creates the database file;
 
 * Install Beanstalkd Queue (Optional, if you are going to use a queue with Worker):
 
@@ -68,6 +69,19 @@ cd ./php-censor.local
     --queue-name=php-censor \
     --php='php8.4'
 
+# Non-interactive installation with a SQLite database file (no database server needed)
+./bin/console php-censor:install \
+    --url='http://127.0.0.1:8080' \
+    --db-type=sqlite \
+    --db-name=/var/www/php-censor.local/runtime/php-censor.sqlite \
+    --admin-name=admin \
+    --admin-password=admin \
+    --admin-email='admin@php-censor.local' \
+    --queue-host=localhost \
+    --queue-port=11300 \
+    --queue-name=php-censor \
+    --php='php8.4'
+
 # Non-interactive installation with prepared config.yml file
 ./bin/console php-censor:install \
     --config-from-file=yes \
@@ -80,6 +94,18 @@ cd ./php-censor.local
   PHP Censor directory. You'll need to set up rewrite rules to point all non-existent requests to PHP Censor;
 
 * [Set up the PHP Censor Worker](workers/worker.md);
+
+## Running locally with SQLite
+
+SQLite needs no database server, so Action CI PHP can run from a single file with the PHP built-in web server. Install
+with the `sqlite` database type (the default file is `runtime/php-censor.sqlite`), then serve the `public` directory
+using `public/index.php` as the router script:
+
+```bash
+./bin/console php-censor:install --db-type=sqlite --url='http://127.0.0.1:8080'
+
+php -S 127.0.0.1:8080 -t public public/index.php
+```
 
 ## Installing via Docker
 

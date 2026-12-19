@@ -148,6 +148,27 @@ class ApplicationTest extends TestCase
         $this->assertSame(5432, $environment['port']);
     }
 
+    public function testCreatePhinxConfigWithSqliteSettings(): void
+    {
+        $configuration = $this->createConfiguration([
+            'php-censor' => [
+                'database' => [
+                    'type' => 'sqlite',
+                    'name' => '/tmp/php_censor.sqlite',
+                ],
+            ],
+        ]);
+
+        $application = $this->createApplication($configuration);
+        $phinxConfig = $application->createPhinxConfig();
+        $environment = $phinxConfig->getEnvironment('php-censor');
+
+        $this->assertSame('sqlite', $environment['adapter']);
+        $this->assertSame('/tmp/php_censor.sqlite', $environment['name']);
+        $this->assertSame('', $environment['suffix']);
+        $this->assertArrayNotHasKey('host', $environment);
+    }
+
     public function testCreatePhinxConfigUsesReloadedConfiguration(): void
     {
         $configuration = $this->createConfiguration();

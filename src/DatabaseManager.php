@@ -23,6 +23,7 @@ class DatabaseManager
 {
     final public const string MYSQL_TYPE = 'mysql';
     final public const string POSTGRESQL_TYPE = 'pgsql';
+    final public const string SQLITE_TYPE = 'sqlite';
 
     private array $connections = [
         'read' => null,
@@ -39,28 +40,38 @@ class DatabaseManager
     public function getConnection(string $type = 'read'): DatabaseConnection
     {
         if (null === $this->connections[$type]) {
+            $driver = $this->configuration->get('php-censor.database.type', self::POSTGRESQL_TYPE);
             $servers = (array) $this->configuration->get("php-censor.database.servers.{$type}", []);
+
+            if (self::SQLITE_TYPE === $driver) {
+                $servers = [[]];
+            }
+
             shuffle($servers);
 
             $connection = null;
             while (count($servers)) {
                 $server = array_shift($servers);
-                $driver = $this->configuration->get('php-censor.database.type', self::POSTGRESQL_TYPE);
-                $dsn = $driver . ':host=' . $server['host'];
 
-                if (self::POSTGRESQL_TYPE === $driver) {
-                    if (!array_key_exists('pgsql-sslmode', $server)) {
-                        $server['pgsql-sslmode'] = 'prefer';
+                if (self::SQLITE_TYPE === $driver) {
+                    $dsn = self::SQLITE_TYPE . ':' . $this->configuration->get('php-censor.database.name', '');
+                } else {
+                    $dsn = $driver . ':host=' . $server['host'];
+
+                    if (self::POSTGRESQL_TYPE === $driver) {
+                        if (!array_key_exists('pgsql-sslmode', $server)) {
+                            $server['pgsql-sslmode'] = 'prefer';
+                        }
+
+                        $dsn .= ';sslmode=' . $server['pgsql-sslmode'];
                     }
 
-                    $dsn .= ';sslmode=' . $server['pgsql-sslmode'];
-                }
+                    if (isset($server['port'])) {
+                        $dsn .= ';port=' . (int) $server['port'];
+                    }
 
-                if (isset($server['port'])) {
-                    $dsn .= ';port=' . (int) $server['port'];
+                    $dsn .= ';dbname=' . $this->configuration->get('php-censor.database.name', '');
                 }
-
-                $dsn .= ';dbname=' . $this->configuration->get('php-censor.database.name', '');
 
                 $pdoOptions = [
                     PDO::ATTR_PERSISTENT => false,
