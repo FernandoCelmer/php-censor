@@ -149,13 +149,6 @@
     display: block;
 }
 
-.theme-toggle-item {
-    display: flex;
-    align-items: center;
-    height: 50px;
-    padding: 0 8px;
-}
-
 .session-theme {
     position: fixed;
     top: 16px;

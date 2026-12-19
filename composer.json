@@ -1,5 +1,5 @@
 {
-    "name":              "php-censor/php-censor",
+    "name":              "actionplatform/action-ci-php",
     "description":       "PHP Censor is a open source self-hosted continuous integration server for PHP projects (PHPCI fork).",
     "minimum-stability": "stable",
     "type":              "application",
