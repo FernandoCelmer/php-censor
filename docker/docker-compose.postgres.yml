@@ -14,12 +14,12 @@ services:
       timeout: 5s
       retries: 60
     networks:
-      - php-censor
+      - backend
   queue:
     image: "schickling/beanstalkd@sha256:19a928e3563973219e44f6c29df2a71103c7db894692ae94b7d0760837877e73"
     restart: unless-stopped
     networks:
-      - php-censor
+      - queue
   web:
     build:
       context: ..
@@ -38,7 +38,9 @@ services:
     volumes:
       - ./artifacts:/var/www/html/public/artifacts
     networks:
-      - php-censor
+      - frontend
+      - backend
+      - queue
   nginx:
     build:
       context: ..
@@ -51,7 +53,7 @@ services:
     volumes:
       - ./artifacts:/var/www/html/public/artifacts:ro
     networks:
-      - php-censor
+      - frontend
   worker:
     build:
       context: ..
@@ -72,11 +74,21 @@ services:
     volumes:
       - ./artifacts:/var/www/html/public/artifacts
     networks:
-      - php-censor
+      - backend
+      - queue
+      - egress
 
 networks:
-  php-censor:
+  frontend:
     driver: bridge
+  egress:
+    driver: bridge
+  backend:
+    driver: bridge
+    internal: true
+  queue:
+    driver: bridge
+    internal: true
 
 volumes:
   postgres_data:
