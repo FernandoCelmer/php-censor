@@ -97,9 +97,9 @@ $buildLink = static function (array $extra = []) use ($buildUrl, $buildQuery): s
 
             <ul class="dropdown-menu dropdown-menu-right" role="menu">
                 <li>
-                    <form method="POST" action="<?= APP_URL . 'project/clone/' . $project->getId(); ?>">
+                    <form method="POST" action="<?= APP_URL . 'project/clone/' . $project->getId(); ?>" class="ap-inline">
                         <input type="hidden" name="_csrf" value="<?= $this->e($csrfToken ?? ''); ?>">
-                        <button type="submit" class="ap-menu-item"><?= Lang::get('clone_project'); ?></button>
+                        <button type="submit" class="btn btn-default"><?= Lang::get('clone_project'); ?></button>
                     </form>
                 </li>
 
