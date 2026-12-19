@@ -1,0 +1,909 @@
+.ap-content:has(.ap-dash) {
+    padding: 28px 32px;
+}
+
+.ap-content:has(.ap-dash) .ap-page-header {
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.ap-content:has(.ap-dash) .ap-page-title h1 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.ap-content:has(.ap-dash) .ap-actions {
+    gap: 10px;
+}
+
+.ap-dash-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+
+.ap-dash-icon-btn:hover {
+    border-color: var(--border-hover);
+    background: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+.ap-dash-icon-btn .ap-icon,
+.ap-dash-icon-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.ap-dash-icon-btn.is-loading .ap-icon {
+    animation: ap-status-spin 800ms linear infinite;
+}
+
+.ap-dash-primary,
+.ap-dash-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: transparent;
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 150ms, border-color 150ms, opacity 150ms;
+}
+
+.ap-ui .content a.ap-dash-primary,
+.ap-content .ap-actions a.ap-dash-primary,
+.ap-dash-primary {
+    border-color: var(--action-primary);
+    background: var(--action-primary);
+    color: var(--action-primary-text);
+    text-decoration: none;
+}
+
+.ap-ui .content a.ap-dash-primary:hover,
+.ap-content .ap-actions a.ap-dash-primary:hover,
+.ap-dash-primary:hover {
+    border-color: var(--action-primary-hover);
+    background: var(--action-primary-hover);
+    color: var(--action-primary-text);
+}
+
+.ap-ui .content a.ap-dash-secondary,
+.ap-dash-secondary:hover {
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.ap-dash-secondary:hover {
+    border-color: var(--border-hover);
+    background: var(--surface-hover);
+}
+
+.ap-dash-secondary.is-busy {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.ap-dash-primary .ap-icon,
+.ap-dash-secondary .ap-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.ap-dash-secondary .ap-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.ap-dash {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    min-width: 0;
+}
+
+.ap-dash-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.ap-dash-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 38px;
+}
+
+.ap-dash-section-head h2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+}
+
+.ap-dash-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 22px;
+    padding: 0 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    background: var(--surface-selected);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.ap-dash-muted {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.ap-dash-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: min(280px, 100%);
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    color: var(--text-muted);
+}
+
+.ap-dash-search[hidden] {
+    display: none;
+}
+
+.ap-dash-search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+    outline: none;
+}
+
+.ap-dash-search .ap-icon {
+    width: 15px;
+    height: 15px;
+}
+
+.ap-dash-dot {
+    --ap-dot-color: var(--text-muted);
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    color: var(--ap-dot-color);
+}
+
+.ap-dash-dot.is-success {
+    --ap-dot-color: var(--status-ok);
+}
+
+.ap-dash-dot.is-failed {
+    --ap-dot-color: var(--status-bad);
+}
+
+.ap-dash-dot.is-running {
+    --ap-dot-color: var(--status-run);
+}
+
+.ap-dash-dot.is-pending {
+    --ap-dot-color: var(--status-warn);
+}
+
+.ap-dash-dot .ap-dash-dot-icon {
+    width: 12px;
+    height: 12px;
+    stroke-width: 2.5;
+}
+
+.ap-dash-dot.is-running .ap-dash-dot-icon {
+    animation: ap-status-spin 900ms linear infinite;
+}
+
+.ap-dash-dot--square {
+    border: 1px solid color-mix(in srgb, var(--ap-dot-color) 30%, transparent);
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--ap-dot-color) 12%, transparent);
+}
+
+.ap-dash-dot--circle {
+    border: 1.5px solid var(--ap-dot-color);
+    border-radius: var(--radius-full);
+    background: var(--surface);
+}
+
+.ap-dash-project-status .ap-status-badge {
+    border-radius: var(--radius-full);
+}
+
+.ap-dash-projects {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ap-dash-project {
+    display: grid;
+    grid-template-columns: minmax(200px, 2fr) minmax(120px, 1fr) minmax(220px, 1.2fr) auto;
+    align-items: center;
+    min-height: 88px;
+    padding: 0 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    transition: border-color 150ms, background-color 150ms;
+}
+
+.ap-dash-project:hover {
+    border-color: var(--border-hover);
+}
+
+.ap-dash[data-collapsed] .ap-dash-project:nth-child(n + 6) {
+    display: none;
+}
+
+.ap-dash-project[hidden] {
+    display: none !important;
+}
+
+.ap-dash-project-id {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding-right: 16px;
+}
+
+.ap-dash-project-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface-selected);
+    color: var(--text-secondary);
+}
+
+.ap-dash-project-icon .ap-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.ap-dash-project-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.ap-ui .content a.ap-dash-project-name,
+.ap-dash-project-name {
+    overflow: hidden;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.ap-ui .content a.ap-dash-project-name:hover {
+    text-decoration: underline;
+}
+
+.ap-dash-project-status {
+    padding-right: 16px;
+}
+
+.ap-dash-project-history,
+.ap-dash-project-actions {
+    align-self: stretch;
+    display: flex;
+    border-left: 1px solid var(--border);
+}
+
+.ap-dash-project-history {
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 20px;
+}
+
+.ap-dash-history {
+    display: flex;
+    gap: 6px;
+}
+
+.ap-dash-history-slot {
+    width: 22px;
+    height: 22px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-sm);
+}
+
+.ap-ui .content a.ap-dash-history-link,
+.ap-dash-history-link {
+    display: inline-flex;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: transform 150ms;
+}
+
+.ap-dash-history-link:hover {
+    transform: translateY(-1px);
+}
+
+.ap-dash-history-link:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+}
+
+.ap-dash-project-actions {
+    align-items: center;
+    gap: 20px;
+    padding-left: 20px;
+}
+
+.ap-ui .content a.ap-dash-link,
+.ap-dash-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.ap-ui .content a.ap-dash-link:hover {
+    color: var(--text-primary);
+}
+
+.ap-dash-link .ap-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.ap-dash-more {
+    align-self: flex-start;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.ap-dash-more:hover {
+    color: var(--text-primary);
+}
+
+.ap-dash-more[hidden] {
+    display: none;
+}
+
+.ap-dash-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+}
+
+.ap-dash-select {
+    height: 38px;
+    min-width: 150px;
+    max-width: 240px;
+    padding: 0 32px 0 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3a3a3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center / 14px;
+    color: var(--text-primary);
+    font-size: var(--text-sm);
+    appearance: none;
+    cursor: pointer;
+}
+
+.ap-dash-select:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 1px;
+}
+
+.ap-dash-timeline {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+}
+
+.ap-dash-timeline.is-loading {
+    opacity: 0.6;
+    transition: opacity 150ms;
+}
+
+.ap-dash-day:first-child .ap-dash-day-head {
+    border-radius: 7px 7px 0 0;
+}
+
+.ap-dash-timeline > :last-child,
+.ap-dash-day:last-child .ap-dash-run:last-child {
+    border-radius: 0 0 7px 7px;
+}
+
+.ap-dash-day + .ap-dash-day {
+    border-top: 1px solid var(--border);
+}
+
+.ap-dash-day-head {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-hover);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.ap-dash-runs {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ap-dash-run {
+    position: relative;
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) minmax(100px, 200px) 96px 84px 72px 32px;
+    align-items: center;
+    gap: 16px;
+    min-height: 66px;
+    padding: 10px 16px 10px 20px;
+    transition: background-color 150ms;
+}
+
+.ap-dash-run + .ap-dash-run {
+    border-top: 1px solid var(--border-subtle);
+}
+
+.ap-dash-run:hover {
+    background: var(--surface-hover);
+}
+
+.ap-dash-run::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 30px;
+    border-left: 1.5px dotted var(--border-hover);
+    content: "";
+}
+
+.ap-dash-run:first-child::before {
+    top: 50%;
+}
+
+.ap-dash-run:last-child::before {
+    bottom: 50%;
+}
+
+.ap-dash-run:only-child::before {
+    display: none;
+}
+
+.ap-dash-run.is-new {
+    animation: ap-dash-new 1600ms ease-out;
+}
+
+.ap-dash-run-status {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+}
+
+.ap-dash-run-main {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.ap-dash-run-title {
+    overflow: hidden;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ap-ui .content .ap-dash-run-title a {
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.ap-ui .content .ap-dash-run-title a:hover {
+    text-decoration: underline;
+}
+
+.ap-dash-sep {
+    margin: 0 4px;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.ap-dash-run-message {
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.ap-dash-run-message-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ap-dash-run-errors {
+    flex: none;
+    color: var(--status-bad);
+}
+
+.ap-dash-run-errors::before {
+    margin-right: 8px;
+    color: var(--text-muted);
+    content: "\00b7";
+}
+
+.ap-dash-run-branch {
+    min-width: 0;
+}
+
+.ap-ui .content .ap-dash-run-branch a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.ap-ui .content .ap-dash-run-branch a:hover {
+    color: var(--text-primary);
+}
+
+.ap-dash-run-branch span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ap-dash-run-branch .ap-icon,
+.ap-dash-run-duration .ap-icon {
+    flex: none;
+    width: 14px;
+    height: 14px;
+}
+
+.ap-dash-run-duration {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.ap-dash-run-time {
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.ap-dash-run-menu {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.ap-ui .content a.ap-dash-footer,
+.ap-dash-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 48px;
+    border-top: 1px solid var(--border);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: background-color 150ms, color 150ms;
+}
+
+.ap-ui .content a.ap-dash-footer:hover {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+.ap-dash-footer .ap-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.ap-dash-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 40px 20px;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.ap-dash-timeline .ap-dash-empty {
+    border: 0;
+}
+
+.ap-dash-empty-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.ap-dash-pager {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.ap-dash-toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1050;
+    max-width: 360px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+}
+
+.ap-dash-toast.is-error {
+    border-color: color-mix(in srgb, var(--status-bad) 50%, var(--border));
+}
+
+.ap-dash-toast[hidden] {
+    display: none;
+}
+
+@keyframes ap-dash-new {
+    from {
+        background: color-mix(in srgb, var(--status-run) 12%, transparent);
+    }
+}
+
+@media (max-width: 1200px) {
+    .ap-dash-run {
+        grid-template-columns: 22px minmax(0, 1fr) minmax(90px, 160px) 90px 72px 72px 32px;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .ap-content:has(.ap-dash) {
+        padding: 20px;
+    }
+
+    .ap-dash-project {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px 16px;
+        padding: 16px;
+    }
+
+    .ap-dash-project-status {
+        justify-self: end;
+        padding: 0;
+    }
+
+    .ap-dash-project-history,
+    .ap-dash-project-actions {
+        align-self: center;
+        padding: 12px 0 0;
+        border-top: 1px solid var(--border);
+        border-left: 0;
+    }
+
+    .ap-dash-project-history {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .ap-dash-project-actions {
+        justify-content: flex-end;
+    }
+
+    .ap-dash-run {
+        grid-template-areas:
+            "status main main main time menu"
+            "status branch commit duration duration menu";
+        grid-template-columns: 22px minmax(0, max-content) auto auto 1fr 32px;
+        gap: 6px 12px;
+    }
+
+    .ap-dash-run-status {
+        grid-area: status;
+        align-self: start;
+        margin-top: 2px;
+    }
+
+    .ap-dash-run-main {
+        grid-area: main;
+    }
+
+    .ap-dash-run-branch {
+        grid-area: branch;
+    }
+
+    .ap-dash-run-commit {
+        grid-area: commit;
+    }
+
+    .ap-dash-run-duration {
+        grid-area: duration;
+    }
+
+    .ap-dash-run-time {
+        grid-area: time;
+        align-self: start;
+    }
+
+    .ap-dash-run-menu {
+        grid-area: menu;
+        align-self: start;
+    }
+
+    .ap-dash-run::before {
+        top: 0;
+    }
+
+    .ap-dash-run:first-child::before {
+        top: 21px;
+    }
+
+    .ap-dash-run:last-child::before {
+        bottom: auto;
+        height: 21px;
+    }
+
+    .ap-dash-run:first-child:last-child::before {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .ap-content:has(.ap-dash) {
+        padding: 16px;
+    }
+
+    .ap-content:has(.ap-dash) .ap-page-title h1 {
+        font-size: 24px;
+    }
+
+    .ap-dash-section-head h2 {
+        font-size: 19px;
+    }
+
+    .ap-dash-project {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ap-dash-project-status {
+        justify-self: start;
+    }
+
+    .ap-dash-project-history,
+    .ap-dash-project-actions {
+        grid-column: 1;
+    }
+
+    .ap-dash-project-actions {
+        justify-content: space-between;
+    }
+
+    .ap-dash-project-actions .ap-dash-secondary {
+        flex: 1;
+    }
+
+    .ap-dash-filters,
+    .ap-dash-select,
+    .ap-dash-search {
+        width: 100%;
+        max-width: none;
+    }
+
+    .ap-dash-select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .ap-dash-run {
+        grid-template-areas:
+            "status main time menu"
+            "status branch branch menu"
+            "status commit duration menu";
+        grid-template-columns: 22px minmax(0, 1fr) auto 32px;
+        padding: 12px 12px 12px 16px;
+    }
+
+    .ap-dash-run::before {
+        left: 26px;
+    }
+
+    .ap-dash-run-duration {
+        justify-self: end;
+    }
+
+    .ap-dash-day-head {
+        padding: 10px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ap-dash-icon-btn.is-loading .ap-icon,
+    .ap-dash-dot.is-running .ap-dash-dot-icon,
+    .ap-dash-run.is-new {
+        animation: none;
+    }
+
+    .ap-dash-history-link:hover {
+        transform: none;
+    }
+}

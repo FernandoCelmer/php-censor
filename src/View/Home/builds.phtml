@@ -1,0 +1,86 @@
+<?php
+
+use PHPCensor\Helper\Lang;
+use PHPCensor\Model\Build;
+use PHPCensor\Service\DashboardService;
+use PHPCensor\Model\User;
+
+/**
+ * @var array<int, array{label: string, builds: Build[]}> $groups
+ * @var array<int, string> $titles
+ * @var User   $user
+ * @var bool   $hasFilters
+ * @var string $footerUrl
+ */
+
+if (empty($groups)) {
+    ?>
+    <div class="ap-dash-empty">
+        <p class="ap-dash-empty-title"><?= $this->e(Lang::get($hasFilters ? 'dash_no_filtered_builds' : 'no_builds_yet')); ?></p>
+        <?php if ($hasFilters): ?>
+            <button type="button" class="ap-dash-secondary" data-dash-clear><?= $this->e(Lang::get('clear_filters')); ?></button>
+        <?php else: ?>
+            <p class="ap-dash-muted"><?= $this->e(Lang::get('no_builds_hint')); ?></p>
+        <?php endif; ?>
+    </div>
+    <?php
+
+    return;
+}
+
+?>
+<?php foreach ($groups as $group): ?>
+    <div class="ap-dash-day">
+        <div class="ap-dash-day-head"><?= $this->e($group['label']); ?></div>
+        <ol class="ap-dash-runs">
+            <?php foreach ($group['builds'] as $build): ?>
+                <?php
+                $buildId = (int) $build->getId();
+                $projectId = (int) $build->getProjectId();
+                $status = DashboardService::statusKey($build->getStatus());
+                $buildUrl = APP_URL . 'build/view/' . $buildId;
+                $message = \trim((string) $build->getCommitMessage());
+                $errors = (int) $build->getErrorsTotal();
+                $created = $build->getCreateDate();
+                $start = $build->getStartDate();
+                ?>
+                <li class="ap-dash-run" data-build-id="<?= $buildId; ?>" data-status="<?= $this->e($status); ?>">
+                    <span class="ap-dash-run-status"><?= $this->partial('Home/status-dot', ['status' => $status, 'shape' => 'circle']); ?></span>
+                    <div class="ap-dash-run-main">
+                        <div class="ap-dash-run-title">
+                            <a href="<?= $this->e($buildUrl); ?>">#<?= $buildId; ?></a>
+                            <span class="ap-dash-sep">&mdash;</span>
+                            <a href="<?= $this->e(APP_URL . 'project/view/' . $projectId); ?>"><?= $this->e($titles[$projectId] ?? ''); ?></a>
+                        </div>
+                        <?php if ('' !== $message || ('failed' === $status && $errors > 0)): ?>
+                            <div class="ap-dash-run-message" data-ap-tooltip="<?= $this->e($message); ?>">
+                                <span class="ap-dash-run-message-text"><?= $this->e($message); ?></span>
+                                <?php if ('failed' === $status && $errors > 0): ?>
+                                    <span class="ap-dash-run-errors"><?= $this->e(1 === $errors ? Lang::get('dash_one_error') : Lang::get('dash_n_errors', $errors)); ?></span>
+                                <?php endif; ?>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                    <div class="ap-dash-run-branch">
+                        <?php if ('' !== (string) $build->getBranch()): ?>
+                            <a href="<?= $this->e(APP_URL . 'project/view/' . $projectId . '?branch=' . \rawurlencode((string) $build->getBranch())); ?>" data-ap-tooltip="<?= $this->e($build->getBranch()); ?>"><?= $this->icon('git-branch'); ?><span><?= $this->e($build->getBranch()); ?></span></a>
+                        <?php endif; ?>
+                    </div>
+                    <div class="ap-dash-run-commit">
+                        <?= $this->partial('Shared/ap-commit-chip', ['build' => $build]); ?>
+                    </div>
+                    <div class="ap-dash-run-duration"<?= 'running' === $status && $start ? ' data-started="' . $start->getTimestamp() . '"' : ''; ?>>
+                        <?php if ($start): ?>
+                            <?= $this->icon('clock'); ?><span data-duration><?= $this->e(DashboardService::formatDuration($build->getDuration())); ?></span>
+                        <?php endif; ?>
+                    </div>
+                    <time class="ap-dash-run-time" datetime="<?= $this->e($created?->format(DATE_ATOM) ?? ''); ?>" data-ap-tooltip="<?= $this->e($created?->format('l, M j, Y H:i:s T') ?? ''); ?>"><?= $this->e($created?->format('H:i:s') ?? ''); ?></time>
+                    <div class="ap-dash-run-menu"><?= $this->partial('Shared/ap-row-menu', ['build' => $build, 'user' => $user, 'archived' => false]); ?></div>
+                </li>
+            <?php endforeach; ?>
+        </ol>
+    </div>
+<?php endforeach; ?>
+<?php if (!empty($footerUrl)): ?>
+    <a href="<?= $this->e($footerUrl); ?>" class="ap-dash-footer"><?= $this->e(Lang::get('dash_view_all_builds')); ?> <?= $this->icon('arrow-right'); ?></a>
+<?php endif; ?>

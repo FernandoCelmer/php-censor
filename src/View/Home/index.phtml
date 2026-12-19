@@ -1,29 +1,45 @@
 <?php
 
+use PHPCensor\Helper\Lang;
+use PHPCensor\Model\Project;
+use PHPCensor\View;
+
 /**
- * @var array $widgets
+ * @var Project[] $projects
+ * @var array     $filters
+ * @var string    $projectsHtml
+ * @var string    $buildsHtml
  */
 
-$allWidgets = \array_merge(\array_keys($widgets['left']), \array_keys($widgets['right']));
-foreach ($allWidgets as $widget) {
-    ?><script src="<?= $this->e($this->asset('js/dashboard-widgets/' . $widget . '.js')); ?>" type="text/javascript"></script><?php
-}
+$filtersView = new View('Home/filters');
+$filtersView->projects = $projects;
+$filtersView->filters = $filters;
+$filtersHtml = $filtersView->render();
 ?>
-<div class="ap-dashboard">
-    <div class="ap-dashboard-main">
-        <?php foreach ($widgets['left'] as $widget => $params) { ?>
-            <div id="widget-<?= $this->e($widget); ?>-container">
-                <div class="loader"></div>
+<link href="<?= $this->e($this->asset('css/dashboard.css')); ?>" rel="stylesheet" type="text/css">
+<script src="<?= $this->e($this->asset('js/dashboard.js')); ?>" defer></script>
+
+<div class="ap-dash ap-plain-links" data-dash data-projects-url="<?= $this->e(APP_URL . 'home/ajax-projects'); ?>" data-builds-url="<?= $this->e(APP_URL . 'home/ajax-builds'); ?>" data-msg-failed="<?= $this->e(Lang::get('dash_load_failed')); ?>" data-msg-started="<?= $this->e(Lang::get('dash_build_started', '%s')); ?>" data-msg-start-failed="<?= $this->e(Lang::get('dash_build_failed')); ?>">
+    <section class="ap-dash-section" aria-labelledby="dash-projects-title">
+        <div class="ap-dash-section-head">
+            <h2 id="dash-projects-title"><?= $this->e(Lang::get('dash_projects')); ?> <span class="ap-dash-count" data-dash-project-count><?= \count($projects); ?></span></h2>
+            <div class="ap-dash-search"<?= \count($projects) > 5 ? '' : ' hidden'; ?> data-dash-search-wrap>
+                <?= $this->icon('search'); ?>
+                <input type="search" data-dash-search placeholder="<?= $this->e(Lang::get('dash_search_projects')); ?>" aria-label="<?= $this->e(Lang::get('dash_search_projects')); ?>">
             </div>
-        <?php } ?>
-    </div>
-<?php if (!empty($widgets['right'])) { ?>
-    <div class="ap-dashboard-side">
-        <?php foreach ($widgets['right'] as $widget => $params) { ?>
-            <div id="widget-<?= $this->e($widget); ?>-container">
-                <div class="loader"></div>
-            </div>
-        <?php } ?>
-    </div>
-<?php } ?>
+        </div>
+        <div data-dash-projects><?= $projectsHtml; ?></div>
+        <p class="ap-dash-muted" data-dash-no-match hidden><?= $this->e(Lang::get('dash_no_matching_projects')); ?></p>
+        <button type="button" class="ap-dash-more" data-dash-more data-label-more="<?= $this->e(Lang::get('dash_show_all_projects', \count($projects))); ?>" data-label-less="<?= $this->e(Lang::get('dash_show_fewer_projects')); ?>"<?= \count($projects) > 5 ? '' : ' hidden'; ?>><?= $this->e(Lang::get('dash_show_all_projects', \count($projects))); ?></button>
+    </section>
+
+    <section class="ap-dash-section" aria-labelledby="dash-builds-title">
+        <div class="ap-dash-section-head">
+            <h2 id="dash-builds-title"><?= $this->e(Lang::get('dash_latest_builds')); ?></h2>
+            <?= $filtersHtml; ?>
+        </div>
+        <div class="ap-dash-timeline" data-dash-builds aria-live="polite"><?= $buildsHtml; ?></div>
+    </section>
+
+    <div class="ap-dash-toast" data-dash-toast role="status" hidden></div>
 </div>

@@ -1,0 +1,82 @@
+<?php
+
+use PHPCensor\Helper\Lang;
+use PHPCensor\Model\Build;
+use PHPCensor\Model\Project;
+use PHPCensor\Service\DashboardService;
+
+/**
+ * @var array<int, array{project: Project, count: int, latest: Build|null, history: array<int, Build|null>, lastFailure: Build|null}> $rows
+ * @var bool $isAdmin
+ */
+
+if (empty($rows)) {
+    ?>
+    <div class="ap-dash-empty">
+        <p class="ap-dash-empty-title"><?= $this->e(Lang::get('no_projects_yet')); ?></p>
+        <p class="ap-dash-muted"><?= $this->e(Lang::get($isAdmin ? 'dash_no_projects_admin' : 'dash_no_projects_user')); ?></p>
+        <?php if ($isAdmin): ?>
+            <a href="<?= $this->e(APP_URL . 'project/add'); ?>" class="ap-dash-primary"><?= $this->icon('plus'); ?><span><?= $this->e(Lang::get('dash_add_project')); ?></span></a>
+        <?php endif; ?>
+    </div>
+    <?php
+
+    return;
+}
+
+?>
+<ul class="ap-dash-projects" data-count="<?= \count($rows); ?>">
+    <?php foreach ($rows as $row): ?>
+        <?php
+        $project = $row['project'];
+        $projectUrl = APP_URL . 'project/view/' . (int) $project->getId();
+        $failure = $row['lastFailure'];
+        $failureText = $failure ? Lang::get('dash_last_failure', (int) $failure->getId(), $failure->getCreateDate()?->format('M j, Y H:i') ?? '') : '';
+        ?>
+        <li class="ap-dash-project" data-title="<?= $this->e(\mb_strtolower((string) $project->getTitle())); ?>">
+            <div class="ap-dash-project-id">
+                <span class="ap-dash-project-icon"><?= $this->icon('git-branch'); ?></span>
+                <div class="ap-dash-project-text">
+                    <a href="<?= $this->e($projectUrl); ?>" class="ap-dash-project-name" data-ap-tooltip="<?= $this->e($project->getTitle()); ?>"><?= $this->e($project->getTitle()); ?></a>
+                    <span class="ap-dash-muted"><?= $this->e(1 === $row['count'] ? Lang::get('dash_one_build') : Lang::get('dash_n_builds', $row['count'])); ?></span>
+                </div>
+            </div>
+            <div class="ap-dash-project-status"<?= $failureText ? ' data-ap-tooltip="' . $this->e($failureText) . '"' : ''; ?>>
+                <?php if (null !== $row['latest']): ?>
+                    <?= $this->partial('Shared/ap-status-badge', ['build' => $row['latest']]); ?>
+                <?php else: ?>
+                    <span class="ap-status-badge"><?= $this->icon('minus', 'ap-icon ap-status-badge-icon'); ?><span><?= $this->e(Lang::get('dash_no_builds')); ?></span></span>
+                <?php endif; ?>
+            </div>
+            <div class="ap-dash-project-history">
+                <span class="ap-dash-muted"><?= $this->e(Lang::get('dash_last_builds')); ?></span>
+                <div class="ap-dash-history">
+                    <?php foreach ($row['history'] as $build): ?>
+                        <?php if (null === $build): ?>
+                            <span class="ap-dash-history-slot" aria-hidden="true"></span>
+                        <?php else: ?>
+                            <?php
+                            $tip = \sprintf(
+                                "#%d · %s\n%s · %s\n%s · %s",
+                                (int) $build->getId(),
+                                \ucfirst(DashboardService::statusKey($build->getStatus())),
+                                (string) $build->getBranch(),
+                                \substr((string) $build->getCommitId(), 0, 7),
+                                $build->getCreateDate()?->format('M j, Y H:i:s') ?? '',
+                                DashboardService::formatDuration($build->getDuration())
+                            );
+                            ?>
+                            <a href="<?= $this->e(APP_URL . 'build/view/' . (int) $build->getId()); ?>" class="ap-dash-history-link" data-ap-tooltip="<?= $this->e($tip); ?>" aria-label="<?= $this->e(\str_replace("\n", ', ', $tip)); ?>"><?= $this->partial('Home/status-dot', ['status' => DashboardService::statusKey($build->getStatus()), 'shape' => 'square']); ?></a>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+            <div class="ap-dash-project-actions">
+                <?php if (!$project->getArchived()): ?>
+                    <a href="<?= $this->e(APP_URL . 'project/build/' . (int) $project->getId()); ?>" class="ap-dash-secondary" data-dash-build><?= $this->icon('play'); ?><span><?= $this->e(Lang::get('build_now')); ?></span></a>
+                <?php endif; ?>
+                <a href="<?= $this->e($projectUrl); ?>" class="ap-dash-link"><?= $this->e(Lang::get('dash_view_project')); ?> <?= $this->icon('arrow-right'); ?></a>
+            </div>
+        </li>
+    <?php endforeach; ?>
+</ul>
