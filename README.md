@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/dashboard.png" alt="Action CI PHP dashboard" width="900">
+  <img src="docs/screenshots/dashboard.png" alt="Dashboard with projects, the status of their last five builds and the latest builds" width="900">
 </p>
 
 ---
@@ -22,39 +22,53 @@ Hosted CI bills by the minute and keeps your code on someone else's machines. **
 
 Part of [Action Platform](https://actionplatform.io). It follows the same UI, the same git-flow and the same release flow as the platform, and it builds on [PHP Censor](https://github.com/php-censor/php-censor).
 
-## Why
+## Features
 
 - **Your server, your data.** No per-minute billing, no code leaving your network.
 - **Zero config to start.** Add a project and it runs Composer, PHPUnit, PHPCodeSniffer, PHPMessDetector, PHPCpd, PHPLoc, lint and technical-debt checks without a config file.
 - **One file when you need more.** Drop a `.php-censor.yml` in the repository to choose plugins, order and failure rules.
 - **Every source.** GitHub, GitLab, Bitbucket, Gogs, plain Git, Mercurial, Subversion or a local directory.
-- **Know when it breaks.** Email, Slack, Telegram, IRC, XMPP and webhooks, plus build status images for your README.
-- **Sign in your way.** Built-in accounts, LDAP or OpenID Connect.
+- **Webhooks with a secret.** Every project has its own webhook secret; unsigned requests are refused.
+- **Know when it breaks.** Email, Slack, Telegram, IRC, XMPP, Campfire and webhook notifications, plus build status images for your README.
+- **Secrets, groups and an audit log.** Store secrets, organise projects in groups, and review sensitive operations.
+- **Sign in your way.** Built-in accounts, LDAP or OpenID Connect, with failed-login throttling and idle-session expiry.
+- **Light and dark.** The UI follows the platform theme and is responsive down to phone width.
 - **Errors reported.** Set `SENTRY_DSN` and unhandled errors from the web app and the workers reach Sentry.
 
 ## A look inside
 
+The screenshots show the dark theme with demo data.
+
 <p align="center">
-  <img src="docs/screenshots/project.png" alt="Builds of a project: search, filters, sortable columns and a split Build now button" width="900">
+  <img src="docs/screenshots/project.png" alt="Builds of a project with search, branch and status filters, sortable columns and a Build now button" width="900">
 </p>
 <p align="center">
-  <img src="docs/screenshots/builds-row-menu.png" alt="Row menu: view, logs, rebuild, rebuild with debug, copy link, delete" width="900">
+  <img src="docs/screenshots/build-log.png" alt="A failed build with its commit details, timing and colored build log" width="900">
 </p>
 <p align="center">
-  <img src="docs/screenshots/build-log.png" alt="Build log" width="440">
-  <img src="docs/screenshots/build-errors.png" alt="Build errors" width="440">
+  <img src="docs/screenshots/build-errors.png" alt="The errors of a build with severity, plugin, file, line and message, and filters" width="900">
+</p>
+<p align="center">
+  <img src="docs/screenshots/project-add.png" alt="Add project form with repository type, URL, default branch and access settings" width="900">
+</p>
+<p align="center">
+  <img src="docs/screenshots/dashboard-mobile.png" alt="The dashboard on a 390 px wide phone screen" width="300">
 </p>
 
 ## Quick start
+
+Runs locally with SQLite and the PHP built-in web server:
 
 ```bash
 git clone https://github.com/actionplatform/action-ci-php.git
 cd action-ci-php
 composer install --no-dev
-./bin/console php-censor:install
+./bin/console php-censor:install --db-type=sqlite --url='http://127.0.0.1:8080' --php=php \
+  --admin-name=admin --admin-email=admin@example.com --admin-password='choose-a-password'
+php -S 127.0.0.1:8080 -t public
 ```
 
-Point your web server at `public/`, run the worker with `./bin/console php-censor:worker`, then open the site and add your first project. See [Installing](docs/en/installing.md) for the web server, queue and database options, or run it with [Docker](docs/en/installing.md#installing-via-docker).
+Open `http://127.0.0.1:8080`, sign in and add your first project. To run builds, start the worker with `./bin/console php-censor:worker`. For Nginx or Apache, MySQL or PostgreSQL and Beanstalkd, see [Installing](docs/en/installing.md), or run it with [Docker](docs/en/installing.md#installing-via-docker).
 
 Requires PHP 8.4+ with OpenSSL and `exec()`, `shell_exec()` and `proc_open()` enabled, a web server (Nginx or Apache), MySQL, PostgreSQL or SQLite, and Beanstalkd for the worker queue. Unix-like systems only.
 
