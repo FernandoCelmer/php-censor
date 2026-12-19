@@ -1,12 +1,12 @@
 [project]
-name = "php-censor"
+name = "action-ci-php"
 type = "web"
 ci = "github"
 language = "php"
 
 [source_host]
 kind = "github"
-repo = "actionplatform/php-censor"
+repo = "actionplatform/action-ci-php"
 
 [release]
 strategy = "semver"
