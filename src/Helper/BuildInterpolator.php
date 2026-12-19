@@ -12,6 +12,7 @@ use PHPCensor\Store\SecretStore;
 use function array_keys;
 use function array_values;
 use function date;
+use function is_string;
 use function preg_match_all;
 use function putenv;
 use function str_replace;
@@ -34,6 +35,8 @@ class BuildInterpolator
      */
     private array $interpolationVars = [];
 
+    private bool $secretsAllowed = true;
+
     public function __construct(
         private readonly EnvironmentStore $environmentStore,
         private readonly SecretStore $secretStore,
@@ -45,9 +48,10 @@ class BuildInterpolator
      *
      * @throws Exception
      */
-    public function setupInterpolationVars(Build $build, string $url, string $applicationVersion): void
+    public function setupInterpolationVars(Build $build, string $url, string $applicationVersion, bool $secretsForExternalPullRequests = false): void
     {
         $this->interpolationVars = [];
+        $this->secretsAllowed = $secretsForExternalPullRequests || !self::isExternalPullRequest($build);
 
         $this->interpolationVars['%COMMIT_ID%'] = $build->getCommitId();
         $this->interpolationVars['%SHORT_COMMIT_ID%'] = substr((string) $build->getCommitId(), 0, 7);
@@ -93,6 +97,27 @@ class BuildInterpolator
         putenv('PHP_CENSOR_SYSTEM_VERSION=' . $this->interpolationVars['%SYSTEM_VERSION%']);
     }
 
+    /**
+     * A pull request whose head repository is not the project repository (a fork).
+     */
+    public static function isExternalPullRequest(Build $build): bool
+    {
+        $remoteReference = $build->getExtra('remote_reference');
+
+        if (!is_string($remoteReference) || '' === $remoteReference) {
+            return false;
+        }
+
+        $project = $build->getProject();
+
+        return null === $project || $remoteReference !== $project->getReference();
+    }
+
+    public function areSecretsAllowed(): bool
+    {
+        return $this->secretsAllowed;
+    }
+
     private function realtimeInterpolate(string $input): string
     {
         $input = str_replace('%CURRENT_DATE%', date('Y-m-d'), $input);
@@ -127,7 +152,7 @@ class BuildInterpolator
      */
     public function interpolate(string $input, bool $useSecrets = false): string
     {
-        if ($useSecrets) {
+        if ($useSecrets && $this->secretsAllowed) {
             $input = $this->secretInterpolate($input);
         }
         $input = $this->realtimeInterpolate($input);

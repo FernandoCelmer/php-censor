@@ -74,6 +74,7 @@ php-censor:
     max_log_size:           10485760 # Maximum stored build log in bytes; the log is truncated with a visible marker (0 = no limit)
     artifacts_retention_days: 30  # Age in days after which "php-censor:remove-old-artifacts" deletes public artifacts (0 = keep forever)
     stuck_after:            4200  # Seconds after which a build still "running" is failed by "php-censor:cancel-stuck-builds" and the periodical worker (default: max_duration + 600)
+    secrets_for_external_pull_requests: false # Resolve %SECRET:NAME% in builds of pull requests from forks (see security/secrets.md)
   security:
     disable_auth:    false # This option allows/deny you to disable authentication for Action CI PHP
     default_user_id: 1     # Default user when authentication disabled

@@ -8,6 +8,7 @@ use Override;
 use PHPCensor\ArrayConfiguration;
 use PHPCensor\Monitoring\SentryReporter;
 use PHPUnit\Framework\TestCase;
+use Sentry\Event;
 
 use function putenv;
 
@@ -51,5 +52,26 @@ final class SentryReporterTest extends TestCase
         putenv('SENTRY_DSN=' . self::DSN);
 
         $this->assertSame(self::DSN, SentryReporter::dsn(new ArrayConfiguration(['php-censor.sentry.dsn' => 'https://other@o0.ingest.sentry.io/1'])));
+    }
+
+    public function testBeforeSendRemovesSensitiveRequestFields(): void
+    {
+        $options = SentryReporter::options(new ArrayConfiguration([]), self::DSN, '1.0.0');
+        $event = Event::createEvent();
+        $event->setRequest([
+            'url' => 'https://ci.example.com/webhook/github/1?secret=abc',
+            'method' => 'POST',
+            'query_string' => 'secret=abc',
+            'data' => ['password' => 'p4ss'],
+            'cookies' => ['PHPSESSID' => 'session'],
+            'headers' => ['Authorization' => 'Bearer token', 'Cookie' => 'PHPSESSID=session'],
+            'env' => ['DB_PASSWORD' => 'db-pass'],
+        ]);
+
+        $scrubbed = $options['before_send']($event);
+        $request = $scrubbed->getRequest();
+
+        $this->assertSame(['url' => 'https://ci.example.com/webhook/github/1', 'method' => 'POST'], $request);
+        $this->assertFalse($options['send_default_pii']);
     }
 }
