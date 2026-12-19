@@ -738,10 +738,85 @@
 }
 
 .ap-ui .CodeMirror {
+    --cm-keyword: #7c3aed;
+    --cm-string: #15803d;
+    --cm-number: #b45309;
+    --cm-atom: #0369a1;
+    --cm-comment: var(--text-muted);
+    height: auto;
+    min-height: 160px;
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
+    background: var(--background);
+    color: var(--text-primary);
     font-family: var(--font-mono);
     font-size: 13px;
+}
+
+:root[data-theme-resolved="dark"] .ap-ui .CodeMirror {
+    --cm-keyword: #c084fc;
+    --cm-string: #4ade80;
+    --cm-number: #fbbf24;
+    --cm-atom: #60a5fa;
+}
+
+.ap-ui .CodeMirror-scroll {
+    min-height: 160px;
+    max-height: 480px;
+}
+
+.ap-ui .CodeMirror-gutters {
+    border-right: 1px solid var(--border-subtle);
+    background: var(--surface);
+}
+
+.ap-ui .CodeMirror-linenumber {
+    color: var(--text-muted);
+}
+
+.ap-ui .CodeMirror-cursor {
+    border-left-color: var(--text-primary);
+}
+
+.ap-ui .CodeMirror-selected,
+.ap-ui .CodeMirror-focused .CodeMirror-selected {
+    background: color-mix(in srgb, var(--status-run) 28%, transparent);
+}
+
+.ap-ui .CodeMirror-activeline-background {
+    background: var(--surface-hover);
+}
+
+.ap-ui .CodeMirror-focused {
+    border-color: var(--text-primary);
+}
+
+.ap-ui .CodeMirror .cm-comment {
+    color: var(--cm-comment);
+}
+
+.ap-ui .CodeMirror .cm-keyword,
+.ap-ui .CodeMirror .cm-def {
+    color: var(--cm-keyword);
+}
+
+.ap-ui .CodeMirror .cm-string,
+.ap-ui .CodeMirror .cm-string-2 {
+    color: var(--cm-string);
+}
+
+.ap-ui .CodeMirror .cm-number {
+    color: var(--cm-number);
+}
+
+.ap-ui .CodeMirror .cm-atom,
+.ap-ui .CodeMirror .cm-meta,
+.ap-ui .CodeMirror .cm-tag {
+    color: var(--cm-atom);
+}
+
+.ap-ui .CodeMirror .cm-error {
+    color: var(--status-bad);
 }
 
 .ap-ui .control-group {
