@@ -1649,3 +1649,7 @@
 .ap-ui .table > tbody > tr.info > td {
     background-color: transparent;
 }
+
+.ap-ui #plugins .box-body {
+    overflow-x: auto;
+}
