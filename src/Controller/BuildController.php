@@ -25,11 +25,15 @@ use SensioLabs\AnsiConverter\AnsiToHtmlConverter;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
+use Throwable;
 
 use function array_merge;
 use function ceil;
+use function error_log;
 use function http_build_query;
 use function ksort;
+use function max;
+use function min;
 use function opendir;
 use function readdir;
 use function str_ends_with;
@@ -43,6 +47,8 @@ use function urldecode;
  */
 class BuildController extends WebController
 {
+    private const int MAX_META_BUILDS = 100;
+
     public string $layoutName = 'layout';
 
     protected BuildStore $buildStore;
@@ -437,16 +443,26 @@ class BuildController extends WebController
 
     public function ajaxMeta(int $buildId): Response
     {
-        $build = $this->buildFactory->getBuildById($buildId);
-        $key = $this->getParam('key');
-        $numBuilds = (int) $this->getParam('num_builds', 1);
+        $key = (string) $this->getParam('key', '');
+        $numBuilds = max(1, min(self::MAX_META_BUILDS, (int) $this->getParam('num_builds', 1)));
         $data = [];
 
-        if ($key && $build) {
-            $data = $this->buildStore->getMeta($key, $build->getProjectId(), $buildId, $build->getBranch(), $numBuilds);
+        try {
+            $build = $this->buildFactory->getBuildById($buildId);
+
+            if ('' !== $key && $build) {
+                $data = $this->buildStore->getMeta($key, $build->getProjectId(), $buildId, $build->getBranch(), $numBuilds);
+            }
+        } catch (Throwable $exception) {
+            error_log((string) $exception);
+            $data = [];
         }
 
-        return new JsonResponse($data);
+        $response = new JsonResponse();
+        $response->setEncodingOptions(JsonResponse::DEFAULT_ENCODING_OPTIONS | \JSON_INVALID_UTF8_SUBSTITUTE | \JSON_PARTIAL_OUTPUT_ON_ERROR);
+        $response->setData($data);
+
+        return $response;
     }
 
     public function ajaxQueue(): Response
