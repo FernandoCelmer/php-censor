@@ -21,13 +21,13 @@ Where `VARIABLE` can be one of the following:
 * **BRANCH** - The name of the branch.
 * **BRANCH_LINK** - The URL to the branch.
 * **ENVIRONMENT** - Build environment (See [environments](environments.md)).
-* **SYSTEM_VERSION** - Version of PHP Censor application.
+* **SYSTEM_VERSION** - Version of Action CI PHP application.
 * **PROJECT_ID** - The ID of the project.
 * **BUILD_ID** - The build number.
 * **PROJECT_TITLE** - The name of the project.
-* **PROJECT_LINK** - The URL to the project in PHP Censor.
+* **PROJECT_LINK** - The URL to the project in Action CI PHP.
 * **BUILD_PATH** - The path to the build.
-* **BUILD_LINK** - The URL to the build in PHP Censor.
+* **BUILD_LINK** - The URL to the build in Action CI PHP.
 
 
 * **CURRENT_DATE** - Current date in format "Y-m-d".

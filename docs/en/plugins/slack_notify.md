@@ -13,7 +13,7 @@ Configuration
 |-------|-----------|-------------|
 | `webhook_url` | Yes | The URL to your Slack WebHook |
 | `room`      | No | Your Slack room name. Default - #php-censor |
-| `username`  | No | The name to send the message as. Default - PHP Censor |
+| `username`  | No | The name to send the message as. Default - Action CI PHP |
 | `icon`      | No | The URL to the user icon or an emoji such as :ghost:. Default - The value configured on Slack's 
 WebHook setup |
 | `message`   | No | The message to send to the room. Default - `<%PROJECT_LINK%|%PROJECT_TITLE%> - <%BUILD_LINK%|Build 
@@ -30,7 +30,7 @@ failure:
         plugin:      slack_notify
         webhook_url: "https://hooks.slack.com/services/R212T827A/G983UY31U/aIp0yuW9u0iTqwAMOEwTg"
         room:        "#php-censor"
-        username:    "PHP Censor"
+        username:    "Action CI PHP"
         icon:        ":ghost:"
         message:     "%PROJECT_TITLE% - build %BUILD_ID% failed! :angry:"
         show_status: false
@@ -44,7 +44,7 @@ success:
         plugin:      slack_notify
         webhook_url: "https://hooks.slack.com/services/R212T827A/G983UY31U/aIp0yuW9u0iTqwAMOEwTg"
         room:        "#php-censor"
-        username:    "PHP Censor"
+        username:    "Action CI PHP"
         icon:        ":ghost:"
         message:     "%PROJECT_TITLE% - build %BUILD_ID% succeeded! :smiley:"
         show_status: false
@@ -58,7 +58,7 @@ complete:
         plugin:      slack_notify
         webhook_url: "https://hooks.slack.com/services/R212T827A/G983UY31U/aIp0yuW9u0iTqwAMOEwTg"
         room:        "#php-censor"
-        username:    "PHP Censor"
+        username:    "Action CI PHP"
         icon:        ":ghost:"
         message:     "%PROJECT_TITLE% - build %BUILD_ID% completed"
         show_status: true

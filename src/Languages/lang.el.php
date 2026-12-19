@@ -10,13 +10,13 @@ return [
     'default' => 'Προεπιλογή',
 
     // Log in:
-    'log_in_to_app' => 'Είσοδος στο PHP Censor',
+    'log_in_to_app' => 'Είσοδος στο Action CI PHP',
     'login_error' => 'Λάθος διεύθυνση e-mail ή κωδικός πρόσβασης',
     'forgotten_password_link' => 'Ξεχάσατε τον κωδικό σας;',
     'login_with' => 'Σύνδεση με %s',
     'openid_error_generic' => 'Η σύνδεση μέσω %s απέτυχε. Δοκιμάστε ξανά.',
     'openid_error_no_email' => 'Ο πάροχος ταυτότητας δεν παρείχε διεύθυνση email.',
-    'openid_error_not_allowed' => 'Ο λογαριασμός σας δεν έχει πρόσβαση στο PHP Censor.',
+    'openid_error_not_allowed' => 'Ο λογαριασμός σας δεν έχει πρόσβαση στο Action CI PHP.',
     'openid_error_email_not_verified' => 'Η διεύθυνση email σας δεν έχει επαληθευτεί από τον πάροχο ταυτότητας.',
     'openid_error_account_exists' => 'Υπάρχει ήδη λογαριασμός με αυτό το email. Συνδεθείτε με τον κωδικό σας.',
     'reset_openid_account' => 'Αυτός ο λογαριασμός συνδέεται μέσω ενιαίας σύνδεσης (SSO)· δεν υπάρχει κωδικός για επαναφορά.',
@@ -35,7 +35,7 @@ return [
     'reset_no_user_exists' => 'Δεν υπάρχει χρήστης με αυτή την διεύθυνση ηλεκτρονικού ταχυδρομείου, παρακαλώ προσπαθήστε ξανά.',
     'reset_email_body' => 'Γεια %s,
 
-Έχετε λάβει αυτό το μήνυμα επειδή εσείς, ή κάποιος άλλος, ζήτησε επαναφορά κωδικού πρόσβασης για το PHP Censor.
+Έχετε λάβει αυτό το μήνυμα επειδή εσείς, ή κάποιος άλλος, ζήτησε επαναφορά κωδικού πρόσβασης για το Action CI PHP.
 
 Αν ήσασταν εσείς, παρακαλώ κάντε κλικ στον παρακάτω σύνδεσμο για να επαναφέρετε τον κωδικό πρόσβασής σας: %ssession/reset-password/%d/%s
 
@@ -43,9 +43,9 @@ return [
 
 Σας ευχαριστούμε,
 
-PHP Censor',
+Action CI PHP',
 
-    'reset_email_title' => 'PHP Censor Επαναφορά Κωδικού για %s',
+    'reset_email_title' => 'Action CI PHP Επαναφορά Κωδικού για %s',
     'reset_invalid' => 'Μη έγκυρο αίτημα επαναφοράς κωδικού πρόσβασης.',
     'email_address' => 'Διεύθυνση email',
     'login' => 'Login / Email Address',
@@ -149,7 +149,7 @@ PHP Censor',
     'public_key_fingerprint' => 'Αποτύπωμα',
     'copy_to_clipboard' => 'Αντιγραφή',
     'copied' => 'Αντιγράφηκε',
-    'build_config' => 'Kατασκευή διαμόρφωσης PHP Censor για αυτό το έργο
+    'build_config' => 'Kατασκευή διαμόρφωσης Action CI PHP για αυτό το έργο
 (αν δεν μπορείτε να προσθέσετε ένα αρχείο .php-censor.yml στο αποθετήριο έργων)',
     'default_branch' => 'Προκαθορισμένο όνομα διακλάδωσης',
     'default_branch_only' => 'Κατασκευή μόνο του προεπιλεγμένου κλάδου',
@@ -379,21 +379,21 @@ Services</a> του Bitbucket αποθετηρίου σας.',
     // Settings:
     'settings_saved' => 'Οι ρυθμίσεις σας έχουν αποθηκευτεί.',
     'settings_check_perms' => 'Οι ρυθμίσεις σας δεν αποθηκεύτηκαν, ελέγξτε τα δικαιώματα του αρχείου σας config.yml.',
-    'settings_cannot_write' => 'Το PHP Censor δεν μπορεί να γράψει στο αρχείο config.yml, οι ρυθμίσεις ενδέχεται να μην αποθηκευτούν σωστά
+    'settings_cannot_write' => 'Το Action CI PHP δεν μπορεί να γράψει στο αρχείο config.yml, οι ρυθμίσεις ενδέχεται να μην αποθηκευτούν σωστά
 μέχρι να διορθωθεί.',
     'settings_github_linked' => 'Ο λογαριασμός σας GitHub έχει συνδεθεί.',
     'settings_github_not_linked' => 'Ο λογαριασμός σας Github δεν μπόρεσε να συνδεθεί.',
     'build_settings' => 'Ρυθμίσεις κατασκευής',
     'github_application' => 'GitHub Εφαρμογή',
     'github_sign_in' => 'Πριν αρχίσετε να χρησιμοποιείτε το GitHub, θα πρέπει να <a href="%s"> συνδεθείται </a> και να δώσει
-το PHP Censor πρόσβαση στο λογαριασμό σας.',
-    'github_app_linked' => 'Το PHP Censor συνδέθηκε με επιτυχία με το λογαριασμό Github.',
+το Action CI PHP πρόσβαση στο λογαριασμό σας.',
+    'github_app_linked' => 'Το Action CI PHP συνδέθηκε με επιτυχία με το λογαριασμό Github.',
     'github_where_to_find' => 'Πού να βρείτε αυτά ...',
     'github_where_help' => 'Εάν έχετε στην κατοχή σας την εφαρμογή που θέλετε να χρησιμοποιήσετε, μπορείτε να βρείτε αυτές τις πληροφορίες στην περιοχή
 <a href="https://github.com/settings/applications">Ρυθμίσεις εφαρμογών </a> ',
 
     'email_settings' => 'Ρυθμίσεις email',
-    'email_settings_help' => 'Πριν το PHP Censor μπορεί να στείλει μηνύματα ηλεκτρονικού ταχυδρομείου για την κατάσταση κατασκευής,
+    'email_settings_help' => 'Πριν το Action CI PHP μπορεί να στείλει μηνύματα ηλεκτρονικού ταχυδρομείου για την κατάσταση κατασκευής,
 θα πρέπει να διαμορφώσετε τις ρυθμίσεις SMTP παρακάτω.',
 
     'application_id' => 'Αναγνωριστικό εφαρμογής',
@@ -418,7 +418,7 @@ Services</a> του Bitbucket αποθετηρίου σας.',
     '3_hours' => '3 ώρες',
 
     // Plugins
-    'cannot_update_composer' => 'To PHP Censor δεν μπορεί να ενημερώσει to composer.json για σας, γιατί δεν είναι εγγράψιμο.',
+    'cannot_update_composer' => 'To Action CI PHP δεν μπορεί να ενημερώσει to composer.json για σας, γιατί δεν είναι εγγράψιμο.',
     'x_has_been_removed' => '%s έχει αφαιρεθεί.',
     'x_has_been_added' => '%s προσθέιηκε στο αρχείο composer.json για εσάς και θα εγκατασταθεί την επόμενη φορά
 που θα τρέξετε την ενημέρωση για το composer.',
@@ -465,12 +465,12 @@ Services</a> του Bitbucket αποθετηρίου σας.',
 
     // Update
     'update_app' => 'Ενημέρωστε την βάση δεδομένων ώστε να αντικατοπτρίζει τροποποιημένα μοντέλα.',
-    'updating_app' => 'Γίνεται ενημέρωση της βάσης δεδομένων PHP Censor:',
-    'not_installed' => 'Το PHP Censor δεν φένεται να είναι εγκατεστημένο',
-    'install_instead' => 'Παρακαλούμε εγκαταστήστε το PHP Censor καλύτερα με το php-censor:install αντ \'αυτού.',
+    'updating_app' => 'Γίνεται ενημέρωση της βάσης δεδομένων Action CI PHP:',
+    'not_installed' => 'Το Action CI PHP δεν φένεται να είναι εγκατεστημένο',
+    'install_instead' => 'Παρακαλούμε εγκαταστήστε το Action CI PHP καλύτερα με το php-censor:install αντ \'αυτού.',
 
     // Create Build Command
-    'add_to_queue_failed' => 'Η κατασκευή δημιουργήθηκε, αλλά δεν προστέθηκε στην ουρά κατασκευών. Αυτό συμβαίνει συνήθως όταν το PHP Censor είναι ρυθμισμένο να χρησιμοποιεί διακομιστή beanstalkd που δεν υπάρχει ή όταν ο διακομιστής beanstalkd έχει σταματήσει.',
+    'add_to_queue_failed' => 'Η κατασκευή δημιουργήθηκε, αλλά δεν προστέθηκε στην ουρά κατασκευών. Αυτό συμβαίνει συνήθως όταν το Action CI PHP είναι ρυθμισμένο να χρησιμοποιεί διακομιστή beanstalkd που δεν υπάρχει ή όταν ο διακομιστής beanstalkd έχει σταματήσει.',
 
     // Build Plugins:
     'passing_build' => 'Επιτυχημένη κατασκευή',

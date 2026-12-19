@@ -19,7 +19,7 @@ use PHPCensor\Plugin;
 class Deployer extends Plugin
 {
     protected $webhookUrl;
-    protected $reason = 'PHP Censor Build #%BUILD_ID% - %COMMIT_MESSAGE%';
+    protected $reason = 'Action CI PHP Build #%BUILD_ID% - %COMMIT_MESSAGE%';
     protected $updateOnly;
 
     /**
@@ -64,7 +64,7 @@ class Deployer extends Plugin
             [
                 'form_params' => [
                     'reason' => $this->builder->interpolate($this->reason, true),
-                    'source' => 'PHP Censor',
+                    'source' => 'Action CI PHP',
                     'url' => $this->builder->interpolate('%BUILD_LINK%', true),
                     'branch' => $this->builder->interpolate('%BRANCH%', true),
                     'commit' => $this->builder->interpolate('%COMMIT_ID%', true),

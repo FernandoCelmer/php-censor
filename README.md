@@ -1,17 +1,9 @@
-[![Minimum PHP version: 8.4.0](https://img.shields.io/badge/php-8.4.0%2B-blue.svg?label=PHP)](https://packagist.org/packages/php-censor/php-censor)
-[![Actions](https://github.com/php-censor/php-censor/actions/workflows/ci.yaml/badge.svg)](https://github.com/php-censor/php-censor/actions)
-[![PHP Censor](http://ci.corpsee.com/build-status/image/2?branch=master&label=PHP%20Censor)](http://ci.corpsee.com/build-status/view/2?branch=master)
-[![Coverage](http://ci.corpsee.com/build-status/phpunit-coverage-image/2?branch=master&label=Coverage)](http://ci.corpsee.com/build-status/view/2?branch=master)
-[![Latest Version](https://img.shields.io/packagist/v/php-censor/php-censor.svg?label=Version)](https://packagist.org/packages/php-censor/php-censor)
-[![Total downloads](https://img.shields.io/packagist/dt/php-censor/php-censor.svg?label=Downloads)](https://packagist.org/packages/php-censor/php-censor)
-[![License](https://img.shields.io/packagist/l/php-censor/php-censor.svg?label=License)](https://packagist.org/packages/php-censor/php-censor)
-
 # Action CI PHP
 
 **Action CI PHP** is an open source, self-hosted, continuous integration server for PHP projects 
 based on [PHP Censor](https://github.com/php-censor/php-censor), itself a [PHPCI](https://github.com/dancryer/PHPCI) fork.
 
-You can learn more about PHP Censor releases at the [release page](/docs/en/releases.md).
+You can learn more about Action CI PHP releases at the [release page](/docs/en/releases.md).
 
 [![Dashboard](docs/screenshots/dashboard.png)](docs/screenshots/dashboard.png)
 
@@ -84,10 +76,10 @@ There are several ways to set up the project:
 * Add project without any project config (Runs "zero-config" plugins, including: Composer, TechnicalDebt, PHPLoc, 
 PHPCpd, PHPCodeSniffer, PHPMessDetector, PHPDocblockChecker, PHPParallelLint, PHPUnit and Codeception);
 
-* Similar to [Travis CI](https://travis-ci.org), to support PHP Censor in your project, you simply need to add a 
+* Similar to [Travis CI](https://travis-ci.org), to support Action CI PHP in your project, you simply need to add a 
 `.php-censor.yml` file to the root of your repository;
 
-* Add project config in PHP Censor project page (And it will cancel file config from project repository);
+* Add project config in Action CI PHP project page (And it will cancel file config from project repository);
 
 The project config should look something like this:
 
@@ -162,8 +154,8 @@ make tests-coverage
 
 ## Documentation
 
-[Full PHP Censor documentation](docs/en/README.md).
+[Full Action CI PHP documentation](docs/en/README.md).
 
 ## License
 
-PHP Censor is open source software licensed under the [BSD-2-Clause license](LICENSE).
+Action CI PHP is open source software licensed under the [BSD-2-Clause license](LICENSE).

@@ -38,7 +38,7 @@ complete:
             - "recipient2@jabber.org"    
         server:      "gtalk.google.com"
         tls:         1
-        alias:       "PHP Censor Notification"
+        alias:       "Action CI PHP Notification"
         date_format: "%d/%m/%Y"
 ```
 

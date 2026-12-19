@@ -1,7 +1,7 @@
 Plugin Telegram Notify
 ======================
 
-Telegram plugin for PHP Censor.
+Telegram plugin for Action CI PHP.
 
 ### Options
 
@@ -13,7 +13,7 @@ Telegram plugin for PHP Censor.
 Add to project
 --------------
 
-In the PHP Censor Project config section add the Telegram trigger
+In the Action CI PHP Project config section add the Telegram trigger
 
 ```yml
 complete:

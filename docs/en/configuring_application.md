@@ -1,7 +1,7 @@
-Configuring PHP Censor
+Configuring Action CI PHP
 ======================
 
-The PHP Censor configuration on the server is automatically generated into the `config.yml` file during installation.
+The Action CI PHP configuration on the server is automatically generated into the `config.yml` file during installation.
 One might need to also edit the file manually.
 
 There is `config.yml` example:
@@ -30,7 +30,7 @@ php-censor:
   webhook:
     log_requests: false
   email_settings:
-    from_address:    'PHP Censor <no-reply@php-censor.local>'
+    from_address:    'Action CI PHP <no-reply@php-censor.local>'
     smtp_address:    null
     smtp_port:       null
     smtp_username:   null
@@ -70,11 +70,11 @@ php-censor:
     allow_public_artifacts: false # This option allow/deny to generate public artifacts (PHPUnit code coverage html report, Pdepend html reports)
     keep_builds:            100   # How much builds is keeping when cleaning old builds.
   security:
-    disable_auth:    false # This option allows/deny you to disable authentication for PHP Censor
+    disable_auth:    false # This option allows/deny you to disable authentication for Action CI PHP
     default_user_id: 1     # Default user when authentication disabled
     auth_providers:        # Authentication providers
       internal:
-        type: internal # Default provider (PHP Censor internal authentication)
+        type: internal # Default provider (Action CI PHP internal authentication)
       ldap:
         type: ldap # Your LDAP provider
         data:
@@ -181,7 +181,7 @@ The options are written directly under the provider entry (not under a `data` ke
 | `allowed_groups`      | `[]`                          | The user must belong to at least one of these groups. |
 | `allowed_domains`     | `[]`                          | The email domain of the user must be one of these (case-insensitive). Requires a verified email. |
 | `allow_any_user`      | `false`                       | Allow every user authenticated by the IdP. |
-| `admin_groups`        | `[]`                          | Members of these groups are administrators in PHP Censor. |
+| `admin_groups`        | `[]`                          | Members of these groups are administrators in Action CI PHP. |
 | `link_existing_users` | `false`                       | Link the IdP identity to an existing local account with the same email (see below). |
 | `trust_email`         | `false`                       | Consider the email as verified even if the IdP does not send `email_verified: true` (see below). |
 
@@ -202,7 +202,7 @@ Register this redirect URI (callback URL) at the IdP:
 ```
 
 for example `https://php-censor.example.com/session/openid-callback/authentik`. `APP_URL` is the application URL
-configured for PHP Censor (it ends with a slash). The login button points to `session/openid-login/<provider_key>`.
+configured for Action CI PHP (it ends with a slash). The login button points to `session/openid-login/<provider_key>`.
 
 ### Access filter is mandatory
 
@@ -232,7 +232,7 @@ verify emails but is a closed, administrated directory). Never enable it for a p
 > **Warning:** some providers never send `email_verified` (for example Microsoft Entra ID / Azure AD), so they need
 > `trust_email: true`. Combining `trust_email: true` with `link_existing_users: true` on a **multi-tenant** IdP
 > enables account takeover ("nOAuth"): anybody able to set an arbitrary email address in their own tenant could be
-> linked to an existing PHP Censor account. Only use this combination with a single-tenant IdP where users cannot
+> linked to an existing Action CI PHP account. Only use this combination with a single-tenant IdP where users cannot
 > change their email address.
 
 ### Administrators
@@ -244,7 +244,7 @@ provider) linked with `link_existing_users`. Without `admin_groups`, the flag is
 
 ### Linking existing accounts
 
-By default (`link_existing_users: false`), a user whose email matches an existing PHP Censor account is refused:
+By default (`link_existing_users: false`), a user whose email matches an existing Action CI PHP account is refused:
 the IdP identity is never bound to an account it did not create. This does not prove that the local account belongs
 to that person, it only keeps them apart (an account holding somebody else's email blocks that person's first SSO
 sign-in until an administrator fixes or deletes it). With `link_existing_users: true`, the IdP identity is linked to
@@ -272,9 +272,9 @@ change their email or password in their profile.
 
 ### Limitations
 
-* There is no ban: deleting a user in PHP Censor does not prevent them from signing in again, since the account is
+* There is no ban: deleting a user in Action CI PHP does not prevent them from signing in again, since the account is
   created again at the next login. Restrict access at the IdP or with the access filters.
-* A PHP Censor session stays valid until it expires, even if the user is deactivated at the IdP.
+* A Action CI PHP session stays valid until it expires, even if the user is deactivated at the IdP.
 * Logout is local only: the user is not logged out from the IdP.
 * There is one pending login per provider and per browser session: opening the login in two tabs at once makes
   the callback of the first tab fail (just sign in again).

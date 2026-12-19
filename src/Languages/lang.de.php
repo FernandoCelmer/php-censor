@@ -10,13 +10,13 @@ return [
     'default' => 'Standard',
 
     // Log in:
-    'log_in_to_app' => 'In PHP Censor einloggen',
+    'log_in_to_app' => 'In Action CI PHP einloggen',
     'login_error' => 'Fehlerhafte Emailadresse oder fehlerhaftes Passwort',
     'forgotten_password_link' => 'Passwort vergessen?',
     'login_with' => 'Anmelden mit %s',
     'openid_error_generic' => 'Anmeldung über %s fehlgeschlagen. Bitte versuchen Sie es erneut.',
     'openid_error_no_email' => 'Ihr Identitätsanbieter hat keine E-Mail-Adresse übermittelt.',
-    'openid_error_not_allowed' => 'Ihr Konto hat keinen Zugriff auf PHP Censor.',
+    'openid_error_not_allowed' => 'Ihr Konto hat keinen Zugriff auf Action CI PHP.',
     'openid_error_email_not_verified' => 'Ihre E-Mail-Adresse wurde von Ihrem Identitätsanbieter nicht bestätigt.',
     'openid_error_account_exists' => 'Ein Konto mit dieser E-Mail-Adresse existiert bereits. Melden Sie sich mit Ihrem Passwort an.',
     'reset_openid_account' => 'Dieses Konto meldet sich über Single Sign-on an; es gibt kein Passwort zum Zurücksetzen.',
@@ -35,7 +35,7 @@ return [
     'reset_no_user_exists' => 'Es existiert kein User mit dieser Emailadresse, versuchen Sie es bitte noch einmal.',
     'reset_email_body' => 'Hallo %s,
 
-Sie haben diese Email erhalten, weil Sie, oder jemand anders, einen Link zum Zurücksetzen Ihres Passwortes für PHP Censor verlangt hat.
+Sie haben diese Email erhalten, weil Sie, oder jemand anders, einen Link zum Zurücksetzen Ihres Passwortes für Action CI PHP verlangt hat.
 
 Wenn Sie diesen Link verlangt haben, klicken Sie bitte hier, um Ihr Passwort zurückzusetzen: %ssession/reset-password/%d/%s
 
@@ -43,9 +43,9 @@ Falls nicht, ignorieren Sie diese Email bitte, und es wird nichts geändert.
 
 Danke,
 
-PHP Censor',
+Action CI PHP',
 
-    'reset_email_title' => 'PHP Censor Passwort zurücksetzen für %s',
+    'reset_email_title' => 'Action CI PHP Passwort zurücksetzen für %s',
     'reset_invalid' => 'Fehlerhafte Anfrage für das Zurücksetzen eines Passwortes',
     'email_address' => 'Emailadresse',
     'login' => 'Login / Emailadresse',
@@ -148,7 +148,7 @@ generiert. Um es zu verwenden, fügen Sie einfach den folgenden Public Key im Ab
     'public_key_fingerprint' => 'Fingerabdruck',
     'copy_to_clipboard' => 'Kopieren',
     'copied' => 'Kopiert',
-    'build_config' => 'PHP Censor Buildkonfiguration für dieses Projekt
+    'build_config' => 'Action CI PHP Buildkonfiguration für dieses Projekt
                                 (falls Sie Ihrem Projektrepository kein .php-censor.yml hinzufügen können)',
     'default_branch' => 'Name des Standardbranches',
     'default_branch_only' => 'Nur den Standard-Branch bauen',
@@ -334,20 +334,20 @@ generiert. Um es zu verwenden, fügen Sie einfach den folgenden Public Key im Ab
     'settings_saved' => 'Ihre Einstellungen wurden gespeichert.',
     'settings_check_perms' => 'Ihre Einstellungen konnten nicht gespeichert werden, bitte überprüfen Sie die
                                 Berechtigungen Ihrer config.yml-Datei',
-    'settings_cannot_write' => 'PHP Censor konnte config.yml nicht schreiben. Einstellungen könnten nicht richtig gespeichert werden, bis das Problem behoben ist.',
+    'settings_cannot_write' => 'Action CI PHP konnte config.yml nicht schreiben. Einstellungen könnten nicht richtig gespeichert werden, bis das Problem behoben ist.',
     'settings_github_linked' => 'Ihr GitHub-Konto wurde verknüpft.',
     'settings_github_not_linked' => 'Ihr GitHub-Konto konnte nicht verknüpft werden.',
     'build_settings' => 'Buildeinstellungen',
     'github_application' => 'GitHub-Applikation',
-    'github_sign_in' => 'Bevor Sie anfangen GitHub zu verwenden, müssen Sie sich erst <a href="%s">einloggen</a> und PHP Censor Zugriff auf Ihr Nutzerkonto gewähren',
-    'github_app_linked' => 'PHP Censor wurde erfolgreich mit Ihrem GitHub-Konto verknüpft.',
+    'github_sign_in' => 'Bevor Sie anfangen GitHub zu verwenden, müssen Sie sich erst <a href="%s">einloggen</a> und Action CI PHP Zugriff auf Ihr Nutzerkonto gewähren',
+    'github_app_linked' => 'Action CI PHP wurde erfolgreich mit Ihrem GitHub-Konto verknüpft.',
     'github_where_to_find' => 'Wo Sie diese finden...',
     'github_where_help' => 'Wenn Sie der Besitzer der Applikation sind, die Sie gerne verwenden möchten, können Sie
                             diese Einstellungen in Ihrem "<a href="https://github.com/settings/applications">applications</a>
                             settings"-Bereich finden.',
 
     'email_settings' => 'Emaileinstellungen',
-    'email_settings_help' => 'Bevor PHP Censor E-Mails zum Buildstatus verschicken kann,
+    'email_settings_help' => 'Bevor Action CI PHP E-Mails zum Buildstatus verschicken kann,
                                 müssen Sie Ihre SMTP-Einstellungen unten konfigurieren',
 
     'application_id' => 'Applikations-ID',
@@ -372,7 +372,7 @@ generiert. Um es zu verwenden, fügen Sie einfach den folgenden Public Key im Ab
     '3_hours' => '3 Stunden',
 
     // Plugins
-    'cannot_update_composer' => 'PHP Censor kann composer.json nicht für Sie aktualisieren, da Schreibrechte benötigt werden.',
+    'cannot_update_composer' => 'Action CI PHP kann composer.json nicht für Sie aktualisieren, da Schreibrechte benötigt werden.',
     'x_has_been_removed' => '%s wurde entfernt.',
     'x_has_been_added' => '%s wurde für Sie dem composer.json hinzugefügt und wird installiert, sobald Sie das nächste mal composer update ausführen.',
     'enabled_plugins' => 'Eingeschaltene Plugins',
@@ -419,12 +419,12 @@ generiert. Um es zu verwenden, fügen Sie einfach den folgenden Public Key im Ab
 
     // Update
     'update_app' => 'Datenbank wird aktualisiert, um den Änderungen der Models zu entsprechen.',
-    'updating_app' => 'Aktualisiere PHP Censor-Datenbank:',
-    'not_installed' => 'PHP Censor scheint nicht installiert zu sein.',
-    'install_instead' => 'Bitte installieren Sie PHP Censor stattdessen via php-censor:install.',
+    'updating_app' => 'Aktualisiere Action CI PHP-Datenbank:',
+    'not_installed' => 'Action CI PHP scheint nicht installiert zu sein.',
+    'install_instead' => 'Bitte installieren Sie Action CI PHP stattdessen via php-censor:install.',
 
     // Create Build Command
-    'add_to_queue_failed' => 'Build wurde erstellt, konnte aber nicht zur Build-Warteschlange hinzugefügt werden. Das passiert normalerweise, wenn PHP Censor für die Verwendung eines beanstalkd-Servers konfiguriert ist, der nicht existiert, oder wenn Ihr beanstalkd-Server gestoppt wurde.',
+    'add_to_queue_failed' => 'Build wurde erstellt, konnte aber nicht zur Build-Warteschlange hinzugefügt werden. Das passiert normalerweise, wenn Action CI PHP für die Verwendung eines beanstalkd-Servers konfiguriert ist, der nicht existiert, oder wenn Ihr beanstalkd-Server gestoppt wurde.',
 
     // Build Plugins:
     'passing_build' => 'Durchlaufender Build',

@@ -19,7 +19,7 @@ Configuration
 
 ### Examples
 
-See [Adding PHP Censor Support to Your Projects](../configuring_project.md) for more information about how to configure plugins.
+See [Adding Action CI PHP Support to Your Projects](../configuring_project.md) for more information about how to configure plugins.
 
 Send an email to the committer as well as one@exameple.com if a build fails:
 

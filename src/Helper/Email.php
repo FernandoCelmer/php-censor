@@ -29,11 +29,11 @@ use function trim;
  */
 class Email
 {
-    final public const string DEFAULT_FROM = 'PHP Censor <no-reply@php-censor.local>';
+    final public const string DEFAULT_FROM = 'Action CI PHP <no-reply@php-censor.local>';
 
     protected $emailTo = [];
     protected $emailCc = [];
-    protected $subject = 'Email from PHP Censor';
+    protected $subject = 'Email from Action CI PHP';
     protected $body = '';
     protected $isHtml = false;
 
@@ -126,7 +126,7 @@ class Email
         );
 
         if (!str_contains((string) $from, '<')) {
-            return [trim((string) $from) => 'PHP Censor'];
+            return [trim((string) $from) => 'Action CI PHP'];
         }
 
         preg_match('#^(.*?)<(.*?)>$#ui', (string) $from, $fromParts);

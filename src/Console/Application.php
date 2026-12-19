@@ -89,7 +89,7 @@ class Application extends BaseApplication
         private readonly ConfigurationInterface $configuration,
         private readonly DatabaseManager $databaseManager,
         private readonly StoreRegistry $storeRegistry,
-        string $name = 'PHP Censor',
+        string $name = 'Action CI PHP',
         string $version = 'UNKNOWN',
     ) {
         $version = trim(file_get_contents(ROOT_DIR . 'VERSION.md'));

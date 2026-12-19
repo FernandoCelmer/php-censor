@@ -62,7 +62,7 @@ class WorkerCommand extends Command
                 "Gracefully stop one worker ('soon' = when next job done, 'done' = when current jobs done, 'idle' = when waiting for jobs)",
                 ''
             )
-            ->setDescription('Runs the PHP Censor build worker.')
+            ->setDescription('Runs the Action CI PHP build worker.')
         ;
     }
 

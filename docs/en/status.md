@@ -5,11 +5,11 @@ Status image
 ------------
 
 Most Continuous Integration systems provide a simple image URL that you can use to display your project status on other 
-web sites (like Github) - PHP Censor is no different.
+web sites (like Github) - Action CI PHP is no different.
 
 You can find the status image at the following location: `http://{PHP_CENSOR_URL}/build-status/image/{PROJECT ID}`
 
-So for example, our instance of PHP Censor is at `php-censor.local`, and our PHP Censor project ID is `2`, so the image 
+So for example, our instance of Action CI PHP is at `php-censor.local`, and our Action CI PHP project ID is `2`, so the image 
 URL is: `http://php-censor.local/build-status/image/2`.
 
 You can use additional parameters:
@@ -30,7 +30,7 @@ Example:
 PHPUnit coverage image
 ----------------------
 
-If the [PHPUnit plugin](plugins/php_unit.md) runs with `coverage: true`, PHP Censor also exposes the coverage of the
+If the [PHPUnit plugin](plugins/php_unit.md) runs with `coverage: true`, Action CI PHP also exposes the coverage of the
 latest successful (or failed) build of a branch as an image:
 
 `http://{PHP_CENSOR_URL}/build-status/phpunit-coverage-image/{PROJECT ID}`
@@ -47,7 +47,7 @@ Example:
 Status page
 -----------
 
-PHP Censor also provides a public project status page, that is accessible for everyone.
+Action CI PHP also provides a public project status page, that is accessible for everyone.
 
 You can find the status page at the following location: `http://{PHP_CENSOR_URL}/build-status/view/{PROJECT ID}`
 
@@ -56,7 +56,7 @@ http://php-censor.local/build-status/view/2
 
 ### Where do I find my project ID?
 
-Go to your instance of PHP Censor, and open the project you are interested in. The project ID is the number in the last 
+Go to your instance of Action CI PHP, and open the project you are interested in. The project ID is the number in the last 
 part of the URL in your browser.
 
 Example:

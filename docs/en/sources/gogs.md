@@ -4,15 +4,15 @@ Automatically building commits pushed to Gogs
 If you would like your builds to run automatically whenever there is a commit or other similar activity in your
 [Gogs](https://gogs.io/) repository, perform the following steps:
 
-1. Log into PHP Censor.
+1. Log into Action CI PHP.
 2. Open your Gogs project (project type "Gogs").
 3. Copy the webhook URL shown in the "Webhooks" box on the left of the project page. It has the form
    `http://php-censor.local/webhook/gogs/<project_id>`.
 4. Log into Gogs and open the repository settings.
 5. Go to "Webhooks" and click "Add Webhook" -> "Gogs".
-6. Set the "Payload URL" to the URL copied from PHP Censor and choose the content type `application/json`
+6. Set the "Payload URL" to the URL copied from Action CI PHP and choose the content type `application/json`
    (`application/x-www-form-urlencoded` is supported as well).
-7. Select the events which you want to trigger a PHP Censor build: "Push events" (recommended) and, if needed,
+7. Select the events which you want to trigger a Action CI PHP build: "Push events" (recommended) and, if needed,
    "Pull request events".
 8. Click "Add Webhook" and verify that the test delivery was successful.
 

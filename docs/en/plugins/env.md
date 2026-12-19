@@ -1,7 +1,7 @@
 Plugin Env
 ==========
 
-Sets environment variables on the PHP Censor server for the build.
+Sets environment variables on the Action CI PHP server for the build.
 
 Configuration
 -------------

@@ -1,7 +1,7 @@
 Releases
 ========
 
-PHP Censor release versions:
+Action CI PHP release versions:
 
 |       Version        |  Latest  |    Branch     |                            Status                             | PHP Version |
 |:--------------------:|:--------:|:-------------:|:-------------------------------------------------------------:|:-------------------:|

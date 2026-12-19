@@ -4,7 +4,7 @@ Automatically building commits pushed to Bitbucket
 If you would like your builds to run automatically whenever there is a commit or other similar activity in your 
 Bitbucket repository, perform the following steps:
 
-1. Log into PHP Censor.
+1. Log into Action CI PHP.
 2. Click on your Bitbucket project.
 3. Copy the web hook link specified on the right.
 4. Log into Bitbucket and go to your repo.

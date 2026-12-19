@@ -64,7 +64,7 @@ class SlackNotify extends Plugin
             if (isset($options['username'])) {
                 $this->username = $options['username'];
             } else {
-                $this->username = 'PHP Censor';
+                $this->username = 'Action CI PHP';
             }
 
             if (isset($options['show_status'])) {

@@ -253,7 +253,7 @@ class SessionControllerOpenidTest extends TestCase
 
         $this->assertRedirectsToLogin($this->controller()->openidCallback('authentik'));
         $this->assertSame(
-            'Your account is not allowed to access PHP Censor.',
+            'Your account is not allowed to access Action CI PHP.',
             $this->session->get('php-censor-login-error')
         );
         $this->assertNull($this->session->get('php-censor-user-id'));

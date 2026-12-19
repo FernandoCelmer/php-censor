@@ -92,7 +92,7 @@ class CreateAdmin
 
             $this->output->writeln('<info>User account created!</info>');
         } catch (Throwable $ex) {
-            $this->output->writeln('<error>PHP Censor failed to create your admin account!</error>');
+            $this->output->writeln('<error>Action CI PHP failed to create your admin account!</error>');
             $this->output->writeln('<error>' . $ex->getMessage() . '</error>');
 
             return false;

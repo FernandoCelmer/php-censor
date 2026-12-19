@@ -9,13 +9,13 @@ return [
     'default' => 'Predeterminada',
 
     // Log in:
-    'log_in_to_app' => 'Ingresar a PHP Censor',
+    'log_in_to_app' => 'Ingresar a Action CI PHP',
     'login_error' => 'Email o contraseña incorrectos',
     'forgotten_password_link' => '¿Olvidaste tu contraseña?',
     'login_with' => 'Iniciar sesión con %s',
     'openid_error_generic' => 'El inicio de sesión mediante %s falló. Inténtalo de nuevo.',
     'openid_error_no_email' => 'Tu proveedor de identidad no proporcionó una dirección de correo electrónico.',
-    'openid_error_not_allowed' => 'Tu cuenta no tiene acceso a PHP Censor.',
+    'openid_error_not_allowed' => 'Tu cuenta no tiene acceso a Action CI PHP.',
     'openid_error_email_not_verified' => 'Tu dirección de correo electrónico no está verificada por tu proveedor de identidad.',
     'openid_error_account_exists' => 'Ya existe una cuenta con este correo electrónico. Inicia sesión con tu contraseña.',
     'reset_openid_account' => 'Esta cuenta inicia sesión mediante inicio de sesión único; no hay contraseña que restablecer.',
@@ -34,7 +34,7 @@ return [
     'reset_no_user_exists' => 'No existe ningún usuario con ese email, por favor intenta  nuevamente.',
     'reset_email_body' => 'Hola %s,
 
-Has recibido este correo porque tú, o alguien más, ha solicitado reiniciar la contraseña de PHP Censor
+Has recibido este correo porque tú, o alguien más, ha solicitado reiniciar la contraseña de Action CI PHP
 
 Si fuiste tú, por favor haz click en el siguiente enlace para reiniciar tu contraseña: %ssession/reset-password/%d/%s
 
@@ -42,9 +42,9 @@ De lo contrario, por favor ignora este correo y ninguna acción será realizada.
 
 Gracias,
 
-PHP Censor',
+Action CI PHP',
 
-    'reset_email_title' => 'Reiniciar contraseña de PHP Censor para %s',
+    'reset_email_title' => 'Reiniciar contraseña de Action CI PHP para %s',
     'reset_invalid' => 'Pedido inválido.',
     'email_address' => 'Correo Electronico',
     'login' => 'Ingresar / Correo Electronico',
@@ -145,7 +145,7 @@ PHP Censor',
     'public_key_fingerprint' => 'Huella',
     'copy_to_clipboard' => 'Copiar',
     'copied' => 'Copiado',
-    'build_config' => 'Configuración PHP Censor para builds del proyecto
+    'build_config' => 'Configuración Action CI PHP para builds del proyecto
                                 (en caso que no puedas agregar el archivo .php-censor.yml al repositorio)',
     'default_branch' => 'Nombre de la rama por defecto',
     'default_branch_only' => 'Solo compilar la rama predeterminada',
@@ -332,21 +332,21 @@ PHP Censor',
     // Settings:
     'settings_saved' => 'Tu configuración ha sido guardada.',
     'settings_check_perms' => 'Tu configuración no fue guardada, verificar los permisos del archivo config.yml.',
-    'settings_cannot_write' => 'PHP Censor no puede escribir en el archivo config.yml file, la configuración no será guardada correctamente
+    'settings_cannot_write' => 'Action CI PHP no puede escribir en el archivo config.yml file, la configuración no será guardada correctamente
                                 hasta no corregir esto.',
     'settings_github_linked' => 'Tu cuenta GitHub ha sido conectada.',
     'settings_github_not_linked' => 'No se pudo conectar a tu cuenta GitHub.',
     'build_settings' => 'Configuración del Build ',
     'github_application' => 'Aplicación GitHub',
     'github_sign_in' => 'Antes de comenzar a utilizar GitHub, tienes que <a href="%s">ingresar</a> y permitir
-                            el acceso a tu cuenta a PHP Censor.',
-    'github_app_linked' => 'PHP Censor ha sido conectado a tu cuenta GitHub.',
+                            el acceso a tu cuenta a Action CI PHP.',
+    'github_app_linked' => 'Action CI PHP ha sido conectado a tu cuenta GitHub.',
     'github_where_to_find' => 'Donde encontrar estos...',
     'github_where_help' => 'Si eres priopietario de la aplicaión que quieres usar, puedes encontrar esta información en
                             el área de configuración de <a href="https://github.com/settings/applications">aplicaciones</a>.',
 
     'email_settings' => 'Configuraciones de Email',
-    'email_settings_help' => 'Para que PHP Censor pueda enviar email con el status de los builds,
+    'email_settings_help' => 'Para que Action CI PHP pueda enviar email con el status de los builds,
                                        debes configurar las siguientes propiedades SMTP.',
     'application_id' => 'ID de aplicación',
     'application_secret' => 'Secreto de Aplicación',
@@ -369,7 +369,7 @@ PHP Censor',
     '3_hours' => '3 Horas',
 
     // Plugins
-    'cannot_update_composer' => 'PHP Censor no puede actualizar composer.json porque no tiene permisos de escritura.',
+    'cannot_update_composer' => 'Action CI PHP no puede actualizar composer.json porque no tiene permisos de escritura.',
     'x_has_been_removed' => '%s ha sido elimiando.',
     'x_has_been_added' => '%s ha sido agregado a composer.json y será instalado la próxima vez que ejecutes composer update.',
     'enabled_plugins' => 'Activar Plugins',
@@ -417,13 +417,13 @@ PHP Censor',
 
     // Update
     'update_app' => 'Actuliza la base de datos para reflejar los modelos actualizados.',
-    'updating_app' => 'Actualizando base de datos PHP Censor: ',
-    'not_installed' => 'PHP Censor no está instalado.',
-    'install_instead' => 'Por favor, instala PHP Censor via php-censor:install.',
+    'updating_app' => 'Actualizando base de datos Action CI PHP: ',
+    'not_installed' => 'Action CI PHP no está instalado.',
+    'install_instead' => 'Por favor, instala Action CI PHP via php-censor:install.',
 
     // Create Build Command
     'add_to_queue_failed' => 'La ejecución fue creada exitosamente, pero no se pudo agregar a la cola de ejecución.
-                              Esto suele pasar cuando PHP Censor es configurado para usar un servidor de beanstalkd que
+                              Esto suele pasar cuando Action CI PHP es configurado para usar un servidor de beanstalkd que
                               no existe, o su servidor de beanstalkd no esta corriendo.',
 
     // Build Plugins:

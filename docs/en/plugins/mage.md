@@ -6,7 +6,7 @@ Triggers a deployment of the project to run via [Mage](https://github.com/andres
 Configuration
 -------------
 
-Mage must be installed locally in your project as it is not provided by PHP Censor.
+Mage must be installed locally in your project as it is not provided by Action CI PHP.
 
 ### Options
 

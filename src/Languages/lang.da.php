@@ -10,13 +10,13 @@ return [
     'default' => 'Standard',
 
     // Log in:
-    'log_in_to_app' => 'Log ind i PHP Censor',
+    'log_in_to_app' => 'Log ind i Action CI PHP',
     'login_error' => 'Forkert email-adresse eller adgangskode',
     'forgotten_password_link' => 'Har du glemt din adgangskode?',
     'login_with' => 'Log ind med %s',
     'openid_error_generic' => 'Login via %s mislykkedes. Prøv igen.',
     'openid_error_no_email' => 'Din identitetsudbyder gav ikke en email-adresse.',
-    'openid_error_not_allowed' => 'Din konto har ikke adgang til PHP Censor.',
+    'openid_error_not_allowed' => 'Din konto har ikke adgang til Action CI PHP.',
     'openid_error_email_not_verified' => 'Din email-adresse er ikke verificeret af din identitetsudbyder.',
     'openid_error_account_exists' => 'Der findes allerede en konto med denne email. Log ind med din adgangskode.',
     'reset_openid_account' => 'Denne konto logger ind via single sign-on; der er ingen adgangskode at nulstille.',
@@ -35,7 +35,7 @@ vi dig et link til at nulstille din adgangskode.',
     'reset_no_user_exists' => 'Der findes ingen bruger med den email-adresse, prøv igen.',
     'reset_email_body' => 'Hej %s,
 
-Du modtager denne email fordi du eller en anden person har anmodet om at nulstille din adgangskode til PHP Censor.
+Du modtager denne email fordi du eller en anden person har anmodet om at nulstille din adgangskode til Action CI PHP.
 
 Hvis det var dig kan du klikke følgende link for at nulstille din adgangskode: %ssession/reset-password/%d/%s
 
@@ -43,9 +43,9 @@ Hvis det ikke var dig kan du ignorere denne email og intet vil ske.
 
 Tak,
 
-PHP Censor',
+Action CI PHP',
 
-    'reset_email_title' => 'PHP Censor Adgangskode-nulstilling for %s',
+    'reset_email_title' => 'Action CI PHP Adgangskode-nulstilling for %s',
     'reset_invalid' => 'Ugyldig anmodning om adgangskode-nulstilling.',
     'email_address' => 'Email-addresse',
     'login' => 'Login / Email Address',
@@ -148,7 +148,7 @@ i din foretrukne hosting-platform.',
     'public_key_fingerprint' => 'Fingeraftryk',
     'copy_to_clipboard' => 'Kopiér',
     'copied' => 'Kopieret',
-    'build_config' => 'PHP Censor build-konfiguration for dette projekt
+    'build_config' => 'Action CI PHP build-konfiguration for dette projekt
 (hvis du ikke har mulighed for at tilføje en .php-censor.yml fil i projektets repository)',
     'default_branch' => 'Default branch navn',
     'default_branch_only' => 'Byg kun standardbranchen',
@@ -379,20 +379,20 @@ Services</a> sektionen under dit Bitbucket-repository.',
     // Settings:
     'settings_saved' => 'Dine indstillinger blev gemt.',
     'settings_check_perms' => 'Dine indstillinger kunne ikke gemmes, kontrollér rettighederne på din config.yml fil.',
-    'settings_cannot_write' => 'PHP Censor kan ikke skrive til din config.yml fil, indstillinger bliver muligvis ikke gemt korrekt før dette problem løses.',
+    'settings_cannot_write' => 'Action CI PHP kan ikke skrive til din config.yml fil, indstillinger bliver muligvis ikke gemt korrekt før dette problem løses.',
     'settings_github_linked' => 'Din GitHub-konto er nu tilsluttet.',
     'settings_github_not_linked' => 'Din GitHub-konto kunne ikke tilsluttes.',
     'build_settings' => 'Build-indstillinger',
     'github_application' => 'GitHub-applikation',
-    'github_sign_in' => 'Før du kan bruge GitHub skal du <a href="%s">logge ind</a> og give PHP Censor
+    'github_sign_in' => 'Før du kan bruge GitHub skal du <a href="%s">logge ind</a> og give Action CI PHP
 adgang til din konto.',
-    'github_app_linked' => 'PHP Censor blev tilsluttet din GitHub-konto.',
+    'github_app_linked' => 'Action CI PHP blev tilsluttet din GitHub-konto.',
     'github_where_to_find' => 'Hvor disse findes...',
     'github_where_help' => 'Hvis du ejer applikationen du ønsker at bruge kan du finde denne information i
 <a href="https://github.com/settings/applications">applications</a> under indstillinger.',
 
     'email_settings' => 'Email-indstillinger',
-    'email_settings_help' => 'Før PHP Censor kan sende build-notifikationer via email
+    'email_settings_help' => 'Før Action CI PHP kan sende build-notifikationer via email
 skal du konfigurere nedenstående SMTP-indstillinger.',
 
     'application_id' => 'Application ID',
@@ -417,7 +417,7 @@ skal du konfigurere nedenstående SMTP-indstillinger.',
     '3_hours' => '3 timer',
 
     // Plugins
-    'cannot_update_composer' => 'PHP Censor kan ikke opdatere composer.json da filen ikke kan skrives.',
+    'cannot_update_composer' => 'Action CI PHP kan ikke opdatere composer.json da filen ikke kan skrives.',
     'x_has_been_removed' => '%s er blevet slettet.',
     'x_has_been_added' => '%s blev tilføjet til composer.json for dig og vil blive installeret næste gang
 du kører composer update.',
@@ -464,12 +464,12 @@ du kører composer update.',
 
     // Update
     'update_app' => 'Opdatér databasen med ændrede modeller',
-    'updating_app' => 'Opdaterer PHP Censor-database:',
-    'not_installed' => 'PHP Censor lader til ikke at være installeret.',
-    'install_instead' => 'Installér venligst PHP Censor via php-censor:install istedet.',
+    'updating_app' => 'Opdaterer Action CI PHP-database:',
+    'not_installed' => 'Action CI PHP lader til ikke at være installeret.',
+    'install_instead' => 'Installér venligst Action CI PHP via php-censor:install istedet.',
 
     // Create Build Command
-    'add_to_queue_failed' => 'Buildet blev oprettet, men kunne ikke føjes til build-køen. Det sker normalt, når PHP Censor er sat til at bruge en beanstalkd-server, som ikke findes, eller din beanstalkd-server er stoppet.',
+    'add_to_queue_failed' => 'Buildet blev oprettet, men kunne ikke føjes til build-køen. Det sker normalt, når Action CI PHP er sat til at bruge en beanstalkd-server, som ikke findes, eller din beanstalkd-server er stoppet.',
 
     // Build Plugins:
     'passing_build' => 'Succesfuldt Build',

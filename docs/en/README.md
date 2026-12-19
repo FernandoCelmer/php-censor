@@ -1,17 +1,17 @@
-PHP Censor Documentation
+Action CI PHP Documentation
 ========================
 
 Getting Started
 ---------------
 
-* [Installing PHP Censor](installing.md)
+* [Installing Action CI PHP](installing.md)
     * [Adding a virtual host](virtual_host.md)
     * [Run builds using a worker](workers/worker.md)
-* [Adding PHP Censor support to your projects](configuring_project.md)
-* [Updating PHP Censor](updating.md)
-* [Configuring PHP Censor](configuring_application.md)
+* [Adding Action CI PHP support to your projects](configuring_project.md)
+* [Updating Action CI PHP](updating.md)
+* [Configuring Action CI PHP](configuring_application.md)
 
-Using PHP Censor
+Using Action CI PHP
 ----------------
 
 * Automatically building commits pushed to

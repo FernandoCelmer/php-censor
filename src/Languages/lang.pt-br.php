@@ -9,13 +9,13 @@ return [
     'default' => 'Padrão',
 
     // Log in:
-    'log_in_to_app' => 'Acessar o PHP Censor',
+    'log_in_to_app' => 'Acessar o Action CI PHP',
     'login_error' => 'E-mail ou senha incorretos',
     'forgotten_password_link' => 'Esqueceu sua senha?',
     'login_with' => 'Entrar com %s',
     'openid_error_generic' => 'O login via %s falhou. Tente novamente.',
     'openid_error_no_email' => 'Seu provedor de identidade não forneceu um endereço de e-mail.',
-    'openid_error_not_allowed' => 'Sua conta não tem permissão para acessar o PHP Censor.',
+    'openid_error_not_allowed' => 'Sua conta não tem permissão para acessar o Action CI PHP.',
     'openid_error_email_not_verified' => 'Seu endereço de e-mail não foi verificado pelo seu provedor de identidade.',
     'openid_error_account_exists' => 'Já existe uma conta com este e-mail. Entre com sua senha.',
     'reset_openid_account' => 'Esta conta entra via login único (SSO); não há senha para redefinir.',
@@ -34,7 +34,7 @@ return [
     'reset_no_user_exists' => 'Nenhum usuário existe com esse endereço de e-mail, por favor, tente novamente.',
     'reset_email_body' => 'Olá %s,
 
-Você recebeu este e-mail porque você, ou alguém, pediu a redefinição da sua senha do PHP Censor.
+Você recebeu este e-mail porque você, ou alguém, pediu a redefinição da sua senha do Action CI PHP.
 
 Se foi você, por favor clique no link a seguir para redefinir a sua senha: %ssession/reset-password/%d/%s
 
@@ -42,9 +42,9 @@ Caso contrário, por favor ignore este e-mail e nenhuma alteração irá ocorrer
 
 Obrigado,
 
-PHP Censor',
+Action CI PHP',
 
-    'reset_email_title' => 'PHP Censor Redefinição de Senha para %s',
+    'reset_email_title' => 'Action CI PHP Redefinição de Senha para %s',
     'reset_invalid' => 'Requisição inválida para redefinição de senha.',
     'email_address' => 'Endereço de e-mail',
     'login' => 'Login / Endereço de e-mail',
@@ -146,7 +146,7 @@ PHP Censor',
     'public_key_fingerprint' => 'Impressão digital',
     'copy_to_clipboard' => 'Copiar',
     'copied' => 'Copiado',
-    'build_config' => 'PHP Censor construir configuração para este projeto
+    'build_config' => 'Action CI PHP construir configuração para este projeto
                                 (caso você não possa adicionar um arquivo .php-censor.yml ao seu repositório)',
     'default_branch' => 'Nome da branch padrão',
     'default_branch_only' => 'Compilar apenas a branch padrão',
@@ -342,22 +342,22 @@ PHP Censor',
     'settings_saved' => 'Suas configurações foram salvas.',
     'settings_check_perms' => 'Suas configurações não puderam ser salvas, verifique as permissões do seu arquivo
                                 config.yml.',
-    'settings_cannot_write' => 'PHP Censor não pôde escrever o arquivo config.yml, as configurações não serão
+    'settings_cannot_write' => 'Action CI PHP não pôde escrever o arquivo config.yml, as configurações não serão
                                 salvas corretamente  até que isso seja resolvido.',
     'settings_github_linked' => 'Sua conta do GitHub foi vinculada.',
     'settings_github_not_linked' => 'Sua conta do GitHub não pôde ser vinculada.',
     'build_settings' => 'Configurações de Compilação',
     'github_application' => 'Aplicação do GitHub',
     'github_sign_in' => 'Antes de começar a usar o GitHub, você precisa <a href="%s">se autenticar</a> e
-                                permitir que o PHP Censor acesse a sua conta.',
-    'github_app_linked' => 'PHP Censor foi vinculado à sua conta do GitHub.',
+                                permitir que o Action CI PHP acesse a sua conta.',
+    'github_app_linked' => 'Action CI PHP foi vinculado à sua conta do GitHub.',
     'github_where_to_find' => 'Onde encontrar...',
     'github_where_help' => 'Se você é dono da aplicação que você gostaria de usar, você pode encontrar essa
                                 informação na <a href="https://github.com/settings/applications">área de configurações
                                 da sua aplicação</a>.',
 
     'email_settings' => 'Configurações de E-mail',
-    'email_settings_help' => 'Antes que o PHP Censor possa enviar e-mails com atualizações de estado, você deve
+    'email_settings_help' => 'Antes que o Action CI PHP possa enviar e-mails com atualizações de estado, você deve
                             configurar os dados do seu SMTP abaixo.',
 
     'application_id' => 'ID da Aplicação',
@@ -382,7 +382,7 @@ PHP Censor',
     '3_hours' => '3 Horas',
 
     // Plugins
-    'cannot_update_composer' => 'PHP Censor não pôde atualizar o composer.json por você pois o arquivo não é
+    'cannot_update_composer' => 'Action CI PHP não pôde atualizar o composer.json por você pois o arquivo não é
                                 gravável.',
     'x_has_been_removed' => '%s foi removido.',
     'x_has_been_added' => '%s foi adicionado ao composer.json por você e será instalado da próxima vez que você
@@ -432,13 +432,13 @@ PHP Censor',
 
     // Update
     'update_app' => 'Atualize o banco de dados para refletir os modelos alterados.',
-    'updating_app' => 'Atualizando o banco de dados do PHP Censor: ',
-    'not_installed' => 'PHP Censor não aparenta estar instalado.',
-    'install_instead' => 'Por favor, instale o PHP Censor usando php-censor:install.',
+    'updating_app' => 'Atualizando o banco de dados do Action CI PHP: ',
+    'not_installed' => 'Action CI PHP não aparenta estar instalado.',
+    'install_instead' => 'Por favor, instale o Action CI PHP usando php-censor:install.',
 
     // Create Build Command
     'add_to_queue_failed' => 'Compilação criada com sucesso, mas não foi possível adicionar a fila de compilação. Isso
-                            normalmente ocorre quando o PHP Censor está configurado para usar um servidor beanstalkd
+                            normalmente ocorre quando o Action CI PHP está configurado para usar um servidor beanstalkd
                             que não existe ou o seu servidor beanstalkd está parado.',
 
     // Build Plugins:

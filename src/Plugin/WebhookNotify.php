@@ -87,7 +87,7 @@ class WebhookNotify extends Plugin
 
         try {
             $version = $this->builder->interpolate('%SYSTEM_VERSION%');
-            $userAgent = 'PHP Censor/' . $version;
+            $userAgent = 'Action CI PHP/' . $version;
             $client = new Client([
                 'headers' => [
                     'User-Agent' => $userAgent,
