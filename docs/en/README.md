@@ -9,6 +9,7 @@ Getting Started
     * [Run builds using a worker](workers/worker.md)
 * [Adding Action CI PHP support to your projects](configuring_project.md)
 * [Updating Action CI PHP](updating.md)
+* [HTTP security headers](security/headers.md)
 * [Configuring Action CI PHP](configuring_application.md)
 
 Security
