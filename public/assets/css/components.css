@@ -1092,21 +1092,6 @@
     margin-top: var(--space-4);
 }
 
-.ap-ui .ap-dashboard {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--space-6);
-    align-items: start;
-}
-
-.ap-ui .ap-dashboard-side {
-    min-width: 0;
-}
-
-.ap-ui .ap-dashboard .box {
-    margin-bottom: var(--space-4);
-}
-
 .ap-ui .ap-project-grid {
     display: grid;
     gap: var(--space-3);
@@ -1243,13 +1228,6 @@
 .ap-ui .ap-card-link:hover {
     color: var(--text-primary);
     text-decoration: none;
-}
-
-@media (max-width: 1023px) {
-    .ap-ui .ap-dashboard {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 0;
-    }
 }
 
 @media (min-width: 1280px) {
