@@ -78,6 +78,7 @@ php-censor:
   security:
     disable_auth:    false # This option allows/deny you to disable authentication for Action CI PHP
     default_user_id: 1     # Default user when authentication disabled
+    default_project_role: viewer # Role on a project for users without a membership (see security/roles.md)
     trusted_proxies: []    # Reverse proxies allowed to set X-Forwarded-For (see security/login.md)
     login_throttle:        # Failed login throttling (see security/login.md)
       enabled:                  true

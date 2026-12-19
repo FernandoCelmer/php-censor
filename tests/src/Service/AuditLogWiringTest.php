@@ -34,6 +34,7 @@ use PHPCensor\Service\ProjectService;
 use PHPCensor\Service\UserService;
 use PHPCensor\Store\BuildStore;
 use PHPCensor\Store\EnvironmentStore;
+use PHPCensor\Store\ProjectMemberStore;
 use PHPCensor\Store\ProjectStore;
 use PHPCensor\Store\SecretStore;
 use PHPCensor\Store\UserStore;
@@ -97,6 +98,7 @@ class AuditLogWiringTest extends TestCase
         $this->stores['Build'] = $this->createStub(BuildStore::class);
         $this->stores['Project'] = $this->createStub(ProjectStore::class);
         $this->stores['Secret'] = $this->createStub(SecretStore::class);
+        $this->stores['ProjectMember'] = $this->createStub(ProjectMemberStore::class);
 
         $this->session = new Session(new MockArraySessionStorage());
         $this->session->start();

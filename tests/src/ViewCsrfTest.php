@@ -129,6 +129,8 @@ class ViewCsrfTest extends TestCase
         $actions->user = $user;
         $actions->filter = new BuildFilter();
         $actions->csrfToken = 'clone-csrf-token';
+        $actions->canBuild = true;
+        $actions->canEdit = true;
 
         $header = $actions->render();
 

@@ -16,6 +16,7 @@ use PHPCensor\Form\Element\Csrf;
 use PHPCensor\Helper\Lang;
 use PHPCensor\Model\Secret;
 use PHPCensor\Model\User;
+use PHPCensor\Security\ProjectAuthorization;
 use PHPCensor\Security\RequirePost;
 use PHPCensor\Service\AuditLog;
 use PHPCensor\Store\SecretStore;
@@ -42,7 +43,7 @@ class SecretController extends WebController
 
     public function index(): void
     {
-        $this->requireAdmin();
+        $this->requirePermission(ProjectAuthorization::MANAGE_SECRETS);
 
         $secrets = [];
         $secretList = $this->secretStore->getWhere([], 100, 0, ['name' => 'ASC']);
@@ -73,7 +74,7 @@ class SecretController extends WebController
      */
     public function edit(?int $secretId = null)
     {
-        $this->requireAdmin();
+        $this->requirePermission(ProjectAuthorization::MANAGE_SECRETS);
 
         if (null !== $secretId) {
             $secret = $this->secretStore->getById($secretId);
@@ -150,7 +151,7 @@ class SecretController extends WebController
     #[RequirePost]
     public function delete(int $secretId): Response
     {
-        $this->requireAdmin();
+        $this->requirePermission(ProjectAuthorization::MANAGE_SECRETS);
 
         $secret = $this->secretStore->getById($secretId);
 

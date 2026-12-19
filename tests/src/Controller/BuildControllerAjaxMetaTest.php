@@ -68,6 +68,12 @@ class BuildControllerAjaxMetaTest extends TestCase
                 $this->buildFactory = $this->factory;
                 $this->buildStore = $this->store;
             }
+
+            #[Override]
+            protected function can(string $operation, ?int $projectId = null): bool
+            {
+                return true;
+            }
         };
         $controller->factory = $factory;
         $controller->store = $store;
