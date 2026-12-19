@@ -1,33 +1,45 @@
-.ansi_color_bg_black     { background-color: #FFF }
-.ansi_color_bg_red       { background-color: #900 }
-.ansi_color_bg_green     { background-color: #090 }
-.ansi_color_bg_yellow    { background-color: #990 }
-.ansi_color_bg_blue      { background-color: #009 }
-.ansi_color_bg_magenta   { background-color: #909 }
-.ansi_color_bg_cyan      { background-color: #099 }
-.ansi_color_bg_white     { background-color: #000 }
-.ansi_color_bg_brblack   { background-color: #FFF }
-.ansi_color_bg_brred     { background-color: #F00 }
-.ansi_color_bg_brgreen   { background-color: #0F0 }
-.ansi_color_bg_bryellow  { background-color: #FF0 }
-.ansi_color_bg_brblue    { background-color: #00F }
-.ansi_color_bg_brmagenta { background-color: #F0F }
-.ansi_color_bg_brcyan    { background-color: #0FF }
-.ansi_color_bg_brwhite   { background-color: #000 }
+.ap-log,
+#log pre {
+    --ansi-magenta: #9333ea;
+    --ansi-cyan: #0891b2;
+}
 
-.ansi_color_fg_black     { color: #FFF }
-.ansi_color_fg_red       { color: #900 }
-.ansi_color_fg_green     { color: #090 }
-.ansi_color_fg_yellow    { color: #990 }
-.ansi_color_fg_blue      { color: #009 }
-.ansi_color_fg_magenta   { color: #909 }
-.ansi_color_fg_cyan      { color: #099 }
-.ansi_color_fg_white     { color: #000 }
-.ansi_color_fg_brblack   { color: #FFF }
-.ansi_color_fg_brred     { color: #F00 }
-.ansi_color_fg_brgreen   { color: #0F0 }
-.ansi_color_fg_bryellow  { color: #FF0 }
-.ansi_color_fg_brblue    { color: #00F }
-.ansi_color_fg_brmagenta { color: #F0F }
-.ansi_color_fg_brcyan    { color: #0FF }
-.ansi_color_fg_brwhite   { color: #000 }
+:root[data-theme-resolved="dark"] .ap-log,
+:root[data-theme-resolved="dark"] #log pre {
+    --ansi-magenta: #c084fc;
+    --ansi-cyan: #22d3ee;
+}
+
+.ansi_color_fg_black { color: var(--text-muted) }
+.ansi_color_fg_brblack { color: color-mix(in srgb, var(--text-muted) 80%, var(--text-primary)) }
+.ansi_color_fg_red { color: var(--status-bad) }
+.ansi_color_fg_brred { color: color-mix(in srgb, var(--status-bad) 80%, var(--text-primary)) }
+.ansi_color_fg_green { color: var(--status-ok) }
+.ansi_color_fg_brgreen { color: color-mix(in srgb, var(--status-ok) 80%, var(--text-primary)) }
+.ansi_color_fg_yellow { color: var(--status-warn) }
+.ansi_color_fg_bryellow { color: color-mix(in srgb, var(--status-warn) 80%, var(--text-primary)) }
+.ansi_color_fg_blue { color: var(--status-run) }
+.ansi_color_fg_brblue { color: color-mix(in srgb, var(--status-run) 80%, var(--text-primary)) }
+.ansi_color_fg_magenta { color: var(--ansi-magenta) }
+.ansi_color_fg_brmagenta { color: color-mix(in srgb, var(--ansi-magenta) 80%, var(--text-primary)) }
+.ansi_color_fg_cyan { color: var(--ansi-cyan) }
+.ansi_color_fg_brcyan { color: color-mix(in srgb, var(--ansi-cyan) 80%, var(--text-primary)) }
+.ansi_color_fg_white { color: var(--text-primary) }
+.ansi_color_fg_brwhite { color: color-mix(in srgb, var(--text-primary) 80%, var(--text-primary)) }
+
+.ansi_color_bg_black,
+.ansi_color_bg_brblack { background-color: transparent }
+.ansi_color_bg_red,
+.ansi_color_bg_brred { background-color: color-mix(in srgb, var(--status-bad) 22%, transparent) }
+.ansi_color_bg_green,
+.ansi_color_bg_brgreen { background-color: color-mix(in srgb, var(--status-ok) 22%, transparent) }
+.ansi_color_bg_yellow,
+.ansi_color_bg_bryellow { background-color: color-mix(in srgb, var(--status-warn) 22%, transparent) }
+.ansi_color_bg_blue,
+.ansi_color_bg_brblue { background-color: color-mix(in srgb, var(--status-run) 22%, transparent) }
+.ansi_color_bg_magenta,
+.ansi_color_bg_brmagenta { background-color: color-mix(in srgb, var(--ansi-magenta) 22%, transparent) }
+.ansi_color_bg_cyan,
+.ansi_color_bg_brcyan { background-color: color-mix(in srgb, var(--ansi-cyan) 22%, transparent) }
+.ansi_color_bg_white,
+.ansi_color_bg_brwhite { background-color: transparent }

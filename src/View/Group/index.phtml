@@ -9,14 +9,15 @@ use PHPCensor\Model\User;
  */
 
 ?>
-<div class="clearfix ap-toolbar">
-    <a class="btn btn-success pull-right" href="<?= (APP_URL . 'group/edit'); ?>">
+<div class="ap-toolbar ap-toolbar-end">
+    <a class="btn btn-success" href="<?= (APP_URL . 'group/edit'); ?>">
         <?= Lang::get('group_add'); ?>
     </a>
 </div>
 
 <div class="box">
-    <table class="table table-hover">
+    <div class="ap-table-scroll">
+    <table class="table table-hover ap-table-stack">
         <thead>
         <tr>
             <th><?= Lang::get('group_title'); ?></th>
@@ -25,20 +26,28 @@ use PHPCensor\Model\User;
         </tr>
         </thead>
         <tbody>
+            <?php if (empty($groups)): ?>
+                <tr class="ap-empty-row">
+                    <td colspan="3">
+                        <div class="ap-empty">
+                            <i class="fa fa-object-group" aria-hidden="true"></i>
+                            <p class="ap-empty-title"><?= Lang::get('group_none_title'); ?></p>
+                            <p class="ap-empty-text"><?= Lang::get('group_none_hint'); ?></p>
+                        </div>
+                    </td>
+                </tr>
+            <?php endif; ?>
             <?php foreach ($groups as $group): ?>
             <tr>
-                <td><?= $this->e($group['title']); ?></td>
-                <td><?= \count($group['projects']); ?></td>
-                <td>
-                    <div class="btn-group btn-group-right">
+                <td data-label="<?= Lang::get('group_title'); ?>"><?= $this->e($group['title']); ?></td>
+                <td data-label="<?= Lang::get('group_count'); ?>"><?= \count($group['projects']); ?></td>
+                <td class="ap-cell-actions">
+                    <div class="ap-row-actions">
                         <a class="btn btn-default btn-sm" href="<?= APP_URL; ?>group/edit/<?= $group['id']; ?>"><?= Lang::get('group_edit'); ?></a>
                         <?php if ($user->getIsAdmin() && (!\count($group['projects']))): ?>
-                            <button class="btn btn-default btn-sm dropdown-toggle" data-toggle="dropdown">
-                                <span class="caret"></span>
-                            </button>
-                            <ul class="dropdown-menu">
-                                <li><a href="<?= APP_URL; ?>group/delete/<?= $group['id']; ?>" class="delete-group"><?= Lang::get('group_delete'); ?></a></li>
-                            </ul>
+                            <a href="<?= APP_URL; ?>group/delete/<?= $group['id']; ?>" class="btn btn-ghost btn-sm delete-group" title="<?= $this->e(Lang::get('group_delete')); ?>" aria-label="<?= $this->e(Lang::get('group_delete')); ?>">
+                                <i class="fa fa-trash-o" aria-hidden="true"></i>
+                            </a>
                         <?php endif; ?>
                     </div>
                 </td>
@@ -46,6 +55,7 @@ use PHPCensor\Model\User;
             <?php endforeach; ?>
         </tbody>
     </table>
+    </div>
 </div>
 
 <script>

@@ -25,19 +25,19 @@ foreach ($errors as $error):
     }
 ?>
    <tr>
-       <td>
+       <td data-label="<?= Lang::get('is_new'); ?>">
            <?php if ($error->getIsNew()): ?>
                <span class="label label-danger"><?= Lang::get('new'); ?></span>
            <?php endif; ?>
        </td>
-       <td>
+       <td data-label="<?= Lang::get('severity'); ?>">
            <span class="label label-<?= $this->e($error->getSeverityClass()); ?>">
                <?= $this->e(Lang::get($error->getSeverityString())); ?>
            </span>
        </td>
-       <td><?= $this->e(Lang::get($error->getPlugin())); ?></td>
-       <td><a href="<?= $this->e($link); ?>"><?= $this->e($error->getFile()); ?></a></td>
-       <td>
+       <td data-label="<?= Lang::get('plugin'); ?>"><?= $this->e(Lang::get($error->getPlugin())); ?></td>
+       <td data-label="<?= Lang::get('file'); ?>"><a href="<?= $this->e($link); ?>"><?= $this->e($error->getFile()); ?></a></td>
+       <td data-label="<?= Lang::get('line'); ?>">
            <a href="<?= $this->e($link); ?>">
            <?php
            if ($error->getLineStart() == $error->getLineEnd() || !$error->getLineEnd()) {
@@ -48,6 +48,6 @@ foreach ($errors as $error):
            ?>
            </a>
        </td>
-       <td class="visible-line-breaks"><?= $this->e(trim((string) $error->getMessage())); ?></td>
+       <td data-label="<?= Lang::get('message'); ?>" class="visible-line-breaks"><?= $this->e(trim((string) $error->getMessage())); ?></td>
    </tr>
 <?php endforeach; ?>

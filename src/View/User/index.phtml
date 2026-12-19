@@ -10,8 +10,8 @@ use PHPCensor\Model\User;
  */
 
 ?>
-<div class="clearfix ap-toolbar">
-    <div class="pull-right btn-group">
+<div class="ap-toolbar ap-toolbar-end">
+    <div class="btn-group">
         <?php if ($currentUser->getIsAdmin()): ?>
         <a class="btn btn-success" href="<?= APP_URL; ?>user/add"><?= Lang::get('add_user'); ?></a>
         <?php endif; ?>
@@ -22,7 +22,8 @@ use PHPCensor\Model\User;
     <div class="col-xs-12">
         <div class="box">
 
-                <table class="table table-hover">
+                <div class="ap-table-scroll">
+                <table class="table table-hover ap-table-stack">
                     <thead>
                     <tr>
                         <th><?= Lang::get('email_address'); ?></th>
@@ -36,6 +37,16 @@ use PHPCensor\Model\User;
                     </tr>
                     </thead>
                     <tbody id="users">
+                    <?php if (empty($users['items'])): ?>
+                        <tr class="ap-empty-row">
+                            <td colspan="6">
+                                <div class="ap-empty">
+                                    <i class="fa fa-users" aria-hidden="true"></i>
+                                    <p class="ap-empty-title"><?= Lang::get('user_none_title'); ?></p>
+                                </div>
+                            </td>
+                        </tr>
+                    <?php endif; ?>
                     <?php foreach ($users['items'] as $user): ?>
                         <?php
                         switch ($user->getIsAdmin()) {
@@ -51,15 +62,15 @@ use PHPCensor\Model\User;
                         }
                         ?>
                         <tr class="<?= $cls; ?>">
-                            <td>
+                            <td data-label="<?= Lang::get('email_address'); ?>">
                                 <?php if ($currentUser->getIsAdmin() || $currentUser == $user): ?>
                                 <a href="<?= APP_URL; ?>user/edit/<?= $user->getId(); ?>"><?= $this->e($user->getEmail()); ?></a>
                                 <?php else: ?>
                                 <?= $this->e($user->getEmail()); ?>
                                 <?php endif; ?>
                             </td>
-                            <td><?= $this->e($user->getName()); ?></td>
-                            <td><?= $status; ?></td>
+                            <td data-label="<?= Lang::get('name'); ?>"><?= $this->e($user->getName()); ?></td>
+                            <td data-label="<?= Lang::get('is_admin'); ?>"><?= $status; ?></td>
                             <?php if ($currentUser->getIsAdmin()): ?>
                             <?php
                             $providerKey = (string)$user->getProviderKey();
@@ -67,7 +78,7 @@ use PHPCensor\Model\User;
                             $hasIdentity = \array_key_exists($userId, $ssoLastLogins);
                             $lastLogin   = $ssoLastLogins[$userId] ?? null;
                             ?>
-                            <td class="user-sign-in">
+                            <td class="user-sign-in" data-label="<?= Lang::get('sign_in_method'); ?>">
                                 <?php if (isset($ssoLabels[$providerKey])): ?>
                                 <span class="label label-primary"><?= Lang::get('sso'); ?></span>
                                 <?= $this->e($ssoLabels[$providerKey]); ?>
@@ -78,25 +89,22 @@ use PHPCensor\Model\User;
                                 <?php endif; ?>
                                 <?php endif; ?>
                             </td>
-                            <td class="user-last-sso"><?= $lastLogin ? $lastLogin->format('Y-m-d H:i') : ($hasIdentity ? '' : '&ndash;'); ?></td>
+                            <td class="user-last-sso" data-label="<?= Lang::get('last_sso_sign_in'); ?>"><?= $lastLogin ? $lastLogin->format('Y-m-d H:i') : ($hasIdentity ? '' : '&ndash;'); ?></td>
                             <?php endif; ?>
-                            <td>
-                                <div class="btn-group btn-group-right">
+                            <td class="ap-cell-actions">
+                                <div class="ap-row-actions">
                                     <?php if ($currentUser->getIsAdmin() || $currentUser == $user): ?>
                                     <a class="btn btn-default btn-sm"
                                         href="<?= APP_URL; ?>user/edit/<?= $user->getId(); ?>">
                                         <?= Lang::get('edit'); ?>
                                     </a>
-                                    <button class="btn btn-default btn-sm dropdown-toggle" data-toggle="dropdown">
-                                        <span class="caret"></span>
-                                    </button>
                                     <?php endif; ?>
 
                                     <?php if ($currentUser->getIsAdmin()): ?>
-                                    <ul class="dropdown-menu">
-                                        <li><a href="<?= APP_URL; ?>user/delete/<?= $user->getId(); ?>"
-                                            class="delete-user"><?= Lang::get('delete_user'); ?></a></li>
-                                    </ul>
+                                    <a href="<?= APP_URL; ?>user/delete/<?= $user->getId(); ?>" class="btn btn-ghost btn-sm delete-user"
+                                        title="<?= $this->e(Lang::get('delete_user')); ?>" aria-label="<?= $this->e(Lang::get('delete_user')); ?>">
+                                        <i class="fa fa-trash-o" aria-hidden="true"></i>
+                                    </a>
                                     <?php endif; ?>
                                 </div>
                             </td>
@@ -104,6 +112,7 @@ use PHPCensor\Model\User;
                     <?php endforeach; ?>
                     </tbody>
                 </table>
+                </div>
          </div>
     </div>
 </div>
