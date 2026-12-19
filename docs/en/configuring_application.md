@@ -18,7 +18,7 @@ php-censor:
         - host:          localhost
           port:          3306
           pgsql-sslmode: prefer
-    type:     mysql # Database type: "mysql" or "pgsql"
+    type:     mysql # Database type: "mysql", "pgsql" or "sqlite"
     name:     php-censor-db
     username: php-censor-user
     password: php-censor-password
@@ -95,6 +95,16 @@ php-censor:
       side: left
     last_builds:
       side: right
+```
+
+With the `sqlite` type the database is a single file, so `servers`, `username` and `password` are not used and `name`
+is the path of the database file:
+
+```yml
+php-censor:
+  database:
+    type: sqlite
+    name: /var/www/php-censor.local/runtime/php-censor.sqlite
 ```
 
 PHP executable for builds

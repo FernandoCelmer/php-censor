@@ -37,7 +37,7 @@ More [screenshots](docs/en/screenshots.md).
 
 * Web-server (Nginx or Apache2);
 
-* Database (MySQL/MariaDB or PostgreSQL);
+* Database (MySQL/MariaDB, PostgreSQL or SQLite);
 
 * Beanstalkd queue;
 
