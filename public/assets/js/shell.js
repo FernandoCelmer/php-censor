@@ -1,13 +1,29 @@
 (function () {
     var body = document.body;
+    var desktop = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : null;
+
+    function isOpen() {
+        return body.classList.contains('ap-sidebar-open');
+    }
 
     function setOpen(open) {
+        if (open === isOpen()) {
+            return;
+        }
+
         body.classList.toggle('ap-sidebar-open', open);
 
-        var button = document.querySelector('[data-sidebar-open]');
+        var opener = document.querySelector('[data-sidebar-open]');
+        var closer = document.querySelector('.ap-sidebar-close');
 
-        if (button) {
-            button.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (opener) {
+            opener.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
+        if (open && closer) {
+            closer.focus();
+        } else if (!open && opener && document.activeElement && document.activeElement.closest('#ap-sidebar')) {
+            opener.focus();
         }
     }
 
@@ -18,7 +34,7 @@
 
         if (event.target.closest('[data-sidebar-open]')) {
             setOpen(true);
-        } else if (event.target.closest('[data-sidebar-close]')) {
+        } else if (event.target.closest('[data-sidebar-close]') || event.target.closest('.ap-nav-link, .ap-user-link')) {
             setOpen(false);
         }
     });
@@ -28,4 +44,12 @@
             setOpen(false);
         }
     });
+
+    if (desktop && desktop.addEventListener) {
+        desktop.addEventListener('change', function (event) {
+            if (event.matches) {
+                setOpen(false);
+            }
+        });
+    }
 })();

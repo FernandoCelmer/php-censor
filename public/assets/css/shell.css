@@ -251,11 +251,15 @@ details.ap-nav-group:not([open]) summary.ap-nav-label .fa {
     color: var(--text-primary);
 }
 
-.ap-shell .ap-icon-button:focus-visible,
+.ap-shell :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+}
+
 .ap-shell .ap-nav-link:focus-visible,
-.ap-shell .ap-user-link:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 1px var(--text-primary);
+.ap-shell .ap-user-link:focus-visible,
+.ap-shell summary.ap-nav-label:focus-visible {
+    outline-offset: -2px;
 }
 
 .ap-main {
@@ -449,23 +453,32 @@ details.ap-nav-group:not([open]) summary.ap-nav-label .fa {
     }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
+    body.ap-shell.ap-sidebar-open {
+        overflow: hidden;
+    }
+
     .ap-sidebar {
         position: fixed;
         top: 0;
-        right: 0;
         bottom: 0;
+        left: 0;
         z-index: 50;
         width: 300px;
         max-width: 88vw;
-        border-right: 0;
-        border-left: 1px solid var(--border);
-        transform: translateX(100%);
-        transition: transform 200ms ease-out;
+        height: auto;
+        padding-bottom: env(safe-area-inset-bottom);
+        border-right: 1px solid var(--border);
+        visibility: hidden;
+        transform: translateX(-100%);
+        transition: transform 200ms ease-out, visibility 0s linear 200ms;
     }
 
     .ap-sidebar-open .ap-sidebar {
+        visibility: visible;
         transform: translateX(0);
+        transition: transform 200ms ease-out, visibility 0s;
+        box-shadow: var(--shadow-lg);
     }
 
     .ap-sidebar-open .ap-backdrop {
@@ -482,7 +495,9 @@ details.ap-nav-group:not([open]) summary.ap-nav-label .fa {
     }
 
     .ap-topbar {
-        padding: 0 6px 0 16px;
+        padding: 0 12px 0 8px;
+        padding-top: env(safe-area-inset-top);
+        height: calc(var(--header-height) + env(safe-area-inset-top));
         background: var(--sidebar);
     }
 
@@ -492,10 +507,51 @@ details.ap-nav-group:not([open]) summary.ap-nav-label .fa {
 
     .ap-shell .ap-topbar .ap-menu-button {
         display: inline-flex;
-        order: 10;
+    }
+
+    .ap-shell .ap-icon-button,
+    .theme-toggle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .ap-shell .ap-nav-link {
+        height: 44px;
     }
 
     .ap-content {
         padding: var(--space-4);
+        padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+    }
+}
+
+@media (max-width: 767px) {
+    .ap-shell .ap-menu {
+        min-width: 0;
+        width: calc(100vw - 24px);
+        max-width: 340px;
+    }
+
+    .ap-topbar-tools .dropdown {
+        position: static;
+    }
+
+    .ap-topbar-tools .dropdown-menu {
+        right: 12px;
+        left: auto;
+    }
+
+    .ap-page-header {
+        margin-bottom: var(--space-4);
+    }
+
+    .ap-actions {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ap-sidebar {
+        transition: none;
     }
 }
