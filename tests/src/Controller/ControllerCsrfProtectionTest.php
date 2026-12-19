@@ -31,6 +31,7 @@ use PHPCensor\Service\UserService;
 use PHPCensor\Store\BuildStore;
 use PHPCensor\Store\EnvironmentStore;
 use PHPCensor\Store\ProjectGroupStore;
+use PHPCensor\Store\ProjectMemberStore;
 use PHPCensor\Store\ProjectStore;
 use PHPCensor\Store\SecretStore;
 use PHPCensor\Store\UserStore;
@@ -112,6 +113,8 @@ class ControllerCsrfProtectionTest extends TestCase
         $this->buildFactory = $this->prophesize(BuildFactory::class);
         $this->buildService = $this->prophesize(BuildService::class);
         $this->projectService = $this->prophesize(ProjectService::class);
+        $memberStore = $this->prophesize(ProjectMemberStore::class);
+        $memberStore->getRole(Argument::any(), Argument::any())->willReturn('developer');
 
         $this->storeRegistry = $this
             ->getStubBuilder(StoreRegistry::class)
@@ -125,6 +128,7 @@ class ControllerCsrfProtectionTest extends TestCase
             ['Project', $this->projectStore->reveal()],
             ['Build', $this->buildStore->reveal()],
             ['Environment', $environmentStore->reveal()],
+            ['ProjectMember', $memberStore->reveal()],
         ]);
 
         Lang::init($this->configuration, $this->storeRegistry, 'en');

@@ -14,6 +14,7 @@ use PHPCensor\Exception\HttpException\NotFoundException;
 use PHPCensor\Helper\Lang;
 use PHPCensor\Model\Build;
 use PHPCensor\Model\User;
+use PHPCensor\Security\ProjectAuthorization;
 use PHPCensor\Security\RequirePost;
 use PHPCensor\Service\AuditLog;
 use PHPCensor\Service\BuildService;
@@ -108,6 +109,8 @@ class BuildController extends WebController
             throw new NotFoundException(Lang::get('build_x_not_found', $buildId));
         }
 
+        $this->requirePermission(ProjectAuthorization::VIEW_BUILDS, $build->getProjectId());
+
         /** @var User $user */
         $user = $this->getUser();
         $perPage = $user->getFinalPerPage($this->configuration);
@@ -192,7 +195,7 @@ class BuildController extends WebController
         $project = $this->storeRegistry->get('Project')->getById((int) $build->getProjectId());
 
         $actions = '';
-        if (!$project->getArchived()) {
+        if (!$project->getArchived() && $this->can(ProjectAuthorization::RUN_BUILD, $build->getProjectId())) {
             if ($this->currentUserIsAdmin()) {
                 $actions .= "<a class=\"btn btn-warning\" href=\"{$rebuildLink}?debug=1\">{$rebuildDebug}</a> ";
             }
@@ -325,6 +328,8 @@ class BuildController extends WebController
             throw new NotFoundException(Lang::get('build_x_not_found', $buildId));
         }
 
+        $this->requirePermission(ProjectAuthorization::RUN_BUILD, $copy->getProjectId());
+
         $debug = (bool) $this->getParam('debug', false);
 
         if ($debug && $this->currentUserIsAdmin()) {
@@ -420,6 +425,8 @@ class BuildController extends WebController
             return $response;
         }
 
+        $this->requirePermission(ProjectAuthorization::VIEW_BUILDS, $build->getProjectId());
+
         $data = $this->getBuildData(
             $build,
             $plugin,
@@ -453,7 +460,7 @@ class BuildController extends WebController
         try {
             $build = $this->buildFactory->getBuildById($buildId);
 
-            if ('' !== $key && $build) {
+            if ('' !== $key && $build && $this->can(ProjectAuthorization::VIEW_BUILDS, $build->getProjectId())) {
                 $data = $this->buildStore->getMeta($key, $build->getProjectId(), $buildId, $build->getBranch(), $numBuilds);
             }
         } catch (Throwable $exception) {

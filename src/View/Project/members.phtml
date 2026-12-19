@@ -1,0 +1,56 @@
+<?php
+
+use PHPCensor\Helper\Lang;
+use PHPCensor\Model\Project;
+use PHPCensor\Model\User;
+
+/**
+ * @var Project             $project
+ * @var User[]              $users
+ * @var array<int, string>  $roles
+ * @var string[]            $availableRoles
+ * @var string              $defaultRole
+ * @var string              $csrfToken
+ * @var JasonGrimes\Paginator $paginator
+ */
+
+?>
+<form method="POST" action="<?= $this->e(APP_URL . 'project/members/' . $project->getId() . '?page=' . $paginator->getCurrentPage()); ?>">
+    <input type="hidden" name="_csrf" value="<?= $this->e($csrfToken); ?>">
+    <div class="box">
+        <div class="ap-table-scroll">
+        <table class="table table-hover ap-table-stack">
+            <thead>
+            <tr>
+                <th><?= Lang::get('name'); ?></th>
+                <th><?= Lang::get('email_address'); ?></th>
+                <th><?= Lang::get('project_role'); ?></th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($users as $member): ?>
+                <tr>
+                    <td data-label="<?= Lang::get('name'); ?>"><?= $this->e($member->getName()); ?></td>
+                    <td data-label="<?= Lang::get('email_address'); ?>"><?= $this->e($member->getEmail()); ?></td>
+                    <td data-label="<?= Lang::get('project_role'); ?>">
+                        <?php if ($member->getIsAdmin()): ?>
+                            <?= Lang::get('project_role_global_admin'); ?>
+                        <?php else: ?>
+                            <select name="roles[<?= (int) $member->getId(); ?>]" class="form-control" aria-label="<?= $this->e(Lang::get('project_role')); ?>">
+                                <option value=""><?= $this->e(Lang::get('project_role_default', Lang::get('project_role_' . $defaultRole))); ?></option>
+                                <?php foreach ($availableRoles as $role): ?>
+                                    <option value="<?= $role; ?>"<?= ($roles[(int) $member->getId()] ?? '') === $role ? ' selected' : ''; ?>><?= Lang::get('project_role_' . $role); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        <?php endif; ?>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-success"><?= Lang::get('project_members_save'); ?></button>
+</form>
+
+<?= $this->partial('pagination', ['paginator' => $paginator]); ?>

@@ -10,6 +10,8 @@ use PHPCensor\Model\User;
  * @var User        $user
  * @var BuildFilter $filter
  * @var string      $csrfToken
+ * @var bool        $canBuild
+ * @var bool        $canEdit
  */
 
 $buildQuery = '' !== $filter->environment
@@ -23,13 +25,13 @@ $buildLink = static function (array $extra = []) use ($project, $buildQuery): st
 
 ?>
 <div class="ap-builds-actions">
-    <?php if ($user->getIsAdmin()): ?>
+    <?php if ($canEdit): ?>
         <a class="ap-btn ap-btn-secondary" href="<?= $this->e(APP_URL . 'project/edit/' . $project->getId()); ?>">
             <?= $this->icon('pencil'); ?><span><?= Lang::get('edit_project'); ?></span>
         </a>
     <?php endif; ?>
 
-    <?php if (!$project->getArchived()): ?>
+    <?php if (!$project->getArchived() && $canBuild): ?>
         <div class="ap-split btn-group">
             <a class="ap-btn ap-btn-primary ap-split-main" id="build-now" href="<?= $this->e($buildLink()); ?>">
                 <?= $this->icon('play'); ?><span><?= Lang::get('build_now'); ?></span>
@@ -58,6 +60,7 @@ $buildLink = static function (array $extra = []) use ($project, $buildQuery): st
                 </form>
             </li>
             <?php if ($user->getIsAdmin()): ?>
+                <li><a href="<?= $this->e(APP_URL . 'project/members/' . $project->getId()); ?>"><?= $this->icon('users'); ?><?= Lang::get('project_members'); ?></a></li>
                 <li class="divider" role="separator"></li>
                 <li><a href="#" id="delete-old-builds"><?= $this->icon('archive'); ?><?= Lang::get('delete_old_builds'); ?></a></li>
                 <li><a href="#" id="delete-all-builds"><?= $this->icon('trash-2'); ?><?= Lang::get('delete_all_builds'); ?></a></li>

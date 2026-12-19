@@ -18,6 +18,7 @@ Security
 * [Dependency policy](security/dependencies.md)
 * [Login throttling and session protection](security/login.md)
 * [Webhook verification](security/webhooks.md)
+* [Project roles](security/roles.md)
 * [Secrets](security/secrets.md)
 * [Audit log](security/audit-log.md)
 

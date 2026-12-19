@@ -15,6 +15,7 @@ use PHPCensor\Form\Element\Csrf;
 use PHPCensor\Helper\Lang;
 use PHPCensor\Model\User;
 use PHPCensor\Security\Authentication\Service;
+use PHPCensor\Security\ProjectAuthorization;
 use PHPCensor\Security\RequirePost;
 use PHPCensor\Service\AuditLog;
 use PHPCensor\Service\UserService;
@@ -214,7 +215,7 @@ class UserController extends WebController
      */
     public function add(): Response|string
     {
-        $this->requireAdmin();
+        $this->requirePermission(ProjectAuthorization::MANAGE_USERS);
 
         $this->layout->title = Lang::get('add_user');
         $this->setBreadcrumb([
@@ -414,7 +415,7 @@ class UserController extends WebController
     #[RequirePost]
     public function delete(int $userId): Response
     {
-        $this->requireAdmin();
+        $this->requirePermission(ProjectAuthorization::MANAGE_USERS);
 
         $user = $this->userStore->getById($userId);
 

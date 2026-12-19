@@ -116,6 +116,7 @@ class BaseMysqlTestCase extends TestCase
     protected function dropTables(): void
     {
         $this->connection->exec('DROP TABLE IF EXISTS `migrations`');
+        $this->connection->exec('DROP TABLE IF EXISTS `project_members`');
         $this->connection->exec('DROP TABLE IF EXISTS `webhook_requests`');
         $this->connection->exec('DROP TABLE IF EXISTS `build_errors`');
         $this->connection->exec('DROP TABLE IF EXISTS `build_metas`');

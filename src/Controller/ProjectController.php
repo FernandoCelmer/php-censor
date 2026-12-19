@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace PHPCensor\Controller;
 
 use DateTime;
+use JasonGrimes\Paginator;
 use Override;
 use PHPCensor;
 use PHPCensor\BuildFactory;
@@ -19,6 +20,7 @@ use PHPCensor\Helper\Lang;
 use PHPCensor\Helper\SshKey;
 use PHPCensor\Model\Build;
 use PHPCensor\Model\Project;
+use PHPCensor\Security\ProjectAuthorization;
 use PHPCensor\Security\RequirePost;
 use PHPCensor\Security\WebhookVerifier;
 use PHPCensor\Service\AuditLog;
@@ -26,6 +28,7 @@ use PHPCensor\Service\BuildService;
 use PHPCensor\Service\ProjectService;
 use PHPCensor\Store\BuildStore;
 use PHPCensor\Store\EnvironmentStore;
+use PHPCensor\Store\ProjectMemberStore;
 use PHPCensor\Store\ProjectStore;
 use PHPCensor\View;
 use PHPCensor\WebController;
@@ -38,9 +41,11 @@ use function array_merge;
 use function count;
 use function implode;
 use function in_array;
+use function is_array;
 use function is_dir;
 use function is_string;
 use function ltrim;
+use function max;
 use function preg_match;
 use function sprintf;
 use function trim;
@@ -56,6 +61,8 @@ class ProjectController extends WebController
     public const string SSH_KEY_REMOVE = 'remove';
 
     public string $layoutName = 'layout';
+
+    public const int MEMBERS_PER_PAGE = 50;
 
     protected ProjectStore $projectStore;
 
@@ -126,6 +133,8 @@ class ProjectController extends WebController
             throw new NotFoundException(Lang::get('project_x_not_found', $projectId));
         }
 
+        $this->requirePermission(ProjectAuthorization::VIEW_BUILDS, $projectId);
+
         $list = $this->getBuildsList($project);
 
         return new JsonResponse([
@@ -152,6 +161,8 @@ class ProjectController extends WebController
             throw new NotFoundException(Lang::get('project_x_not_found', $projectId));
         }
 
+        $this->requirePermission(ProjectAuthorization::VIEW_BUILDS, $projectId);
+
         /** @var PHPCensor\Model\User $user */
         $user = $this->getUser();
         $list = $this->getBuildsList($project);
@@ -171,6 +182,8 @@ class ProjectController extends WebController
         $header->project = $project;
         $header->user = $user;
         $header->filter = $filter;
+        $header->canBuild = $this->can(ProjectAuthorization::RUN_BUILD, $projectId);
+        $header->canEdit = $this->can(ProjectAuthorization::CHANGE_PIPELINE, $projectId);
         $header->csrfToken = $this->view->csrfToken ?? '';
 
         $this->layout->title = $project->getTitle();
@@ -257,6 +270,8 @@ class ProjectController extends WebController
         if (empty($project) || $project->getArchived()) {
             throw new NotFoundException(Lang::get('project_x_not_found', $projectId));
         }
+
+        $this->requirePermission(ProjectAuthorization::RUN_BUILD, (int) $projectId);
 
         $type = $this->getParam('type', 'branch');
         $id = $this->getParam('id');
@@ -380,6 +395,68 @@ class ProjectController extends WebController
         return new RedirectResponse(APP_URL . 'project/view/' . $project->getId());
     }
 
+    /**
+     * Assigns a role on the project to each user.
+     *
+     * @throws NotFoundException
+     * @throws PHPCensor\Exception\HttpException\ForbiddenException
+     */
+    public function members(int $projectId): Response|string
+    {
+        $this->requirePermission(ProjectAuthorization::MANAGE_USERS);
+
+        $project = $this->projectStore->getById($projectId);
+
+        if (!$project instanceof Project) {
+            throw new NotFoundException(Lang::get('project_x_not_found', $projectId));
+        }
+
+        /** @var ProjectMemberStore $memberStore */
+        $memberStore = $this->storeRegistry->get('ProjectMember');
+
+        if ('POST' === $this->request->getMethod()) {
+            $posted = $this->request->request->all()['roles'] ?? [];
+
+            $current = $memberStore->getRolesByProject($projectId);
+
+            foreach (is_array($posted) ? $posted : [] as $userId => $role) {
+                $role = in_array($role, ProjectAuthorization::ROLES, true) ? $role : null;
+
+                if (($current[(int) $userId] ?? null) === $role) {
+                    continue;
+                }
+
+                $memberStore->setRole($projectId, (int) $userId, $role);
+                $this->audit(AuditLog::PERMISSION_CHANGED, $projectId, ['user_id' => (int) $userId, 'project_role' => $role]);
+            }
+
+            return new RedirectResponse(APP_URL . 'project/members/' . $projectId . '?page=' . max(1, (int) $this->getParam('page', 1)));
+        }
+
+        $page = max(1, (int) $this->getParam('page', 1));
+        $users = $this->storeRegistry->get('User')->getWhere([], self::MEMBERS_PER_PAGE, ($page - 1) * self::MEMBERS_PER_PAGE, ['email' => 'ASC']);
+
+        $view = new View('Project/members');
+        $view->project = $project;
+        $view->users = $users['items'];
+        $view->roles = $memberStore->getRolesByProject($projectId);
+        $view->availableRoles = ProjectAuthorization::ROLES;
+        $view->defaultRole = ProjectAuthorization::create($this->configuration, $memberStore)->roleForMissingMembership();
+        $view->csrfToken = $this->csrfTokenManager->getToken();
+        $view->paginator = new Paginator($users['count'], self::MEMBERS_PER_PAGE, $page, APP_URL . 'project/members/' . $projectId . '?page=(:num)');
+
+        $this->layout->title = $project->getTitle();
+        $this->setProjectContext($projectId);
+        $this->layout->subtitle = Lang::get('project_members');
+        $this->setBreadcrumb([
+            ['label' => Lang::get('breadcrumb_projects'), 'url' => APP_URL],
+            ['label' => $project->getTitle(), 'url' => APP_URL . 'project/view/' . $projectId],
+            ['label' => Lang::get('project_members'), 'url' => null],
+        ]);
+
+        return $view->render();
+    }
+
     #[RequirePost]
     public function rotateWebhookSecret(int $projectId): RedirectResponse
     {
@@ -497,7 +574,7 @@ class ProjectController extends WebController
      */
     public function edit($projectId)
     {
-        $this->requireAdmin();
+        $this->requirePermission(ProjectAuthorization::CHANGE_PIPELINE, (int) $projectId);
 
         $method = $this->request->getMethod();
 

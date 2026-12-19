@@ -11,6 +11,7 @@ use PHPCensor\Exception\HttpException\ForbiddenException;
 use PHPCensor\Model\User;
 use PHPCensor\Security\ClientIpResolver;
 use PHPCensor\Security\CsrfTokenManager;
+use PHPCensor\Security\ProjectAuthorization;
 use PHPCensor\Security\RequirePost;
 use PHPCensor\Service\AuditLog;
 use PHPCensor\Store\UserStore;
@@ -222,5 +223,25 @@ abstract class WebController extends Controller
     protected function audit(string $event, ?int $projectId = null, array $detail = [], string $result = AuditLog::RESULT_SUCCESS, ?User $user = null): void
     {
         $this->auditLog()->record($event, $result, $user ?? $this->getUser(), $projectId, $detail);
+    }
+
+    protected function authorization(): ProjectAuthorization
+    {
+        return ProjectAuthorization::create($this->configuration, $this->storeRegistry->get('ProjectMember'));
+    }
+
+    protected function can(string $operation, ?int $projectId = null): bool
+    {
+        return $this->authorization()->can($this->getUser(), $operation, $projectId);
+    }
+
+    /**
+     * @throws ForbiddenException
+     */
+    protected function requirePermission(string $operation, ?int $projectId = null): void
+    {
+        if (!$this->can($operation, $projectId)) {
+            throw new ForbiddenException('You do not have permission to do that.');
+        }
     }
 }
