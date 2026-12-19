@@ -22,6 +22,7 @@ use PHPCensor\Command\AddSecretCommand;
 use PHPCensor\Command\CancelStuckBuildsCommand;
 use PHPCensor\Command\CreateAdminCommand;
 use PHPCensor\Command\CreateBuildCommand;
+use PHPCensor\Command\EncryptSecretsCommand;
 use PHPCensor\Command\InstallCommand;
 use PHPCensor\Command\RebuildQueueCommand;
 use PHPCensor\Command\RemoveOldArtifactsCommand;
@@ -152,6 +153,7 @@ class Application extends BaseApplication
         $this->addCommand(new WorkerCommand($this->configuration, $this->databaseManager, $this->storeRegistry, $logger, $buildService, $buildFactory));
         $this->addCommand(new RebuildQueueCommand($this->configuration, $this->databaseManager, $this->storeRegistry, $logger));
         $this->addCommand(new AddSecretCommand($this->configuration, $this->databaseManager, $this->storeRegistry, $logger, $secretStore));
+        $this->addCommand(new EncryptSecretsCommand($this->configuration, $this->databaseManager, $this->storeRegistry, $logger, $secretStore));
     }
 
     public function createPhinxConfig(): PhinxConfig

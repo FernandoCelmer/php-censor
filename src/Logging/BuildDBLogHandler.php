@@ -121,7 +121,7 @@ class BuildDBLogHandler extends AbstractProcessingHandler
             }
         }
 
-        return str_replace($replace, array_keys($replace), $message);
+        return SecretMasker::mask(str_replace($replace, array_keys($replace), $message));
     }
 
     /**

@@ -388,8 +388,13 @@ class Builder
         $this->interpolator->setupInterpolationVars(
             $this->build,
             APP_URL,
-            $version
+            $version,
+            (bool) $this->configuration->get('php-censor.build.secrets_for_external_pull_requests', false)
         );
+
+        if (!$this->interpolator->areSecretsAllowed()) {
+            $this->buildLogger->logWarning('Secrets are not exposed to builds of pull requests from external repositories.');
+        }
 
         // Does the project's .php-censor.yml request verbose mode?
         if (!isset($this->config['build_settings']['verbose']) || !$this->config['build_settings']['verbose']) {
