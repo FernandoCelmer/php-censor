@@ -1,0 +1,13 @@
+[project]
+name = "php-censor"
+type = "web"
+ci = "github"
+language = "php"
+
+[source_host]
+kind = "github"
+repo = "FernandoCelmer/php-censor"
+
+[release]
+strategy = "semver"
+changelog = "conventional"
