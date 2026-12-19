@@ -60,7 +60,7 @@ abstract class WebController extends Controller
         if (!empty($this->layoutName)) {
             $this->layout = new View($this->layoutName);
 
-            $this->layout->title = 'PHP Censor';
+            $this->layout->title = 'Action CI PHP';
             $this->layout->breadcrumb = [];
 
             $version = trim(file_get_contents(ROOT_DIR . 'VERSION.md'));
