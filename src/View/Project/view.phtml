@@ -21,11 +21,11 @@ use PHPCensor\Model\User;
     var PAGE                = <?= $this->js((int) $page); ?>;
 </script>
 
-<div class="clearfix"  style="margin-bottom: 20px;">
+<div class="clearfix ap-toolbar">
     <a class="btn btn-default" href="<?= APP_URL . 'project/edit/' . $project->getId(); ?>">
         <?= Lang::get('edit_project'); ?>
     </a>
-    <form method="POST" action="<?= APP_URL . 'project/clone/' . $project->getId(); ?>" style="display: inline-block;">
+    <form method="POST" action="<?= APP_URL . 'project/clone/' . $project->getId(); ?>" class="ap-inline">
         <input type="hidden" name="_csrf" value="<?= $this->e($csrfToken ?? ''); ?>">
         <button type="submit" class="btn btn-default">
             <?= Lang::get('clone_project'); ?>
@@ -166,7 +166,7 @@ use PHPCensor\Model\User;
                 </div>
 
                 <div class="box-body">
-                    <span style="word-wrap: break-word;">
+                    <span class="ap-break">
                         <a href="<?= $this->e(APP_URL . 'build-status/view/' . $project->getId() . '?branch=' . $project->getDefaultBranch()); ?>">
                             <img src="<?= $this->e(APP_URL . 'build-status/image/' . $project->getId() . '?branch=' . $project->getDefaultBranch() . '&label=PHPCensor&style=flat-square'); ?>" />
                         </a>
@@ -220,7 +220,7 @@ use PHPCensor\Model\User;
                             echo Lang::get('webhooks_help_gogs', $this->e($project->getReference()));
                             break;
                     } ?>
-                    <br><br><strong style="word-wrap: break-word;"><?= $this->e($url); ?></strong>
+                    <br><br><strong class="ap-break"><?= $this->e($url); ?></strong>
                 </div>
             </div>
         <?php endif; ?>
@@ -236,7 +236,7 @@ use PHPCensor\Model\User;
                     </div>
                 </div>
                 <div class="box-body">
-                    <p id="project-ssh-public-key" style="word-break: break-all;"><?= $this->e($project->getSshPublicKey()); ?></p>
+                    <p id="project-ssh-public-key" class="ap-break"><?= $this->e($project->getSshPublicKey()); ?></p>
                     <?php if ($fingerprint = SshKey::getFingerprint($project->getSshPublicKey())): ?>
                         <p><strong><?= Lang::get('public_key_fingerprint'); ?></strong> <code><?= $this->e($fingerprint); ?></code></p>
                     <?php endif; ?>

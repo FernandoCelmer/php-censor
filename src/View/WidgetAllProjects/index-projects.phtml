@@ -87,7 +87,7 @@ foreach ($projects as $project):
     }
 
 ?>
-    <div class="project-box" id="project-box-<?= $project->getId(); ?>" style="overflow: hidden; word-wrap: anywhere;">
+    <div class="project-box" id="project-box-<?= $project->getId(); ?>">
     <div class="small-box small-box-full bg-<?= $backgroundClass; ?>">
 
         <div class="inner">
@@ -106,7 +106,7 @@ foreach ($projects as $project):
             <i class="fa fa-<?= $this->e($project->getIcon()); ?>"></i>
         </div>
         <a href="<?= APP_URL; ?>project/view/<?= $project->getId(); ?>" class="small-box-footer small-box-footer-project">
-            <div class="pull-left" style="margin-left: 10px">
+            <div class="pull-left ap-ml">
                 <?php if ($project->getAllowPublicStatus()): ?>
                     <i class="fa fa-unlock"></i>
                 <?php else: ?>
