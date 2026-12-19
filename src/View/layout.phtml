@@ -29,6 +29,11 @@ $initials = \strtoupper(\implode('', \array_map(static fn (string $part): string
     <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
     <meta name="csrf-token" content="<?= $this->e($csrfToken ?? ''); ?>">
 
+    <link rel="icon" type="image/svg+xml" href="<?= APP_URL; ?>assets/img/icon.svg">
+
+    <link rel="icon" type="image/png" sizes="64x64" href="<?= APP_URL; ?>assets/img/icon.png">
+
+
     <script src="<?= APP_URL; ?>assets/js/theme.js"></script>
 
     <link href="<?= APP_URL; ?>assets/vendor/admin-lte/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
