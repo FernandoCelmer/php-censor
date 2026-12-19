@@ -8,6 +8,13 @@ use PHPCensor\Helper\SshKey;
 <script src="<?= APP_URL; ?>assets/vendor/codemirror/mode/yaml/yaml.js"></script>
 <link href="<?= APP_URL; ?>assets/vendor/codemirror/lib/codemirror.css" rel="stylesheet" type="text/css" />
 <script>
+    var AP_FORM_SECTIONS = [
+        {title: <?= $this->js(Lang::get('form_section_repository')); ?>, fields: ['type', 'reference', 'title', 'default_branch', 'default_branch_only']},
+        {title: <?= $this->js(Lang::get('form_section_access')); ?>, fields: ['ssh_private_key', 'ssh_key_action']},
+        {title: <?= $this->js(Lang::get('form_section_build')); ?>, fields: ['overwrite_build_config', 'build_config', 'environments']},
+        {title: <?= $this->js(Lang::get('form_section_settings')); ?>, fields: ['group_id', 'allow_public_status', 'archived']}
+    ];
+
     $(document).ready(function () {
         CodeMirror.fromTextArea(document.getElementById('element-build_config'), {
             mode: "yaml",
@@ -51,7 +58,7 @@ use PHPCensor\Helper\SshKey;
 </script>
 <div class="row">
 
-    <div class="col-sm-8">
+    <div class="<?= \is_null($key) ? 'col-sm-12' : 'col-sm-8'; ?>">
         <div class="box ">
             <div class="box-header">
                 <h3 class="box-title"><?= Lang::get('project_details'); ?></h3>

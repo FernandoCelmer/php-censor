@@ -4,7 +4,7 @@ use PHPCensor\Form\Element\CheckboxGroup;
 
 ?>
 <?php if (!($parent instanceof CheckboxGroup)): ?>
-<div class="control-group <?= $this->e($containerClass); ?> <?= (isset($error) ? 'error' : ''); ?>">
+<div class="control-group <?= $this->e($containerClass); ?> <?= (!empty($error) ? 'error' : ''); ?>">
     <div class="controls">
         <div class="checkbox">
             <?php endif; ?>
@@ -15,7 +15,7 @@ use PHPCensor\Form\Element\CheckboxGroup;
                 >
                 <?= $this->e($label); ?>
             </label>
-            <?php if (isset($error)): ?>
+            <?php if (!empty($error)): ?>
                 <span class="help-block"><?= $this->e($error); ?></span>
             <?php endif; ?>
             <?php if (!($parent instanceof CheckboxGroup)): ?>
