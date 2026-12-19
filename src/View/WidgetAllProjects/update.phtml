@@ -100,7 +100,7 @@ if ($buildCount > 0) {
         <i class="fa fa-<?= $this->e($project->getIcon()); ?>"></i>
     </div>
     <a href="<?= APP_URL; ?>project/view/<?= $project->getId(); ?>" class="small-box-footer small-box-footer-project">
-        <div class="pull-left" style="margin-left: 10px">
+        <div class="pull-left ap-ml">
             <?php if ($project->getAllowPublicStatus()): ?>
                 <i class="fa fa-unlock"></i>
             <?php else: ?>

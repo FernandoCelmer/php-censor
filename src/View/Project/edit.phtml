@@ -68,7 +68,7 @@ use PHPCensor\Helper\SshKey;
         <div class="box">
             <div class="box-body">
                 <p><?= Lang::get('public_key_help'); ?></p>
-                <textarea id="project-ssh-public-key" style="width: 90%; height: 150px;" readonly><?= $this->e($key); ?></textarea>
+                <textarea id="project-ssh-public-key" class="form-control ap-break" rows="6" readonly><?= $this->e($key); ?></textarea>
                 <?php if ($fingerprint = SshKey::getFingerprint($key)): ?>
                     <p><strong><?= Lang::get('public_key_fingerprint'); ?></strong> <code><?= $this->e($fingerprint); ?></code></p>
                 <?php endif; ?>

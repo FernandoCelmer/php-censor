@@ -878,3 +878,8 @@
 .ap-ui .ap-toolbar::after {
     display: none;
 }
+
+.ap-ui .ap-toolbar > .pull-right {
+    float: none;
+    margin-left: auto;
+}

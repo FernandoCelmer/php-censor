@@ -25,7 +25,7 @@ use PHPCensor\Model\Environment;
                 <table class="table">
                     <tr>
                         <th><?= Lang::get('project'); ?></th>
-                        <td style="text-align: right">
+                        <td class="ap-num">
                             <a href="<?= APP_URL . 'project/view/' . $build->getProjectId(); ?>">
                                 <i class="fa fa-<?= $this->e($build->getProject()->getIcon()); ?>"></i>
                                 <?= $this->e($build->getProject()->getTitle()); ?>
@@ -35,7 +35,7 @@ use PHPCensor\Model\Environment;
 
                     <tr>
                         <th><?= Lang::get('branch'); ?></th>
-                        <td style="text-align: right">
+                        <td class="ap-num">
                             <?php if (\in_array($build->getSource(), Build::$pullRequestSources, true)): ?>
                                 <a href="<?= $this->e($build->getRemoteBranchLink()); ?>">
                                     <i class="fa fa-code-fork"></i>
@@ -56,7 +56,7 @@ use PHPCensor\Model\Environment;
 
                     <tr>
                         <th><?= Lang::get('environment'); ?></th>
-                        <td style="text-align: right">
+                        <td class="ap-num">
                             <?php
                                 if ($environment) {
                                     $environmentName = $environment->getName();
@@ -69,7 +69,7 @@ use PHPCensor\Model\Environment;
 
                     <tr>
                         <th><?= Lang::get('merged_branches'); ?></th>
-                        <td style="text-align: right">
+                        <td class="ap-num">
                             <a href="<?= $this->e($build->getBranchLink()); ?>">
                                 <i class="fa fa-code-fork"></i> <?= $this->e($build->getBranch()); ?>
                             </a>
@@ -102,13 +102,13 @@ use PHPCensor\Model\Environment;
                 <table class="table">
                     <tr>
                         <th><?= Lang::get('build_source'); ?></th>
-                        <td style="text-align: right">
+                        <td class="ap-num">
                             <?= $build->getSourceHumanize(); ?>
                         </td>
                     </tr>
                     <tr>
                         <th><?= Lang::get('commit'); ?></th>
-                        <td style="text-align: right">
+                        <td class="ap-num">
                             <a href="<?= $this->e($build->getCommitLink()); ?>">
                                 <?= $this->e(substr((string) $build->getCommitId(), 0, 7)); ?>
                             </a>
@@ -117,14 +117,14 @@ use PHPCensor\Model\Environment;
 
                     <tr>
                         <th><?= Lang::get('committer'); ?></th>
-                        <td style="text-align: right">
+                        <td class="ap-num">
                             <?= $this->e($build->getCommitterEmail()); ?>
                         </td>
                     </tr>
 
                     <tr>
                         <th><?= Lang::get('commit_message'); ?></th>
-                        <td style="text-align: right">
+                        <td class="ap-num">
                             <?= $this->e($build->getCommitMessage()); ?>
                         </td>
                     </tr>
@@ -145,28 +145,28 @@ use PHPCensor\Model\Environment;
                 <table class="table">
                     <tr>
                         <th><?= Lang::get('created'); ?></th>
-                        <td style="text-align: right" class="build-created datetime">
+                        <td class="ap-num build-created datetime">
                             <?= ($build->getCreateDate() ? $build->getCreateDate()->format('Y-m-d H:i:s') : ''); ?>
                         </td>
                     </tr>
 
                     <tr>
                         <th><?= Lang::get('started'); ?></th>
-                        <td style="text-align: right" class="build-started datetime">
+                        <td class="ap-num build-started datetime">
                             <?= ($build->getStartDate() ? $build->getStartDate()->format('Y-m-d H:i:s') : ''); ?>
                         </td>
                     </tr>
 
                     <tr>
                         <th><?= Lang::get('finished'); ?></th>
-                        <td style="text-align: right" class="build-finished datetime">
+                        <td class="ap-num build-finished datetime">
                             <?= ($build->getFinishDate() ? $build->getFinishDate()->format('Y-m-d H:i:s') : ''); ?>
                         </td>
                     </tr>
 
                     <tr>
                         <th><?= Lang::get('duration'); ?></th>
-                        <td style="text-align: right" class="build-duration duration">
+                        <td class="ap-num build-duration duration">
                             <?= $build->getDuration(); ?> <?= Lang::get('seconds'); ?>
                         </td>
                     </tr>
@@ -199,7 +199,7 @@ use PHPCensor\Model\Environment;
 
     <div class="tab-content">
         <div class="tab-pane active" id="log">
-            <pre style="overflow-y: visible; white-space: pre-wrap"><?= $data['log']; ?></pre>
+            <pre class="ap-log"><?= $data['log']; ?></pre>
         </div>
 
         <div class="tab-pane" id="errors">

@@ -89,7 +89,7 @@ use PHPCensor\Store\EnvironmentStore;
                     <?php if ($environment): ?>
                         &mdash;
                         <i class="fa fa-gear"></i>
-                        <span style="color: #999"><?= $this->e($environment); ?></span>
+                        <span class="ap-muted"><?= $this->e($environment); ?></span>
                     <?php endif; ?>
                 </h3>
 
@@ -132,7 +132,7 @@ use PHPCensor\Store\EnvironmentStore;
                     ?>
                     </p>
                     <?php if (!\in_array($build->getStatus(), [Build::STATUS_PENDING, Build::STATUS_RUNNING], true)): ?>
-                        <p style="color: #999">
+                        <p class="ap-muted">
                             <?= Lang::get('total_errors'); ?>:
                             <?php if (!\in_array($build->getStatus(), [Build::STATUS_PENDING, Build::STATUS_RUNNING], true)): ?>
                                 <?php $trend = $build->getErrorsTrend(); ?>
