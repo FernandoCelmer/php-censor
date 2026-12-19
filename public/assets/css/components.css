@@ -17,13 +17,13 @@
     color: var(--text-primary);
 }
 
-.ap-ui .content a:not(.btn):not(.small-box-footer):not(.pagination a):not(.dropdown-menu a):not(.nav a) {
+.ap-ui .content a:not(.btn):not(.small-box-footer):not(.pagination a):not(.dropdown-menu a):not(.nav a):not(.ap-plain-links a) {
     text-decoration: underline;
     text-decoration-color: var(--border-hover);
     text-underline-offset: 3px;
 }
 
-.ap-ui .content a:not(.btn):not(.small-box-footer):not(.pagination a):not(.dropdown-menu a):not(.nav a):hover {
+.ap-ui .content a:not(.btn):not(.small-box-footer):not(.pagination a):not(.dropdown-menu a):not(.nav a):not(.ap-plain-links a):hover {
     text-decoration-color: var(--text-primary);
 }
 
@@ -167,10 +167,7 @@
     box-shadow: none;
 }
 
-.ap-ui .btn:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 1px var(--text-primary);
-}
+
 
 .ap-ui .btn.disabled,
 .ap-ui .btn[disabled] {
@@ -238,7 +235,39 @@
 .ap-ui .btn-warning {
     border-color: var(--border);
     background: transparent;
-    color: var(--status-warn);
+    color: var(--text-primary);
+}
+
+.ap-ui .btn-ghost {
+    border-color: transparent;
+    background: transparent;
+    color: var(--text-secondary);
+}
+
+.ap-ui .btn-ghost:hover,
+.ap-ui .btn-ghost:focus {
+    border-color: transparent;
+    background: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+.ap-ui .btn-danger-outline {
+    border-color: color-mix(in srgb, var(--action-danger) 45%, var(--border));
+    background: transparent;
+    color: var(--status-bad);
+}
+
+.ap-ui .btn-danger-outline:hover,
+.ap-ui .btn-danger-outline:focus {
+    border-color: var(--action-danger);
+    background: color-mix(in srgb, var(--action-danger) 12%, transparent);
+    color: var(--status-bad);
+}
+
+.ap-ui .btn:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+    box-shadow: none;
 }
 
 .ap-ui .btn-box-tool {
@@ -882,4 +911,264 @@
 .ap-ui .ap-toolbar > .pull-right {
     float: none;
     margin-left: auto;
+}
+
+.ap-ui .ap-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    line-height: 1.35;
+    white-space: nowrap;
+    color: var(--text-secondary);
+}
+
+.ap-ui .ap-badge-success {
+    border-color: color-mix(in srgb, var(--status-ok) 30%, transparent);
+    background: color-mix(in srgb, var(--status-ok) 10%, transparent);
+    color: var(--status-ok);
+}
+
+.ap-ui .ap-badge-warning {
+    border-color: color-mix(in srgb, var(--status-warn) 30%, transparent);
+    background: color-mix(in srgb, var(--status-warn) 10%, transparent);
+    color: var(--status-warn);
+}
+
+.ap-ui .ap-badge-danger {
+    border-color: color-mix(in srgb, var(--status-bad) 30%, transparent);
+    background: color-mix(in srgb, var(--status-bad) 10%, transparent);
+    color: var(--status-bad);
+}
+
+.ap-ui .ap-badge-info {
+    border-color: color-mix(in srgb, var(--status-run) 30%, transparent);
+    background: color-mix(in srgb, var(--status-run) 10%, transparent);
+    color: var(--status-run);
+}
+
+.ap-ui .ap-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-8) var(--space-4);
+    text-align: center;
+}
+
+.ap-ui .ap-empty > .fa {
+    font-size: 20px;
+    color: var(--text-secondary);
+}
+
+.ap-ui .ap-empty-title {
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.ap-ui .ap-empty-text {
+    max-width: 420px;
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.ap-ui .ap-empty-action {
+    margin-top: var(--space-4);
+}
+
+.ap-ui .ap-dashboard {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-6);
+    align-items: start;
+}
+
+.ap-ui .ap-dashboard-side {
+    min-width: 0;
+}
+
+.ap-ui .ap-dashboard .box {
+    margin-bottom: var(--space-4);
+}
+
+.ap-ui .ap-project-grid {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.ap-ui .ap-project-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--background);
+    transition: border-color 150ms;
+}
+
+.ap-ui .ap-project-card:hover {
+    border-color: var(--border-hover);
+}
+
+.ap-ui .ap-project-card-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+}
+
+.ap-ui .ap-project-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-md);
+    background: var(--surface-selected);
+    color: var(--text-secondary);
+}
+
+.ap-ui .ap-project-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ap-ui .ap-project-title a {
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.ap-ui .ap-project-title a:hover {
+    text-decoration: underline;
+}
+
+.ap-ui .ap-project-message {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.ap-ui .ap-project-card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-3);
+}
+
+.ap-ui .ap-chips {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+}
+
+.ap-ui .ap-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 11px;
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.ap-ui .ap-chip-success {
+    border-color: color-mix(in srgb, var(--status-ok) 35%, transparent);
+    background: color-mix(in srgb, var(--status-ok) 10%, transparent);
+    color: var(--status-ok);
+}
+
+.ap-ui .ap-chip-danger {
+    border-color: color-mix(in srgb, var(--status-bad) 35%, transparent);
+    background: color-mix(in srgb, var(--status-bad) 10%, transparent);
+    color: var(--status-bad);
+}
+
+.ap-ui .ap-chip-warning {
+    border-color: color-mix(in srgb, var(--status-warn) 35%, transparent);
+    background: color-mix(in srgb, var(--status-warn) 10%, transparent);
+    color: var(--status-warn);
+}
+
+.ap-ui .ap-chip-info {
+    border-color: color-mix(in srgb, var(--status-run) 35%, transparent);
+    background: color-mix(in srgb, var(--status-run) 10%, transparent);
+    color: var(--status-run);
+}
+
+.ap-ui .ap-chip:hover {
+    border-color: var(--border-hover);
+    text-decoration: none;
+}
+
+.ap-ui .ap-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+}
+
+.ap-ui .ap-card-link:hover {
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+@media (max-width: 1023px) {
+    .ap-ui .ap-dashboard {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+}
+
+@media (min-width: 1280px) {
+    .ap-ui .ap-project-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .ap-ui .timeline > li > .timeline-item > .time {
+        float: none;
+        display: block;
+        padding: 6px 10px 0;
+    }
+
+    .ap-ui .timeline::before {
+        left: 14px;
+    }
+
+    .ap-ui .timeline > li > .fa {
+        left: 0;
+    }
+
+    .ap-ui .timeline > li > .timeline-item {
+        margin-left: 44px;
+        margin-right: 0;
+    }
+}
+
+.ap-ui .ap-plain-links a:hover {
+    text-decoration: underline;
 }

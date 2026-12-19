@@ -1,0 +1,86 @@
+<?php
+
+use PHPCensor\Helper\Lang;
+use PHPCensor\Model\Build;
+use PHPCensor\Model\Project;
+
+/**
+ * @var Project    $project
+ * @var Build[]    $projectBuilds
+ * @var Build|null $lastSuccess
+ * @var Build|null $lastFailure
+ * @var int        $buildCount
+ */
+
+$statusMap = [
+    Build::STATUS_PENDING => ['pending', 'info', 'clock-o', 'blink-item'],
+    Build::STATUS_RUNNING => ['running', 'warning', 'cogs', 'blink-item'],
+    Build::STATUS_SUCCESS => ['success', 'success', 'check', ''],
+    Build::STATUS_FAILED  => ['failed', 'danger', 'times', ''],
+];
+
+$recent   = \count($projectBuilds);
+$failures = 0;
+
+foreach ($projectBuilds as $recentBuild) {
+    if (Build::STATUS_FAILED === $recentBuild->getStatus()) {
+        $failures++;
+    }
+}
+
+$message = Lang::get('no_builds_yet');
+
+if ($recent > 0) {
+    if ($failures > 0) {
+        $message = Lang::get('x_of_x_failed', $failures, $recent);
+        $message .= (null !== $lastSuccess && null !== $lastSuccess->getFinishDate())
+            ? Lang::get('last_successful_build', $lastSuccess->getFinishDate()->format('Y-m-d H:i:s'))
+            : Lang::get('never_built_successfully');
+    } else {
+        $message = Lang::get('all_builds_passed', $recent);
+        $message .= (null !== $lastFailure && null !== $lastFailure->getFinishDate())
+            ? Lang::get('last_failed_build', $lastFailure->getFinishDate()->format('Y-m-d H:i:s'))
+            : Lang::get('never_failed_build');
+    }
+}
+
+$latest     = $projectBuilds[0] ?? null;
+$latestInfo = null !== $latest ? ($statusMap[$latest->getStatus()] ?? null) : null;
+$projectUrl = APP_URL . 'project/view/' . $project->getId();
+
+?>
+<article class="ap-project-card ap-plain-links">
+    <header class="ap-project-card-head">
+        <span class="ap-project-icon"><i class="fa fa-<?= $this->e($project->getIcon()); ?>" aria-hidden="true"></i></span>
+        <h4 class="ap-project-title"><a href="<?= $projectUrl; ?>"><?= $this->e($project->getTitle()); ?></a></h4>
+        <?php if (null !== $latestInfo): ?>
+            <span class="ap-badge ap-badge-<?= $latestInfo[1]; ?>"><?= Lang::get($latestInfo[0]); ?></span>
+        <?php else: ?>
+            <span class="ap-badge"><?= Lang::get('no_builds_yet'); ?></span>
+        <?php endif; ?>
+    </header>
+
+    <?php if ($recent > 0): ?>
+        <p class="ap-project-message"><?= $message; ?></p>
+    <?php endif; ?>
+
+    <footer class="ap-project-card-foot">
+        <span class="ap-chips">
+            <?php foreach (\array_slice($projectBuilds, 0, 5) as $chipBuild): ?>
+                <?php $info = $statusMap[$chipBuild->getStatus()]; ?>
+                <a href="<?= APP_URL; ?>build/view/<?= $chipBuild->getId(); ?>" class="ap-chip ap-chip-<?= $info[1]; ?>" title="#<?= $chipBuild->getId(); ?> &middot; <?= Lang::get($info[0]); ?>">
+                    <i class="fa fa-<?= $info[2]; ?> <?= $info[3]; ?>" aria-hidden="true"></i>
+                    <span class="sr-only">#<?= $chipBuild->getId(); ?> <?= Lang::get($info[0]); ?></span>
+                </a>
+            <?php endforeach; ?>
+        </span>
+
+        <a href="<?= $projectUrl; ?>" class="ap-card-link">
+            <?php if ($project->getAllowPublicStatus()): ?>
+                <i class="fa fa-unlock" aria-hidden="true"></i>
+            <?php endif; ?>
+            <?= Lang::get('view_project'); ?> (<?= (int) $buildCount; ?>)
+            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+        </a>
+    </footer>
+</article>
