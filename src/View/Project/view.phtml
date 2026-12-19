@@ -21,118 +21,115 @@ use PHPCensor\Model\User;
     var PAGE                = <?= $this->js((int) $page); ?>;
 </script>
 
-<div class="clearfix ap-toolbar">
-    <a class="btn btn-default" href="<?= APP_URL . 'project/edit/' . $project->getId(); ?>">
-        <?= Lang::get('edit_project'); ?>
-    </a>
-    <form method="POST" action="<?= APP_URL . 'project/clone/' . $project->getId(); ?>" class="ap-inline">
-        <input type="hidden" name="_csrf" value="<?= $this->e($csrfToken ?? ''); ?>">
-        <button type="submit" class="btn btn-default">
-            <?= Lang::get('clone_project'); ?>
+<?php
+$buildUrl   = APP_URL . 'project/build/' . $project->getId();
+$buildQuery = !empty($environment)
+    ? ['type' => 'environment', 'id' => $environment]
+    : (!empty($branch) ? ['type' => 'branch', 'id' => $branch] : []);
+$buildLink = static function (array $extra = []) use ($buildUrl, $buildQuery): string {
+    $query = \array_merge($buildQuery, $extra);
+
+    return $buildUrl . ($query ? '?' . \http_build_query($query) : '');
+};
+?>
+<div class="ap-toolbar">
+    <div class="ap-toolbar-filter btn-group branch-btn">
+        <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <i class="fa fa-code-fork" aria-hidden="true"></i>
+            <?php if (!empty($environment)) {
+                echo $this->e(Lang::get('environment_x', $environment));
+            } elseif (!empty($branch)) {
+                echo $this->e(Lang::get('branch_x', $branch));
+            } else {
+                echo Lang::get('all');
+            } ?>
+            <span class="caret"></span>
         </button>
-    </form>
 
-    <?php if ($user->getIsAdmin()): ?>
-        <a class="btn btn-danger" id="delete-project">
-            <?= Lang::get('delete_project'); ?>
-        </a>
+        <ul class="dropdown-menu" role="menu">
+            <li><a href="<?= APP_URL; ?>project/view/<?= $project->getId(); ?>"><?= Lang::get('all'); ?></a></li>
+            <li class="divider"></li>
 
-        <a class="btn btn-danger" id="delete-old-builds">
-            <?= Lang::get('delete_old_builds'); ?>
-        </a>
-
-        <a class="btn btn-danger" id="delete-all-builds">
-            <?= Lang::get('delete_all_builds'); ?>
-        </a>
-    <?php endif; ?>
-
-    <?php $buildUrl = APP_URL . 'project/build/' . $project->getId(); ?>
-    <div class="pull-right btn-group">
-        <?php if (!$project->getArchived()): ?>
-            <?php if ($user->getIsAdmin()): ?>
-                <?php if (!empty($environment)): ?>
-                    <a class="btn btn-warning" href="<?= $this->e($buildUrl . '?' . \http_build_query(['type' => 'environment', 'id' => $environment, 'debug' => 1])); ?>">
-                        <?= Lang::get('build_now_debug'); ?>
-                    </a>
-                <?php elseif (!empty($branch)): ?>
-                    <a class="btn btn-warning" href="<?= $this->e($buildUrl . '?' . \http_build_query(['type' => 'branch', 'id' => $branch, 'debug' => 1])); ?>">
-                        <?= Lang::get('build_now_debug'); ?>
-                    </a>
-                <?php else: ?>
-                    <a class="btn btn-warning" href="<?= $this->e($buildUrl . '?' . \http_build_query(['debug' => 1])); ?>">
-                        <?= Lang::get('build_now_debug'); ?>
-                    </a>
-                <?php endif; ?>
+            <?php if (!empty($environments)): ?>
+                <?php foreach ($environments as $currentEnvironment) : ?>
+                    <li <?= ($currentEnvironment == $environment) ? 'class="active"' : ''; ?>>
+                        <a href="<?= APP_URL; ?>project/view/<?= $project->getId(); ?>?environment=<?= urlencode($currentEnvironment); ?>">
+                            <i class="fa fa-cog"></i><?= $this->e($currentEnvironment); ?>
+                        </a>
+                    </li>
+                <?php endforeach; ?>
+                <li class="divider"></li>
             <?php endif; ?>
 
-            <?php if (!empty($environment)): ?>
-                <a class="btn btn-success" href="<?= $this->e($buildUrl . '?' . \http_build_query(['type' => 'environment', 'id' => $environment])); ?>">
-                    <?= Lang::get('build_now'); ?>
-                </a>
-            <?php elseif (!empty($branch)): ?>
-                <a class="btn btn-success" href="<?= $this->e($buildUrl . '?' . \http_build_query(['type' => 'branch', 'id' => $branch])); ?>">
-                    <?= Lang::get('build_now'); ?>
-                </a>
-            <?php else: ?>
-                <a class="btn btn-success" href="<?= $this->e($buildUrl); ?>">
-                    <?= Lang::get('build_now'); ?>
+            <?php foreach ($branches as $currentBranch) : ?>
+                <li <?= ($currentBranch == $branch) ? 'class="active"' : ''; ?>>
+                    <a href="<?= APP_URL; ?>project/view/<?= $project->getId(); ?>?branch=<?= urlencode($currentBranch); ?>">
+                        <i class="fa fa-code-fork"></i><?= $this->e($currentBranch); ?>
+                    </a>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+
+    <div class="ap-toolbar-actions">
+        <?php if (!$project->getArchived()): ?>
+            <a class="btn btn-success" id="build-now" href="<?= $this->e($buildLink()); ?>">
+                <i class="fa fa-play" aria-hidden="true"></i>
+                <?= Lang::get('build_now'); ?>
+            </a>
+
+            <?php if ($user->getIsAdmin()): ?>
+                <a class="btn btn-default" href="<?= $this->e($buildLink(['debug' => 1])); ?>">
+                    <?= Lang::get('build_now_debug'); ?>
                 </a>
             <?php endif; ?>
         <?php endif; ?>
 
-        <div class="btn-group branch-btn pull-right">
-            <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown">
-                <?php if (!empty($environment)) {
-                    echo $this->e(Lang::get('environment_x', $environment));
-                } elseif (!empty($branch)) {
-                    echo $this->e(Lang::get('branch_x', $branch));
-                } else {
-                    echo Lang::get('all');
-                } ?>&nbsp;&nbsp;<span class="caret"></span>
+        <a class="btn btn-default" href="<?= APP_URL . 'project/edit/' . $project->getId(); ?>">
+            <?= Lang::get('edit_project'); ?>
+        </a>
+
+        <div class="btn-group">
+            <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="fa fa-ellipsis-h" aria-hidden="true"></i>
+                <?= Lang::get('more_actions'); ?>
             </button>
 
-            <ul class="dropdown-menu" role="menu">
-                <li><a href="<?= APP_URL; ?>project/view/<?= $project->getId(); ?>"><?= Lang::get('all'); ?></a></li>
-                <li class="divider"></li>
+            <ul class="dropdown-menu dropdown-menu-right" role="menu">
+                <li>
+                    <form method="POST" action="<?= APP_URL . 'project/clone/' . $project->getId(); ?>" class="ap-inline">
+                        <input type="hidden" name="_csrf" value="<?= $this->e($csrfToken ?? ''); ?>">
+                        <button type="submit" class="btn btn-default"><?= Lang::get('clone_project'); ?></button>
+                    </form>
+                </li>
 
-                <?php if (!empty($environments)): ?>
-                    <?php foreach ($environments as $currentEnvironment) : ?>
-                        <li <?= ($currentEnvironment == $environment) ? 'class="active"' : ''; ?>>
-                            <a href="<?= APP_URL; ?>project/view/<?= $project->getId(); ?>?environment=<?= urlencode($currentEnvironment); ?>">
-                                <i class="fa fa-cog"></i><?= $this->e($currentEnvironment); ?>
-                            </a>
-                        </li>
-                    <?php endforeach; ?>
+                <?php if ($user->getIsAdmin()): ?>
                     <li class="divider"></li>
+                    <li><a href="#" id="delete-old-builds"><?= Lang::get('delete_old_builds'); ?></a></li>
+                    <li><a href="#" id="delete-all-builds"><?= Lang::get('delete_all_builds'); ?></a></li>
+                    <li class="divider"></li>
+                    <li class="ap-menu-danger"><a href="#" id="delete-project"><?= Lang::get('delete_project'); ?></a></li>
                 <?php endif; ?>
-
-                <?php foreach ($branches as $currentBranch) : ?>
-                    <li <?= ($currentBranch == $branch) ? 'class="active"' : ''; ?>>
-                        <a href="<?= APP_URL; ?>project/view/<?= $project->getId(); ?>?branch=<?= urlencode($currentBranch); ?>">
-                            <i class="fa fa-code-fork"></i><?= $this->e($currentBranch); ?>
-                        </a>
-                    </li>
-                <?php endforeach; ?>
             </ul>
         </div>
     </div>
 </div>
 
-
-<div class="row">
-    <div class="col-lg-9 col-md-8 col-sm-8">
-        <div class="box">
+<div class="ap-project-layout">
+    <div class="ap-project-main">
+        <div class="box ap-builds">
             <div class="box-header">
                 <h3 class="box-title"><?= Lang::get('builds'); ?> (<?= $total; ?>)</h3>
             </div>
-            <table class="table table-hover">
+            <div class="ap-table-scroll">
+            <table class="table table-hover ap-table-stack">
                 <thead>
                 <tr>
                     <th><?= Lang::get('id'); ?></th>
                     <th><?= Lang::get('status'); ?></th>
                     <th><?= Lang::get('date'); ?></th>
                     <th><?= Lang::get('build_source'); ?></th>
-                    <th class="hidden-md hidden-sm hidden-xs"><?= Lang::get('commit'); ?></th>
+                    <th><?= Lang::get('commit'); ?></th>
                     <th><?= Lang::get('branch'); ?></th>
                     <th><?= Lang::get('environment'); ?></th>
                     <th><?= Lang::get('duration'); ?></th>
@@ -146,23 +143,27 @@ use PHPCensor\Model\User;
                     <?= $builds; ?>
                 </tbody>
             </table>
+            </div>
+            <?php if (!$project->getArchived()): ?>
+                <div class="ap-empty-action ap-builds-cta">
+                    <a class="btn btn-success" href="<?= $this->e($buildLink()); ?>">
+                        <i class="fa fa-play" aria-hidden="true"></i>
+                        <?= Lang::get('build_now'); ?>
+                    </a>
+                </div>
+            <?php endif; ?>
         </div>
         <div id="paginator">
             <?= $paginator; ?>
         </div>
     </div>
 
-    <div class="col-lg-3 col-md-4 col-sm-4">
+    <div class="ap-project-side">
 
         <?php if ($project->getAllowPublicStatus()): ?>
             <div class="box">
                 <div class="box-header">
                     <h4 class="box-title"><?= Lang::get('public_status_title'); ?></h4>
-                    <div class="box-tools pull-right">
-                        <button type="button" class="btn btn-box-tool" data-widget="collapse" data-toggle="tooltip" title="Collapse">
-                            <i class="fa fa-minus"></i>
-                        </button>
-                    </div>
                 </div>
 
                 <div class="box-body">
@@ -191,11 +192,6 @@ use PHPCensor\Model\User;
             <div class="box">
                 <div class="box-header">
                     <h4 class="box-title"><?= Lang::get('webhooks'); ?></h4>
-                    <div class="box-tools pull-right">
-                        <button type="button" class="btn btn-box-tool" data-widget="collapse" data-toggle="tooltip" title="Collapse">
-                            <i class="fa fa-minus"></i>
-                        </button>
-                    </div>
                 </div>
 
                 <div class="box-body">
@@ -229,11 +225,6 @@ use PHPCensor\Model\User;
             <div class="box">
                 <div class="box-header">
                     <h3 class="box-title"><?= Lang::get('public_key'); ?></h3>
-                    <div class="box-tools pull-right">
-                        <button type="button" class="btn btn-box-tool" data-widget="collapse" data-toggle="tooltip" title="Collapse">
-                            <i class="fa fa-minus"></i>
-                        </button>
-                    </div>
                 </div>
                 <div class="box-body">
                     <p id="project-ssh-public-key" class="ap-break"><?= $this->e($project->getSshPublicKey()); ?></p>

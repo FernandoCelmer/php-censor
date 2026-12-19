@@ -1172,3 +1172,270 @@
 .ap-ui .ap-plain-links a:hover {
     text-decoration: underline;
 }
+
+.ap-ui .ap-table-stack > tbody > tr > td {
+    height: auto;
+}
+
+@media (min-width: 768px) {
+    .ap-ui .ap-table-stack > thead > tr > th,
+    .ap-ui .ap-table-stack > tbody > tr > td {
+        padding-right: var(--space-2);
+        padding-left: var(--space-2);
+    }
+
+    .ap-ui .ap-table-stack > thead > tr > th:last-child,
+    .ap-ui .ap-table-stack > tbody > tr > td:last-child {
+        padding-right: var(--space-4);
+    }
+}
+
+.ap-ui .ap-table-stack > tbody > tr > td:nth-child(3),
+.ap-ui .ap-table-stack > tbody > tr > td:nth-child(8),
+.ap-ui .ap-table-stack > tbody > tr > td:nth-child(9),
+.ap-ui .ap-table-stack > tbody > tr > td:nth-child(10),
+.ap-ui .ap-table-stack > tbody > tr > td:nth-child(11) {
+    white-space: nowrap;
+}
+
+.ap-ui .ap-toolbar-actions {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.ap-ui .ap-toolbar-filter .dropdown-toggle {
+    max-width: 100%;
+}
+
+.ap-ui .dropdown-menu > li > form {
+    margin: 0;
+}
+
+.ap-ui .dropdown-menu .btn {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 8px 12px;
+    border: 0;
+    font-weight: 400;
+    border-radius: var(--radius-md);
+    background: transparent;
+    font-size: var(--text-sm);
+    text-align: left;
+    color: var(--text-secondary);
+}
+
+.ap-ui .dropdown-menu .btn:hover,
+.ap-ui .dropdown-menu .btn:focus {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+.ap-ui .dropdown-menu .ap-menu-danger > a {
+    color: var(--status-bad);
+}
+
+.ap-ui .dropdown-menu .ap-menu-danger > a:hover,
+.ap-ui .dropdown-menu .ap-menu-danger > a:focus {
+    background: color-mix(in srgb, var(--action-danger) 12%, transparent);
+    color: var(--status-bad);
+}
+
+.ap-ui .ap-project-layout {
+    display: grid;
+    gap: var(--space-6);
+}
+
+.ap-ui .ap-project-main,
+.ap-ui .ap-project-side {
+    min-width: 0;
+}
+
+.ap-ui .ap-project-side {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-4);
+    align-items: start;
+}
+
+.ap-ui .ap-project-side .box {
+    margin-bottom: 0;
+}
+
+.ap-ui .ap-table-scroll {
+    overflow-x: auto;
+}
+
+.ap-ui .ap-table-scroll .table {
+    margin-bottom: 0;
+}
+
+.ap-ui .ap-row-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.ap-ui .ap-builds-cta {
+    display: none;
+    padding-bottom: var(--space-6);
+    text-align: center;
+}
+
+.ap-ui .ap-builds:has(.ap-empty-row) .ap-builds-cta {
+    display: block;
+}
+
+.ap-ui .ap-builds:has(.ap-empty-row) .table > thead {
+    display: none;
+}
+
+.ap-ui .ap-empty-row,
+.ap-ui .ap-empty-row:hover > td {
+    background: transparent;
+}
+
+.ap-ui #paginator {
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+}
+
+@media (max-width: 767px) {
+    .ap-ui .ap-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .ap-ui .ap-toolbar-filter,
+    .ap-ui .ap-toolbar-filter .dropdown-toggle {
+        width: 100%;
+    }
+
+    .ap-ui .ap-toolbar-filter .dropdown-toggle {
+        justify-content: flex-start;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .ap-ui .ap-toolbar-filter .dropdown-menu {
+        width: 100%;
+    }
+
+    .ap-ui .ap-toolbar-actions {
+        margin-left: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ap-ui .ap-toolbar-actions > .btn,
+    .ap-ui .ap-toolbar-actions > .btn-group,
+    .ap-ui .ap-toolbar-actions > .btn-group > .btn {
+        width: 100%;
+    }
+
+    .ap-ui .ap-toolbar-actions > .btn-group {
+        grid-column: 1 / -1;
+    }
+
+    .ap-ui .ap-toolbar-actions > #build-now {
+        grid-column: 1 / -1;
+        height: 44px;
+    }
+
+    .ap-ui .ap-table-stack,
+    .ap-ui .ap-table-stack > tbody {
+        display: block;
+    }
+
+    .ap-ui .ap-table-stack > thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    .ap-ui .ap-table-stack > tbody > tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: var(--space-2) var(--space-3);
+        padding: var(--space-3) var(--space-4);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .ap-ui .ap-table-stack > tbody > tr:last-child {
+        border-bottom: 0;
+    }
+
+    .ap-ui .ap-table-stack > tbody > tr > td {
+        display: flex;
+        grid-column: 1 / -1;
+        align-items: baseline;
+        justify-content: flex-end;
+        gap: var(--space-3);
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        text-align: right;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .ap-ui .ap-table-stack > tbody > tr > td:first-child,
+    .ap-ui .ap-table-stack > tbody > tr > td:last-child {
+        padding: 0;
+    }
+
+    .ap-ui .ap-table-stack > tbody > tr > td::before {
+        margin-right: auto;
+        flex-shrink: 0;
+        content: attr(data-label);
+        font-size: var(--text-xs);
+        color: var(--text-muted);
+        text-align: left;
+    }
+
+    .ap-ui .ap-table-stack > tbody > tr > td:nth-child(1),
+    .ap-ui .ap-table-stack > tbody > tr > td:nth-child(2) {
+        grid-column: auto;
+        font-weight: 600;
+    }
+
+    .ap-ui .ap-table-stack > tbody > tr > td:nth-child(1)::before,
+    .ap-ui .ap-table-stack > tbody > tr > td:nth-child(2)::before,
+    .ap-ui .ap-table-stack > tbody > tr > td.ap-cell-actions::before {
+        display: none;
+    }
+
+    .ap-ui .ap-table-stack > tbody > tr > td:nth-child(2) {
+        grid-row: 1;
+        grid-column: 2;
+    }
+
+    .ap-ui .ap-table-stack > tbody > tr > td.ap-cell-actions {
+        justify-content: flex-end;
+        padding-top: var(--space-1);
+    }
+
+    .ap-ui .ap-table-stack > tbody > tr.ap-empty-row {
+        display: block;
+        padding: 0;
+    }
+
+    .ap-ui .ap-table-stack > tbody > tr.ap-empty-row > td {
+        display: block;
+        text-align: center;
+    }
+
+    .ap-ui .ap-table-stack > tbody > tr.ap-empty-row > td::before {
+        display: none;
+    }
+}
+
+.ap-ui .dropdown-menu .ap-inline {
+    display: block;
+}
