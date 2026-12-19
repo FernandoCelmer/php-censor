@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake token fixtures used by the masking tests"
+paths = ['''^tests/src/Logging/SecretMaskingTest\.php$''']
