@@ -10,7 +10,7 @@ use PHPCensor\Model\User;
  */
 
 ?>
-<div class="clearfix"  style="margin-bottom: 20px;">
+<div class="clearfix ap-toolbar">
     <div class="pull-right btn-group">
         <?php if ($currentUser->getIsAdmin()): ?>
         <a class="btn btn-success" href="<?= APP_URL; ?>user/add"><?= Lang::get('add_user'); ?></a>
