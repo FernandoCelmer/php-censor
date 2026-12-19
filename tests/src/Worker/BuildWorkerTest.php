@@ -10,6 +10,8 @@ use Pheanstalk\Contract\PheanstalkPublisherInterface;
 use Pheanstalk\Contract\PheanstalkSubscriberInterface;
 use Pheanstalk\Values\Job;
 use Pheanstalk\Values\JobId;
+use PHPCensor\Store\BuildStore;
+use PHPCensor\Worker\BuildLimits;
 use PHPCensor\Worker\BuildWorker;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
@@ -69,5 +71,48 @@ class BuildWorkerTest extends TestCase
         $pheanstalk->method('peekReady')->willThrowException(new Exception('Connection refused'));
 
         $this->assertTrue($this->canForceRewindLoop($pheanstalk));
+    }
+
+    private function hasReachedConcurrencyLimit(int $max, int $running): bool
+    {
+        $reflection = new ReflectionClass(BuildWorker::class);
+        $worker = $reflection->newInstanceWithoutConstructor();
+
+        (function (int $max): void {
+            $this->limits = new BuildLimits(maxConcurrentBuilds: $max);
+        })->call($worker, $max);
+
+        $buildStore = $this->createStub(BuildStore::class);
+        $buildStore->method('getByStatus')->willReturn(['items' => [], 'count' => $running]);
+
+        return $reflection->getMethod('hasReachedConcurrencyLimit')->invoke($worker, $buildStore);
+    }
+
+    public function testConcurrencyLimitIsOffByDefault(): void
+    {
+        $this->assertFalse($this->hasReachedConcurrencyLimit(0, 50));
+    }
+
+    public function testConcurrencyLimitHoldsBuildsAtTheLimit(): void
+    {
+        $this->assertFalse($this->hasReachedConcurrencyLimit(2, 1));
+        $this->assertTrue($this->hasReachedConcurrencyLimit(2, 2));
+    }
+
+    public function testReleaseJobDelaysTheBuild(): void
+    {
+        $reflection = new ReflectionClass(BuildWorker::class);
+        $worker = $reflection->newInstanceWithoutConstructor();
+        $job = new Job(new JobId(7), '{}');
+
+        $pheanstalk = $this->createMock(PheanstalkMockInterface::class);
+        $pheanstalk->expects($this->once())->method('release')->with($job, PheanstalkPublisherInterface::DEFAULT_PRIORITY, BuildWorker::CONCURRENCY_RETRY_DELAY);
+
+        (function ($pheanstalk): void {
+            $this->pheanstalk = $pheanstalk;
+            $this->logger = new NullLogger();
+        })->call($worker, $pheanstalk);
+
+        $reflection->getMethod('releaseJob')->invoke($worker, $job);
     }
 }

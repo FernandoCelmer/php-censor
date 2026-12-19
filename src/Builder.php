@@ -19,6 +19,7 @@ use PHPCensor\Store\BuildErrorWriter;
 use PHPCensor\Store\BuildStore;
 use PHPCensor\Store\EnvironmentStore;
 use PHPCensor\Store\SecretStore;
+use PHPCensor\Worker\BuildLimits;
 use Psr\Log\LoggerInterface;
 use Psr\Log\LogLevel;
 use Throwable;
@@ -31,6 +32,7 @@ use function json_decode;
 use function rtrim;
 use function sprintf;
 use function str_replace;
+use function time;
 use function trim;
 
 /**
@@ -168,6 +170,7 @@ class Builder
         $this->build->setStatusRunning();
         $this->build->setStartDate(new DateTime());
         $this->store->save($this->build);
+        $this->applyMaxDuration();
         $this->build->sendStatusPostback();
 
         $success = true;
@@ -265,6 +268,15 @@ class Builder
         $this->buildLogger->flush();
 
         $this->store->save($this->build);
+    }
+
+    protected function applyMaxDuration(): void
+    {
+        $maxDuration = BuildLimits::fromConfiguration($this->configuration)->maxDuration;
+
+        if ($maxDuration > 0 && $this->commandExecutor instanceof CommandExecutor) {
+            $this->commandExecutor->setDeadline(time() + $maxDuration, $maxDuration);
+        }
     }
 
     protected function setErrorTrend(): void

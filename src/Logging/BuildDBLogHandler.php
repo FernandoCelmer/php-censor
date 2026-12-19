@@ -14,8 +14,10 @@ use PHPCensor\Store\BuildStore;
 use PHPCensor\Store\SecretStore;
 
 use function array_keys;
+use function mb_strcut;
 use function sprintf;
 use function str_replace;
+use function strlen;
 use function time;
 use function trim;
 
@@ -26,6 +28,8 @@ use function trim;
  */
 class BuildDBLogHandler extends AbstractProcessingHandler
 {
+    public const string TRUNCATED_MARKER = '[LOG TRUNCATED: the build log reached the limit of %d bytes, further output is discarded]';
+
     protected string $logValue;
 
     /**
@@ -40,12 +44,15 @@ class BuildDBLogHandler extends AbstractProcessingHandler
 
     protected bool $dirty = false;
 
+    protected bool $truncated = false;
+
     public function __construct(
         private readonly SecretStore $secretStore,
         protected BuildStore $buildStore,
         protected Build $build,
         int|string|Level $level = Level::Info,
         bool $bubble = true,
+        private readonly int $maxLogSize = 0,
     ) {
         parent::__construct($level, $bubble);
 
@@ -123,12 +130,24 @@ class BuildDBLogHandler extends AbstractProcessingHandler
     #[Override]
     protected function write(LogRecord $record): void
     {
+        if ($this->truncated) {
+            return;
+        }
+
         $this->logValue .= $this->sanitize(
             $this->sanitizeSecrets(
                 $record->message
             )
         ) . \PHP_EOL;
         $this->dirty = true;
+
+        if ($this->maxLogSize > 0 && strlen($this->logValue) > $this->maxLogSize) {
+            $this->logValue = mb_strcut($this->logValue, 0, $this->maxLogSize) . \PHP_EOL . sprintf(self::TRUNCATED_MARKER, $this->maxLogSize) . \PHP_EOL;
+            $this->truncated = true;
+            $this->flushData();
+
+            return;
+        }
 
         if (
             $record->level->value >= Level::Error->value

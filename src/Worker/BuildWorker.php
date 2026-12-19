@@ -40,6 +40,7 @@ class BuildWorker
 {
     final public const string JOB_TYPE_BUILD = 'php-censor.build';
     final public const string JOB_TYPE_STOP_FLAG = 'php-censor.stop-flag';
+    final public const int CONCURRENCY_RETRY_DELAY = 10;
 
     /**
      * If this variable changes to false, the worker will stop after the current build.
@@ -54,6 +55,8 @@ class BuildWorker
     private bool $subscribed = false;
 
     private int $lastPeriodical = 0;
+
+    private readonly BuildLimits $limits;
 
     public function __construct(
         private readonly ConfigurationInterface $configuration,
@@ -74,6 +77,7 @@ class BuildWorker
         private readonly bool $canPeriodicalWork,
     ) {
         $this->pheanstalk = Pheanstalk::create($queueHost, $queuePort);
+        $this->limits = BuildLimits::fromConfiguration($configuration);
     }
 
     public function stopWorker(): void
@@ -96,6 +100,7 @@ class BuildWorker
             if ($this->canPeriodicalWork
                 && $this->canRunPeriodicalWork()) {
                 $this->buildService->createPeriodicalBuilds($this->logger);
+                $this->buildService->cancelStuckBuilds($this->limits->stuckAfter, $this->logger);
             }
 
             if ($this->canForceRewindLoop()) {
@@ -160,11 +165,25 @@ class BuildWorker
             /** @var BuildStore $buildStore */
             $buildStore = $this->storeRegistry->get('Build');
 
+            if ($this->hasReachedConcurrencyLimit($buildStore)) {
+                $this->logger->notice(
+                    sprintf(
+                        'Build #%s waits: %d builds are already running (max_concurrent_builds).',
+                        $build->getId(),
+                        $this->limits->maxConcurrentBuilds
+                    )
+                );
+
+                $this->releaseJob($job);
+
+                continue;
+            }
+
             /** @var SecretStore $secretStore */
             $secretStore = $this->storeRegistry->get('Secret');
 
             // Logging relevant to this build should be stored against the build itself.
-            $buildDbLog = new BuildDBLogHandler($secretStore, $buildStore, $build, Level::Debug);
+            $buildDbLog = new BuildDBLogHandler($secretStore, $buildStore, $build, Level::Debug, true, $this->limits->maxLogSize);
             $this->logger->pushHandler($buildDbLog);
 
             $buildLogger = new BuildLogger($this->logger, $build);
@@ -205,6 +224,28 @@ class BuildWorker
             }
 
             $this->deleteJob($job);
+        }
+    }
+
+    protected function hasReachedConcurrencyLimit(BuildStore $buildStore): bool
+    {
+        if ($this->limits->maxConcurrentBuilds <= 0) {
+            return false;
+        }
+
+        $running = $buildStore->getByStatus(Build::STATUS_RUNNING, $this->limits->maxConcurrentBuilds, 'write');
+
+        return $running['count'] >= $this->limits->maxConcurrentBuilds;
+    }
+
+    protected function releaseJob(Job $job): void
+    {
+        try {
+            $this->pheanstalk->release($job, PheanstalkPublisherInterface::DEFAULT_PRIORITY, self::CONCURRENCY_RETRY_DELAY);
+        } catch (Throwable $e) {
+            $this->logger->warning($e->getMessage());
+
+            $this->subscribed = false;
         }
     }
 

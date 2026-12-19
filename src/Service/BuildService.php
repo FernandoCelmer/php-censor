@@ -7,6 +7,7 @@ namespace PHPCensor\Service;
 use DateInterval;
 use DateTime;
 use Exception;
+use FilesystemIterator;
 use Pheanstalk\Contract\PheanstalkPublisherInterface;
 use Pheanstalk\Contract\SocketFactoryInterface;
 use Pheanstalk\Pheanstalk;
@@ -21,6 +22,8 @@ use PHPCensor\Store\ProjectStore;
 use PHPCensor\StoreRegistry;
 use PHPCensor\Worker\BuildWorker;
 use Psr\Log\LoggerInterface;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Yaml\Exception\ParseException;
 use Symfony\Component\Yaml\Yaml;
@@ -32,9 +35,13 @@ use function file_exists;
 use function file_get_contents;
 use function filter_var;
 use function is_array;
+use function is_dir;
 use function is_link;
 use function json_encode;
+use function rmdir;
 use function sprintf;
+use function time;
+use function unlink;
 
 /**
  * The build service handles the creation, duplication and deletion of builds.
@@ -44,6 +51,8 @@ use function sprintf;
  */
 class BuildService
 {
+    public const string STUCK_BUILD_MESSAGE = 'BUILD CANCELLED: the build stayed in running for more than %d seconds with no worker alive.';
+
     public bool $queueError = false;
 
     public function __construct(
@@ -284,6 +293,72 @@ class BuildService
             $build->removeBuildDirectory(true);
             $this->buildStore->delete($build);
         }
+    }
+
+    /**
+     * Fails the builds left in "running" longer than $stuckAfter seconds, where no worker can still be running them.
+     */
+    public function cancelStuckBuilds(int $stuckAfter, ?LoggerInterface $logger = null): int
+    {
+        if ($stuckAfter <= 0) {
+            return 0;
+        }
+
+        $threshold = time() - $stuckAfter;
+        $running = $this->buildStore->getByStatus(Build::STATUS_RUNNING, 1000, 'write');
+        $cancelled = 0;
+
+        /** @var Build $build */
+        foreach ($running['items'] as $build) {
+            $startDate = $build->getStartDate();
+
+            if (null !== $startDate && $startDate->getTimestamp() > $threshold) {
+                continue;
+            }
+
+            $build->setStatusFailed();
+            $build->setFinishDate(new DateTime());
+            $build->setLog((string) $build->getLog() . \PHP_EOL . sprintf(self::STUCK_BUILD_MESSAGE, $stuckAfter) . \PHP_EOL);
+            $this->buildStore->save($build);
+            ++$cancelled;
+
+            $logger?->warning(sprintf('Build #%s was stuck in running and has been cancelled.', $build->getId()));
+        }
+
+        return $cancelled;
+    }
+
+    /**
+     * Removes artifact files older than $retentionDays days from $directory.
+     */
+    public function deleteOldArtifacts(int $retentionDays, string $directory): int
+    {
+        if ($retentionDays <= 0 || !is_dir($directory)) {
+            return 0;
+        }
+
+        $threshold = time() - ($retentionDays * 86400);
+        $removed = 0;
+        $files = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS),
+            RecursiveIteratorIterator::CHILD_FIRST
+        );
+
+        foreach ($files as $file) {
+            if ($file->isLink() || $file->isFile()) {
+                if ($file->getMTime() < $threshold && unlink($file->getPathname())) {
+                    ++$removed;
+                }
+
+                continue;
+            }
+
+            if ($file->isDir()) {
+                @rmdir($file->getPathname());
+            }
+        }
+
+        return $removed;
     }
 
     public function deleteAllByProject(int $projectId): void

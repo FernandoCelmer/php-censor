@@ -6,10 +6,22 @@ namespace Tests\PHPCensor\Helper;
 
 use Exception;
 use Override;
+use PHPCensor\Exception\BuildTimeoutException;
 use PHPCensor\Helper\CommandExecutor;
 use PHPCensor\Logging\BuildLogger;
 use PHPUnit\Framework\TestCase;
 use Prophecy\PhpUnit\ProphecyTrait;
+
+use function exec;
+use function file_get_contents;
+use function sprintf;
+use function str_starts_with;
+use function sys_get_temp_dir;
+use function time;
+use function trim;
+use function uniqid;
+use function unlink;
+use function usleep;
 
 /**
  * @internal
@@ -92,5 +104,61 @@ class CommandExecutorTest extends TestCase
                 "start 123_X08\x08_X00\x00_Xa4\xa4_5432 end"
             )
         );
+    }
+
+    public function testCommandInsideTheDeadlineRunsNormally(): void
+    {
+        $this->testedExecutor->setDeadline(time() + 60, 60);
+
+        $this->assertTrue($this->testedExecutor->executeCommand(['echo "%s"', 'inside']));
+        $this->assertSame('inside', $this->testedExecutor->getLastOutput());
+    }
+
+    public function testDeadlineKillsTheProcessTree(): void
+    {
+        $pidFile = sys_get_temp_dir() . '/deadline-' . uniqid() . '.pid';
+        $this->testedExecutor->setDeadline(time() + 1, 1);
+        $started = time();
+
+        try {
+            $this->testedExecutor->executeCommand(['sh -c "sleep 47 & echo \$! > %s; wait"', $pidFile]);
+            $this->fail('The command should have been stopped.');
+        } catch (BuildTimeoutException $exception) {
+            $this->assertSame('Build exceeded the maximum duration of 1 seconds and was stopped.', $exception->getMessage());
+        }
+
+        $this->assertLessThan(10, time() - $started);
+
+        $pid = (int) file_get_contents($pidFile);
+        unlink($pidFile);
+
+        $this->assertGreaterThan(0, $pid);
+        $this->assertFalse($this->isAlive($pid));
+    }
+
+    private function isAlive(int $pid): bool
+    {
+        for ($attempt = 0; $attempt < 30; ++$attempt) {
+            $status = 0;
+            $output = [];
+            exec(sprintf('ps -o stat= -p %d', $pid), $output, $status);
+
+            if (0 !== $status || [] === $output || str_starts_with(trim($output[0]), 'Z')) {
+                return false;
+            }
+
+            usleep(100000);
+        }
+
+        return true;
+    }
+
+    public function testExpiredDeadlineRefusesNewCommands(): void
+    {
+        $this->testedExecutor->setDeadline(time() - 1, 5);
+
+        $this->expectException(BuildTimeoutException::class);
+
+        $this->testedExecutor->executeCommand(['echo "%s"', 'late']);
     }
 }

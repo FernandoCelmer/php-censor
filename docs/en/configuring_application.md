@@ -69,6 +69,11 @@ php-censor:
     writer_buffer_size:     500   # BuildErrorWriter buffer size (count of inserts in one SQL query)
     allow_public_artifacts: false # This option allow/deny to generate public artifacts (PHPUnit code coverage html report, Pdepend html reports)
     keep_builds:            100   # How much builds is keeping when cleaning old builds.
+    max_duration:           3600  # Maximum build duration in seconds: the worker kills the command process tree and fails the build (0 = no limit)
+    max_concurrent_builds:  0     # Maximum builds running at once across the workers sharing this database; a worker runs one build at a time (0 = no limit)
+    max_log_size:           10485760 # Maximum stored build log in bytes; the log is truncated with a visible marker (0 = no limit)
+    artifacts_retention_days: 30  # Age in days after which "php-censor:remove-old-artifacts" deletes public artifacts (0 = keep forever)
+    stuck_after:            4200  # Seconds after which a build still "running" is failed by "php-censor:cancel-stuck-builds" and the periodical worker (default: max_duration + 600)
   security:
     disable_auth:    false # This option allows/deny you to disable authentication for Action CI PHP
     default_user_id: 1     # Default user when authentication disabled
