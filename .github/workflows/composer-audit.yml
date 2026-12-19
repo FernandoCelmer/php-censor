@@ -1,0 +1,23 @@
+name: Composer Audit
+
+on:
+  pull_request:
+    branches: ["main", "master", "custom"]
+  push:
+    branches: ["main", "master", "custom"]
+  schedule:
+    - cron: "0 7 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+      - name: Audit
+        run: composer audit --locked --abandoned=report
