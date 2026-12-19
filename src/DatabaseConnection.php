@@ -28,7 +28,13 @@ class DatabaseConnection
 
     public function getPdo(): PDO
     {
-        $this->pdoConnection ??= new PDO($this->dsn, $this->username, $this->password, $this->options);
+        if (null === $this->pdoConnection) {
+            $this->pdoConnection = new PDO($this->dsn, $this->username, $this->password, $this->options);
+
+            if (DatabaseManager::SQLITE_TYPE === $this->pdoConnection->getAttribute(PDO::ATTR_DRIVER_NAME)) {
+                $this->pdoConnection->exec('PRAGMA foreign_keys = ON');
+            }
+        }
 
         return $this->pdoConnection;
     }
@@ -46,7 +52,7 @@ class DatabaseConnection
         $pattern = '\1';
         if (DatabaseManager::MYSQL_TYPE === $driver) {
             $pattern = '`\1`';
-        } elseif (DatabaseManager::POSTGRESQL_TYPE === $driver) {
+        } elseif (DatabaseManager::POSTGRESQL_TYPE === $driver || DatabaseManager::SQLITE_TYPE === $driver) {
             $pattern = '"\1"';
         }
 

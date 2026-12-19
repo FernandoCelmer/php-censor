@@ -157,6 +157,10 @@ class Application extends BaseApplication
             throw new InvalidArgumentException('Missing database settings in application config "config.yml" (Section: "php-censor.database")');
         }
 
+        if (DatabaseManager::SQLITE_TYPE === ($databaseSettings['type'] ?? null)) {
+            return new PhinxConfig($this->createSqlitePhinxSettings($databaseSettings));
+        }
+
         $phinxSettings = [
             'paths' => [
                 'migrations' => ROOT_DIR . 'src/Migrations',
@@ -200,6 +204,28 @@ class Application extends BaseApplication
         }
 
         return new PhinxConfig($phinxSettings);
+    }
+
+    private function createSqlitePhinxSettings(array $databaseSettings): array
+    {
+        return [
+            'paths' => [
+                'migrations' => ROOT_DIR . 'src/Migrations',
+            ],
+            'feature_flags' => [
+                'unsigned_primary_keys' => false,
+                'column_null_default' => false,
+            ],
+            'environments' => [
+                'default_migration_table' => 'migrations',
+                'default_environment' => 'php-censor',
+                'php-censor' => [
+                    'adapter' => DatabaseManager::SQLITE_TYPE,
+                    'name' => $databaseSettings['name'],
+                    'suffix' => '',
+                ],
+            ],
+        ];
     }
 
     #[Override]

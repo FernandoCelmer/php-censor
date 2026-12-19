@@ -459,6 +459,7 @@ generiert. Um es zu verwenden, fügen Sie einfach den folgenden Public Key im Ab
     'package_build' => 'Paket-Build',
     'pdepend' => 'PDepend',
     'pgsql' => 'PostgreSQL',
+    'sqlite' => 'SQLite',
     'phan' => 'Phan',
     'phar' => 'Phar',
     'phing' => 'Phing',

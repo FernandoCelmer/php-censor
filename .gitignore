@@ -26,3 +26,5 @@
 
 /tests/runtime
 !/tests/runtime/.gitkeep
+
+/runtime/*.sqlite

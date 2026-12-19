@@ -1,0 +1,107 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\PHPCensor;
+
+use Override;
+use PDO;
+use Phinx\Console\Command\Migrate;
+use PHPCensor\ArrayConfiguration;
+use PHPCensor\Console\Application;
+use PHPCensor\DatabaseManager;
+use PHPCensor\StoreRegistry;
+use PHPUnit\Framework\TestCase;
+use Symfony\Component\Console\Input\ArgvInput;
+use Symfony\Component\Console\Output\ConsoleOutput;
+use Symfony\Component\Console\Output\OutputInterface;
+
+use function file_exists;
+use function restore_error_handler;
+use function restore_exception_handler;
+use function sys_get_temp_dir;
+use function tempnam;
+use function unlink;
+
+/**
+ * @internal
+ */
+class DatabaseSqliteTest extends TestCase
+{
+    private string $databaseFile;
+
+    #[Override]
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->databaseFile = (string) tempnam(sys_get_temp_dir(), 'php-censor-sqlite-');
+    }
+
+    #[Override]
+    protected function tearDown(): void
+    {
+        if (file_exists($this->databaseFile)) {
+            unlink($this->databaseFile);
+        }
+
+        parent::tearDown();
+    }
+
+    private function createConfiguration(): ArrayConfiguration
+    {
+        return new ArrayConfiguration([
+            'php-censor' => [
+                'database' => [
+                    'type' => DatabaseManager::SQLITE_TYPE,
+                    'name' => $this->databaseFile,
+                ],
+            ],
+        ]);
+    }
+
+    public function testGetConnectionUsesSqliteFile(): void
+    {
+        $databaseManager = new DatabaseManager($this->createConfiguration());
+
+        $pdo = $databaseManager->getConnection('write')->getPdo();
+
+        $this->assertSame(DatabaseManager::SQLITE_TYPE, $pdo->getAttribute(PDO::ATTR_DRIVER_NAME));
+
+        $pdo->exec('CREATE TABLE probe (id INTEGER PRIMARY KEY)');
+        $otherPdo = new PDO('sqlite:' . $this->databaseFile);
+
+        $this->assertSame(
+            'probe',
+            $otherPdo->query("SELECT name FROM sqlite_master WHERE name = 'probe'")->fetchColumn()
+        );
+    }
+
+    public function testMigrationsCreateSchemaOnSqliteFile(): void
+    {
+        $configuration = $this->createConfiguration();
+        $databaseManager = new DatabaseManager($configuration);
+        $application = new Application($configuration, $databaseManager, new StoreRegistry($databaseManager));
+
+        restore_error_handler();
+        restore_exception_handler();
+
+        new Migrate()
+            ->setConfig($application->createPhinxConfig())
+            ->setName('php-censor-migrations:migrate')
+            ->run(new ArgvInput([]), new ConsoleOutput(OutputInterface::VERBOSITY_QUIET))
+        ;
+
+        $pdo = $databaseManager->getConnection('write')->getPdo();
+        $tables = $pdo->query("SELECT name FROM sqlite_master WHERE type = 'table'")->fetchAll(PDO::FETCH_COLUMN);
+
+        foreach (['users', 'projects', 'builds', 'build_metas', 'build_errors', 'secrets', 'webhook_requests', 'user_identities'] as $table) {
+            $this->assertContains($table, $tables);
+        }
+
+        $this->assertSame(
+            5,
+            (int) $pdo->query('SELECT COUNT(*) FROM migrations')->fetchColumn()
+        );
+    }
+}

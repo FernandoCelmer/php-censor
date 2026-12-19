@@ -15,6 +15,7 @@ use PHPCensor\Command\Action\CreateAdmin;
 use PHPCensor\Common\Exception\InvalidArgumentException;
 use PHPCensor\Common\Exception\RuntimeException;
 use PHPCensor\Console\Application;
+use PHPCensor\DatabaseManager;
 use PHPCensor\Model\ProjectGroup;
 use PHPCensor\Store\ProjectGroupStore;
 use PHPCensor\Store\UserStore;
@@ -405,8 +406,12 @@ class InstallCommand extends Command
         $helper = $this->getHelperSet()->get('question');
 
         if (!$dbType = $input->getOption('db-type')) {
-            $questionType = new Question('Enter your database type ("mysql" or "pgsql"): ');
+            $questionType = new Question('Enter your database type ("mysql", "pgsql" or "sqlite"): ');
             $dbType = trim(strtolower((string) $helper->ask($input, $output, $questionType)));
+        }
+
+        if (DatabaseManager::SQLITE_TYPE === $dbType) {
+            return $this->getSqliteDatabaseInformation($input, $output);
         }
 
         if (!$dbHost = $input->getOption('db-host')) {
@@ -491,20 +496,47 @@ class InstallCommand extends Command
     }
 
     /**
+     * Load SQLite database file path from CLI option or ask it to user.
+     */
+    private function getSqliteDatabaseInformation(InputInterface $input, OutputInterface $output): array
+    {
+        /** @var QuestionHelper $helper */
+        $helper = $this->getHelperSet()->get('question');
+
+        if (!$dbName = $input->getOption('db-name')) {
+            $defaultPath = RUNTIME_DIR . 'php-censor.sqlite';
+            $questionDb = new Question(
+                'Enter your database file path (default: "' . $defaultPath . '"): ',
+                $defaultPath
+            );
+            $dbName = trim((string) $helper->ask($input, $output, $questionDb));
+        }
+
+        return [
+            'type' => DatabaseManager::SQLITE_TYPE,
+            'name' => $dbName,
+        ];
+    }
+
+    /**
      * Try and connect to DB using the details provided.
      */
     private function verifyDatabaseDetails(array $db, OutputInterface $output): bool
     {
-        $dns = $db['type'] . ':host=' . $db['servers']['write'][0]['host'];
+        if (DatabaseManager::SQLITE_TYPE === $db['type']) {
+            $dns = DatabaseManager::SQLITE_TYPE . ':' . $db['name'];
+        } else {
+            $dns = $db['type'] . ':host=' . $db['servers']['write'][0]['host'];
 
-        if (isset($db['servers']['write'][0]['port'])) {
-            $dns .= ';port=' . (int) $db['servers']['write'][0]['port'];
-        }
+            if (isset($db['servers']['write'][0]['port'])) {
+                $dns .= ';port=' . (int) $db['servers']['write'][0]['port'];
+            }
 
-        $dns .= ';dbname=' . $db['name'];
+            $dns .= ';dbname=' . $db['name'];
 
-        if ('pgsql' === $db['type']) {
-            $dns .= ';sslmode=' . $db['servers']['write'][0]['pgsql-sslmode'];
+            if ('pgsql' === $db['type']) {
+                $dns .= ';sslmode=' . $db['servers']['write'][0]['pgsql-sslmode'];
+            }
         }
 
         $pdoOptions = [
@@ -519,8 +551,8 @@ class InstallCommand extends Command
         try {
             $pdo = new PDO(
                 $dns,
-                $db['username'],
-                $db['password'],
+                $db['username'] ?? null,
+                $db['password'] ?? null,
                 $pdoOptions
             );
 
