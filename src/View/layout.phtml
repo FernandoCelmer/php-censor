@@ -38,34 +38,34 @@ $initials = \strtoupper(\implode('', \array_map(static fn (string $part): string
     <link rel="icon" type="image/svg+xml" href="<?= APP_URL; ?>assets/img/icon.svg">
     <link rel="icon" type="image/png" sizes="64x64" href="<?= APP_URL; ?>assets/img/icon.png">
 
-    <script src="<?= APP_URL; ?>assets/js/theme.js"></script>
+    <script src="<?= $this->e($this->asset('js/theme.js')); ?>"></script>
 
-    <link href="<?= APP_URL; ?>assets/vendor/admin-lte/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
-    <link href="<?= APP_URL; ?>assets/vendor/admin-lte/dist/css/AdminLTE.min.css" rel="stylesheet" type="text/css" />
-    <link href="<?= APP_URL; ?>assets/css/ansi-colors.css" rel="stylesheet" type="text/css" />
-    <link href="<?= APP_URL; ?>assets/css/main.css" rel="stylesheet" type="text/css" />
+    <link href="<?= $this->e($this->asset('vendor/admin-lte/bootstrap/css/bootstrap.min.css')); ?>" rel="stylesheet" type="text/css" />
+    <link href="<?= $this->e($this->asset('vendor/admin-lte/dist/css/AdminLTE.min.css')); ?>" rel="stylesheet" type="text/css" />
+    <link href="<?= $this->e($this->asset('css/ansi-colors.css')); ?>" rel="stylesheet" type="text/css" />
+    <link href="<?= $this->e($this->asset('css/main.css')); ?>" rel="stylesheet" type="text/css" />
 
-    <link href="<?= APP_URL; ?>assets/css/tokens.css" rel="stylesheet" type="text/css" />
-    <link href="<?= APP_URL; ?>assets/css/components.css" rel="stylesheet" type="text/css" />
-    <link href="<?= APP_URL; ?>assets/css/shell.css" rel="stylesheet" type="text/css" />
+    <link href="<?= $this->e($this->asset('css/tokens.css')); ?>" rel="stylesheet" type="text/css" />
+    <link href="<?= $this->e($this->asset('css/components.css')); ?>" rel="stylesheet" type="text/css" />
+    <link href="<?= $this->e($this->asset('css/shell.css')); ?>" rel="stylesheet" type="text/css" />
 
-    <link href="<?= APP_URL; ?>assets/vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
-    <link href="<?= APP_URL; ?>assets/vendor/ionicons/css/ionicons.min.css" rel="stylesheet" type="text/css" />
+    <link href="<?= $this->e($this->asset('vendor/font-awesome/css/font-awesome.min.css')); ?>" rel="stylesheet" type="text/css" />
+    <link href="<?= $this->e($this->asset('vendor/ionicons/css/ionicons.min.css')); ?>" rel="stylesheet" type="text/css" />
 
-    <script src="<?= APP_URL; ?>assets/js/class.js"></script>
+    <script src="<?= $this->e($this->asset('js/class.js')); ?>"></script>
 
-    <script src="<?= APP_URL; ?>assets/vendor/admin-lte/plugins/jQuery/jquery-2.2.3.min.js"></script>
-    <script src="<?= APP_URL; ?>assets/vendor/admin-lte/plugins/jQueryUI/jquery-ui.min.js" type="text/javascript"></script>
-    <script src="<?= APP_URL; ?>assets/vendor/admin-lte/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="<?= $this->e($this->asset('vendor/admin-lte/plugins/jQuery/jquery-2.2.3.min.js')); ?>"></script>
+    <script src="<?= $this->e($this->asset('vendor/admin-lte/plugins/jQueryUI/jquery-ui.min.js')); ?>" type="text/javascript"></script>
+    <script src="<?= $this->e($this->asset('vendor/admin-lte/bootstrap/js/bootstrap.min.js')); ?>" type="text/javascript"></script>
 
-    <link href="<?= APP_URL; ?>assets/vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
-    <script src="<?= APP_URL; ?>assets/vendor/admin-lte/plugins/chartjs/chart.min.js" type="text/javascript"></script>
-    <script src="<?= APP_URL; ?>assets/vendor/admin-lte/dist/js/app.min.js" type="text/javascript"></script>
-    <script src="<?= APP_URL; ?>assets/vendor/sprintf-js/dist/sprintf.min.js"></script>
+    <link href="<?= $this->e($this->asset('vendor/font-awesome/css/font-awesome.min.css')); ?>" rel="stylesheet" type="text/css" />
+    <script src="<?= $this->e($this->asset('vendor/admin-lte/plugins/chartjs/chart.min.js')); ?>" type="text/javascript"></script>
+    <script src="<?= $this->e($this->asset('vendor/admin-lte/dist/js/app.min.js')); ?>" type="text/javascript"></script>
+    <script src="<?= $this->e($this->asset('vendor/sprintf-js/dist/sprintf.min.js')); ?>"></script>
 
-    <script src="<?= APP_URL; ?>assets/js/app.js?v2" type="text/javascript"></script>
-    <script src="<?= APP_URL; ?>assets/js/shell.js" defer></script>
-    <script src="<?= APP_URL; ?>assets/js/forms.js" defer></script>
+    <script src="<?= $this->e($this->asset('js/app.js')); ?>" type="text/javascript"></script>
+    <script src="<?= $this->e($this->asset('js/shell.js')); ?>" defer></script>
+    <script src="<?= $this->e($this->asset('js/forms.js')); ?>" defer></script>
 
     <script>
         var APP_URL = <?= $this->js(APP_URL); ?>;

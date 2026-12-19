@@ -4,9 +4,9 @@ use PHPCensor\Helper\Lang;
 use PHPCensor\Helper\SshKey;
 
 ?>
-<script src="<?= APP_URL; ?>assets/vendor/codemirror/lib/codemirror.js"></script>
-<script src="<?= APP_URL; ?>assets/vendor/codemirror/mode/yaml/yaml.js"></script>
-<link href="<?= APP_URL; ?>assets/vendor/codemirror/lib/codemirror.css" rel="stylesheet" type="text/css" />
+<script src="<?= $this->e($this->asset('vendor/codemirror/lib/codemirror.js')); ?>"></script>
+<script src="<?= $this->e($this->asset('vendor/codemirror/mode/yaml/yaml.js')); ?>"></script>
+<link href="<?= $this->e($this->asset('vendor/codemirror/lib/codemirror.css')); ?>" rel="stylesheet" type="text/css" />
 <script>
     var AP_FORM_SECTIONS = [
         {title: <?= $this->js(Lang::get('form_section_repository')); ?>, fields: ['type', 'reference', 'title', 'default_branch', 'default_branch_only']},
