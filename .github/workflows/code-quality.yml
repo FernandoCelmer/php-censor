@@ -1,0 +1,16 @@
+name: Code Quality
+
+on:
+  pull_request:
+    branches: ["main", "master", "custom"]
+  push:
+    branches: ["main", "master", "custom"]
+  workflow_dispatch:
+
+jobs:
+  code-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actionplatform/ci-github/setup@v1
+      - uses: actionplatform/ci-github/check@v1

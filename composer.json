@@ -96,6 +96,14 @@
         "rector/rector":                       "^2.2",
         "cmgmyr/phploc":                       "^8.0"
     },
+    "scripts": {
+        "lint": "php-cs-fixer fix --config=.php-cs-fixer.dist.php --allow-risky=yes --dry-run --diff --using-cache=no",
+        "analyse": [
+            "psalm --config=psalm.xml.dist --show-info=false --no-cache",
+            "rector --dry-run --clear-cache"
+        ],
+        "test": "phpunit"
+    },
     "extra": {
         "platform": {
             "php": "8.4"
