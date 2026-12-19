@@ -9,7 +9,7 @@ return [
     'default' => 'Default',
 
     // Log in:
-    'log_in_to_app' => 'Log in to PHP Censor',
+    'log_in_to_app' => 'Log in to Action CI PHP',
     'login_error' => 'Incorrect email address or password',
     'forgotten_password_link' => 'Forgotten your password?',
     'login_with' => 'Sign in with %s',
