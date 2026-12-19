@@ -109,17 +109,40 @@ php -S 127.0.0.1:8080 -t public public/index.php
 
 ## Installing via Docker
 
-If you want to install Action CI PHP as a Docker container, you can use
-[php-censor/docker-php-censor](https://github.com/php-censor/docker-php-censor) project.
-
-### Image pinning
-
-The Dockerfiles and the compose files in `docker/` reference every base image by tag and SHA-256 digest, so a build always pulls the same bytes. Dependabot opens a weekly pull request when a newer image exists.
-
-To refresh a digest by hand:
+The `docker/` directory holds Compose files for MySQL and PostgreSQL:
 
 ```bash
-docker buildx imagetools inspect mysql:lts | grep '^Digest:'
+docker compose -f docker/docker-compose.mysql.yml up -d --build
+docker compose -f docker/docker-compose.postgres.yml up -d --build
 ```
 
-Replace the digest after the `@` in the Dockerfile or compose file and run the stack once before merging.
+The UI is served on port `8080`. Only `nginx` publishes a port.
+
+### Networks
+
+Each role has its own network, and a service joins only the networks it needs:
+
+| Network    | Internal | Services               | Purpose                                         |
+|------------|----------|------------------------|-------------------------------------------------|
+| `frontend` | no       | `nginx`, `web`         | HTTP in, FastCGI to `web`, outbound from `web`  |
+| `backend`  | yes      | `db`, `web`, `worker`  | Database access                                 |
+| `queue`    | yes      | `queue`, `web`, `worker` | Beanstalkd access                             |
+| `egress`   | no       | `worker`               | Outbound access so builds can clone and fetch   |
+
+* `db` and `queue` have no published ports and sit only on internal networks, so they cannot reach the outside and
+  `nginx` can neither resolve nor reach them.
+* `nginx` is only on `frontend`; it talks to `web:9000` and nothing else.
+* `egress` exists because an internal network has no route out: the worker needs it to clone repositories and download
+  dependencies. It does not carry any other service.
+
+Smoke check after `up -d`:
+
+```bash
+docker compose -f docker/docker-compose.mysql.yml exec nginx getent hosts db      # no output
+docker compose -f docker/docker-compose.mysql.yml exec nginx getent hosts queue   # no output
+docker compose -f docker/docker-compose.mysql.yml exec web getent hosts db        # resolves
+curl -I http://127.0.0.1:8080/                                                    # login page
+```
+
+To use the original single-image setup, see
+[php-censor/docker-php-censor](https://github.com/php-censor/docker-php-censor).
