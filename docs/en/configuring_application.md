@@ -72,6 +72,18 @@ php-censor:
   security:
     disable_auth:    false # This option allows/deny you to disable authentication for Action CI PHP
     default_user_id: 1     # Default user when authentication disabled
+    trusted_proxies: []    # Reverse proxies allowed to set X-Forwarded-For (see security/login.md)
+    login_throttle:        # Failed login throttling (see security/login.md)
+      enabled:                  true
+      window:                   900
+      max_failures_per_account: 5
+      max_failures_per_ip:      20
+      lock_seconds:             60
+      max_lock_seconds:         900
+    session:               # Session cookie and timeouts (see security/login.md)
+      cookie_secure:    true # Default: true when "url" starts with https://
+      idle_timeout:     7200
+      absolute_timeout: 86400
     auth_providers:        # Authentication providers
       internal:
         type: internal # Default provider (Action CI PHP internal authentication)

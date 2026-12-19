@@ -21,6 +21,10 @@ use PHPCensor\Model\User;
 use PHPCensor\Security\Authentication\Openid\AccessDeniedException;
 use PHPCensor\Security\Authentication\Openid\OpenidException;
 use PHPCensor\Security\Authentication\Service;
+use PHPCensor\Security\ClientIpResolver;
+use PHPCensor\Security\LoginThrottle\LoginThrottle;
+use PHPCensor\Security\SessionPolicy;
+use PHPCensor\Store\LoginAttemptStore;
 use PHPCensor\Store\UserStore;
 use PHPCensor\WebController;
 use Psr\Log\LoggerInterface;
@@ -49,6 +53,14 @@ class SessionController extends WebController
     protected Service $authentication;
 
     protected ?LoggerInterface $logger = null;
+
+    protected ?LoggerInterface $auditLogger = null;
+
+    protected ?LoginThrottle $loginThrottle = null;
+
+    protected ?SessionPolicy $sessionPolicy = null;
+
+    private int $retryAfter = 0;
 
     /**
      * Initialise the controller, set up stores and services.
@@ -135,9 +147,16 @@ class SessionController extends WebController
         $isLoginFailure = false;
 
         if ('POST' === $this->request->getMethod()) {
-            $email = $this->getParam('email');
+            $email = (string) $this->getParam('email', '');
             $password = $this->getParam('password', '');
             $rememberMe = (bool) $this->getParam('remember_me', 0);
+            $clientIp = ClientIpResolver::fromConfiguration($this->configuration)->resolve($this->request);
+            $this->retryAfter = $this->loginThrottle()->retryAfter($email, $clientIp);
+
+            if ($this->retryAfter > 0) {
+                return $this->renderLogin(false, Lang::get('login_throttled'));
+            }
+
             $isLoginFailure = true;
 
             $user = $this->userStore->getByEmailOrName($email);
@@ -164,7 +183,20 @@ class SessionController extends WebController
                 }
             }
 
-            if (!$isLoginFailure) {
+            if ($isLoginFailure) {
+                $this->retryAfter = $this->loginThrottle()->recordFailure($email, $clientIp);
+
+                if ($this->retryAfter > 0) {
+                    $this->auditLogger()->warning(sprintf(
+                        'Login throttled for client %s for %d seconds after repeated failures.',
+                        $clientIp,
+                        $this->retryAfter
+                    ));
+
+                    return $this->renderLogin(false, Lang::get('login_throttled'));
+                }
+            } else {
+                $this->loginThrottle()->recordSuccess($email, $clientIp);
                 $this->logUserIn($user);
 
                 $response = new RedirectResponse($this->getLoginRedirect());
@@ -180,7 +212,7 @@ class SessionController extends WebController
                         time() + 60 * 60 * 24 * 30,
                         '/',
                         null,
-                        false,
+                        $this->sessionPolicy()->cookieSecure,
                         true
                     ));
                 }
@@ -188,6 +220,26 @@ class SessionController extends WebController
                 return $response;
             }
         }
+
+        return $this->renderLogin($isLoginFailure, $loginError, $form);
+    }
+
+    #[Override]
+    public function handleAction(string $action, array $actionParams): Response
+    {
+        $response = parent::handleAction($action, $actionParams);
+
+        if ($this->retryAfter > 0) {
+            $response->setStatusCode(Response::HTTP_TOO_MANY_REQUESTS);
+            $response->headers->set('Retry-After', (string) $this->retryAfter);
+        }
+
+        return $response;
+    }
+
+    private function renderLogin(bool $isLoginFailure, ?string $loginError, ?Form $form = null): string
+    {
+        $form ??= $this->loginForm(['email' => $this->getParam('email', '')]);
 
         $this->view->form = $form->render();
         $this->view->failed = $isLoginFailure;
@@ -279,6 +331,27 @@ class SessionController extends WebController
         return $this->logger ??= new Logger('openid', [new ErrorLogHandler()]);
     }
 
+    private function auditLogger(): LoggerInterface
+    {
+        return $this->auditLogger ??= new Logger('security', [new ErrorLogHandler()]);
+    }
+
+    protected function loginThrottle(): LoginThrottle
+    {
+        if (null === $this->loginThrottle) {
+            /** @var LoginAttemptStore $store */
+            $store = $this->storeRegistry->get('LoginAttempt');
+            $this->loginThrottle = LoginThrottle::fromConfiguration($this->configuration, $store);
+        }
+
+        return $this->loginThrottle;
+    }
+
+    protected function sessionPolicy(): SessionPolicy
+    {
+        return $this->sessionPolicy ??= SessionPolicy::fromConfiguration($this->configuration);
+    }
+
     /**
      * Handles user logout.
      */
@@ -294,7 +367,7 @@ class SessionController extends WebController
             time() - 1,
             null,
             null,
-            false,
+            $this->sessionPolicy()->cookieSecure,
             true
         ));
 
@@ -385,6 +458,7 @@ class SessionController extends WebController
         $this->session->migrate(true);
         $this->csrfTokenManager->rotateToken();
         $this->session->set('php-censor-user-id', $user->getId());
+        $this->sessionPolicy()->start($this->session);
     }
 
     /**

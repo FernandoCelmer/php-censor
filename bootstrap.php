@@ -6,6 +6,7 @@ use PHPCensor\Configuration;
 use PHPCensor\DatabaseManager;
 use PHPCensor\Helper\Lang;
 use PHPCensor\Monitoring\SentryReporter;
+use PHPCensor\Security\SessionPolicy;
 use PHPCensor\StoreRegistry;
 use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -28,6 +29,7 @@ $databaseManager = new DatabaseManager($configuration);
 $storeRegistry = new StoreRegistry($databaseManager);
 $session = new Session(new NativeSessionStorage([
     'cookie_httponly' => true,
+    'cookie_secure' => SessionPolicy::fromConfiguration($configuration)->cookieSecure,
     'cookie_samesite' => Cookie::SAMESITE_LAX,
 ]));
 

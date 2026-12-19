@@ -17,6 +17,7 @@ use PHPCensor\Security\Authentication\RedirectProviderInterface;
 use PHPCensor\Security\Authentication\Service;
 use PHPCensor\Security\Authentication\UserProvider\Internal;
 use PHPCensor\Security\CsrfTokenManager;
+use PHPCensor\Security\LoginThrottle\LoginThrottle;
 use PHPCensor\Store\UserStore;
 use PHPCensor\StoreRegistry;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -29,6 +30,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
+use Tests\PHPCensor\Security\LoginThrottle\InMemoryAttemptStorage;
 use TypeError;
 
 use function date;
@@ -44,6 +46,7 @@ class TestableSessionController extends SessionController
         $this->userStore = $userStore;
         $this->authentication = $authentication;
         $this->logger = $logger;
+        $this->loginThrottle = new LoginThrottle(new InMemoryAttemptStorage());
         $this->className = 'Session';
     }
 
