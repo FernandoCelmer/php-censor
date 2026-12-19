@@ -17,6 +17,7 @@ Security
 
 * [Dependency policy](security/dependencies.md)
 * [Login throttling and session protection](security/login.md)
+* [Webhook verification](security/webhooks.md)
 
 Using Action CI PHP
 ----------------

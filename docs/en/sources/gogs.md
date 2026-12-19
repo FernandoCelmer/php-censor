@@ -22,3 +22,6 @@ Pull request events
 Pull request webhooks are used to include branches in [environments](../environments.md): create labels of the form
 `env:<environment-name>` (for example `env:test`) and add them to the pull request. The branch of the pull request is
 then added to (or removed from) the matching environment.
+
+Set the project webhook secret (project page, "Webhooks") as the webhook "Secret".
+The webhook is refused until the project has a webhook secret: see [Webhook verification](../security/webhooks.md).

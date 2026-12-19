@@ -25,6 +25,7 @@ PROJECT_ID=1
 # PROJECT_ID=`basename \`pwd\` | sed 's#\.git$##'`
 
 APP_URL="http://my.server.com/php-censor/"
+WEBHOOK_SECRET="the project webhook secret"
 
 trigger_hook() {
     NEWREV="$2"
@@ -48,6 +49,7 @@ trigger_hook() {
     
     echo "Sending webhook"
     curl \
+        -H "X-Webhook-Token: $WEBHOOK_SECRET" \
         --data-urlencode branch="$BRANCH" \
         --data-urlencode commit="$NEWREV" \
         --data-urlencode committer="$COMMITTER" \
@@ -66,3 +68,7 @@ fi
 
 2. Change the file to be executable: `chmod a+x post-receive`
 3. Push changes to the repository
+
+Every request must carry the project webhook secret (project page, "Webhooks") in the `X-Webhook-Token`
+header, for example `curl -H "X-Webhook-Token: $WEBHOOK_SECRET" ...`.
+The webhook is refused until the project has a webhook secret: see [Webhook verification](../security/webhooks.md).

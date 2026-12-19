@@ -14,3 +14,6 @@ GitLab repository, perform the following steps:
 8. Select the events which you want to trigger a Action CI PHP build. The default and recommended setup is to only enable 
 "push events."
 9. Click "Add Web Hook," and verify that the test was successful.
+
+Set the project webhook secret (project page, "Webhooks") as the webhook "Secret token".
+The webhook is refused until the project has a webhook secret: see [Webhook verification](../security/webhooks.md).
