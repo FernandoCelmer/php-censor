@@ -1,0 +1,30 @@
+<?php
+
+use PHPCensor\Helper\Lang;
+
+/**
+ * @var string $buildsHtml
+ * @var string $previousUrl
+ * @var string $nextUrl
+ */
+
+?>
+<link href="<?= $this->e($this->asset('css/dashboard.css')); ?>" rel="stylesheet" type="text/css">
+<script src="<?= $this->e($this->asset('js/dashboard.js')); ?>" defer></script>
+
+<div class="ap-dash ap-plain-links" data-dash-history>
+    <section class="ap-dash-section">
+        <div class="ap-dash-timeline"><?= $buildsHtml; ?></div>
+        <?php if ('' !== $previousUrl || '' !== $nextUrl): ?>
+            <nav class="ap-dash-pager">
+                <?php if ('' !== $previousUrl): ?>
+                    <a href="<?= $this->e($previousUrl); ?>" class="ap-dash-secondary"><?= Lang::get('prev_link'); ?></a>
+                <?php endif; ?>
+                <?php if ('' !== $nextUrl): ?>
+                    <a href="<?= $this->e($nextUrl); ?>" class="ap-dash-secondary"><?= Lang::get('next_link'); ?></a>
+                <?php endif; ?>
+            </nav>
+        <?php endif; ?>
+    </section>
+    <div class="ap-dash-toast" data-dash-toast role="status" hidden></div>
+</div>

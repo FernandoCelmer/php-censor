@@ -1,0 +1,20 @@
+<?php
+
+use PHPCensor\Helper\Lang;
+
+/**
+ * @var string $status
+ * @var string $shape
+ */
+
+[$icon, $label] = match ($status) {
+    'success' => ['check', Lang::get('success')],
+    'failed' => ['x', Lang::get('failed')],
+    'running' => ['loader-circle', Lang::get('running')],
+    'pending' => ['clock', Lang::get('pending')],
+    'cancelled' => ['minus', Lang::get('dash_cancelled')],
+    default => ['minus', Lang::get('dash_no_builds')],
+};
+
+?>
+<span class="ap-dash-dot ap-dash-dot--<?= $this->e($shape); ?> is-<?= $this->e($status); ?>" role="img" aria-label="<?= $this->e($label); ?>"><?= $this->icon($icon, 'ap-icon ap-dash-dot-icon'); ?></span>

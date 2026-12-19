@@ -1,0 +1,33 @@
+<?php
+
+use PHPCensor\Helper\Lang;
+use PHPCensor\Model\Project;
+use PHPCensor\Service\DashboardService;
+
+/**
+ * @var Project[] $projects
+ * @var array     $filters
+ */
+
+$statusOptions = [
+    'success' => Lang::get('success'),
+    'failed' => Lang::get('failed'),
+    'running' => Lang::get('running'),
+    'pending' => Lang::get('pending'),
+];
+$selectedStatus = DashboardService::statusKey($filters['status']);
+?>
+<form class="ap-dash-filters" method="get" action="<?= $this->e(APP_URL . 'home/history'); ?>" data-dash-filters>
+    <select name="project" class="ap-dash-select" aria-label="<?= $this->e(Lang::get('dash_all_projects')); ?>">
+        <option value=""><?= $this->e(Lang::get('dash_all_projects')); ?></option>
+        <?php foreach ($projects as $project): ?>
+            <option value="<?= (int) $project->getId(); ?>"<?= $filters['projectId'] === (int) $project->getId() ? ' selected' : ''; ?>><?= $this->e($project->getTitle()); ?></option>
+        <?php endforeach; ?>
+    </select>
+    <select name="status" class="ap-dash-select" aria-label="<?= $this->e(Lang::get('all_statuses')); ?>">
+        <option value=""><?= $this->e(Lang::get('all_statuses')); ?></option>
+        <?php foreach ($statusOptions as $key => $label): ?>
+            <option value="<?= $this->e($key); ?>"<?= $selectedStatus === $key ? ' selected' : ''; ?>><?= $this->e($label); ?></option>
+        <?php endforeach; ?>
+    </select>
+</form>
