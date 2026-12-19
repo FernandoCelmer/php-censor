@@ -1,11 +1,12 @@
 <?php
 
-use PHPCensor\Model\User;
+use PHPCensor\Exception\HttpException;
 
 /**
  * @var Exception $exception
- * @var User      $user
  */
+
+$title = $exception instanceof HttpException ? $exception->getStatusMessage() : 'Error';
 
 ?>
 <div class="panel panel-danger">
@@ -13,13 +14,7 @@ use PHPCensor\Model\User;
         <h2 class="box-title">Sorry, there was a problem</h2>
     </div>
 
-
-        <div class="box-body">
-            <strong>Message</strong>: <?= $this->e($exception->getMessage()); ?><br />
-            <strong>File</strong>: <?= $this->e($exception->getFile()); ?><br />
-            <strong>Line</strong>: <?= $this->e($exception->getLine()); ?><br />
-            <strong>Trace</strong>:
-            <pre style="white-space: pre-wrap"><?= $this->e($exception->getTraceAsString()); ?></pre>
-        </div>
-
+    <div class="box-body">
+        <strong><?= $this->e($title); ?></strong>: <?= $this->e($exception->getMessage()); ?>
+    </div>
 </div>

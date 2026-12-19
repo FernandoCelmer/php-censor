@@ -10,6 +10,7 @@ use PHPCensor\Common\Exception\Exception;
 use PHPCensor\Common\Exception\InvalidArgumentException;
 use PHPCensor\Common\Exception\RuntimeException;
 use PHPCensor\Exception\HttpException;
+use PHPCensor\Exception\HttpException\NotFoundException;
 use PHPCensor\Form;
 use PHPCensor\Form\Element\Csrf;
 use PHPCensor\Helper\Lang;
@@ -75,6 +76,10 @@ class SecretController extends WebController
 
         if (null !== $secretId) {
             $secret = $this->secretStore->getById($secretId);
+
+            if (null === $secret) {
+                throw new NotFoundException('Secret with id: ' . $secretId . ' not found');
+            }
         } else {
             $secret = new Secret($this->storeRegistry);
         }
@@ -145,9 +150,13 @@ class SecretController extends WebController
     {
         $this->requireAdmin();
 
-        $group = $this->secretStore->getById($secretId);
+        $secret = $this->secretStore->getById($secretId);
 
-        $this->secretStore->delete($group);
+        if (null === $secret) {
+            throw new NotFoundException('Secret with id: ' . $secretId . ' not found');
+        }
+
+        $this->secretStore->delete($secret);
 
         return new RedirectResponse(APP_URL . 'secret');
     }

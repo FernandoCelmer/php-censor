@@ -10,6 +10,7 @@ use PHPCensor\Common\Exception\Exception;
 use PHPCensor\Common\Exception\InvalidArgumentException;
 use PHPCensor\Common\Exception\RuntimeException;
 use PHPCensor\Exception\HttpException;
+use PHPCensor\Exception\HttpException\NotFoundException;
 use PHPCensor\Form;
 use PHPCensor\Form\Element\Csrf;
 use PHPCensor\Helper\Lang;
@@ -87,6 +88,10 @@ class GroupController extends WebController
 
         if (null !== $groupId) {
             $group = $this->groupStore->getById($groupId);
+
+            if (null === $group) {
+                throw new NotFoundException('Group with id: ' . $groupId . ' not found');
+            }
         } else {
             $group = new ProjectGroup($this->storeRegistry);
         }
@@ -148,6 +153,10 @@ class GroupController extends WebController
     {
         $this->requireAdmin();
         $group = $this->groupStore->getById($groupId);
+
+        if (null === $group) {
+            throw new NotFoundException('Group with id: ' . $groupId . ' not found');
+        }
 
         $this->groupStore->delete($group);
 

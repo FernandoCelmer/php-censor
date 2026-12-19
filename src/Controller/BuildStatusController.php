@@ -154,8 +154,11 @@ class BuildStatusController extends WebController
      */
     public function phpunitCoverageImage(int $projectId): Response
     {
-        /** @var Project $project */
         $project = $this->projectStore->getById($projectId);
+
+        if (!$project instanceof Project) {
+            throw new NotFoundException('Project with id: ' . $projectId . ' not found');
+        }
 
         // plastic|flat|flat-squared|social
         $style = $this->getParam('style', 'flat');
@@ -212,6 +215,10 @@ class BuildStatusController extends WebController
     public function image(int $projectId): Response
     {
         $project = $this->projectStore->getById($projectId);
+
+        if (!$project instanceof Project) {
+            throw new NotFoundException('Project with id: ' . $projectId . ' not found');
+        }
 
         // plastic|flat|flat-squared|social
         $style = $this->getParam('style', 'flat');
@@ -276,11 +283,12 @@ class BuildStatusController extends WebController
     public function view(int $projectId): string
     {
         $project = $this->projectStore->getById($projectId);
-        $branch = $this->getParam('branch', $project->getDefaultBranch());
 
         if (empty($project) || !$project->getAllowPublicStatus()) {
             throw new NotFoundException('Project with id: ' . $projectId . ' not found');
         }
+
+        $branch = $this->getParam('branch', $project->getDefaultBranch());
 
         $builds = $this->getLatestBuilds($projectId, $branch);
 
