@@ -40,6 +40,14 @@ abstract class WebController extends Controller
 
     public ?View $layout = null;
 
+    /**
+     * @param array<int, array{label: string, url: string|null}> $crumbs
+     */
+    protected function setBreadcrumb(array $crumbs): void
+    {
+        $this->layout->breadcrumb = $crumbs;
+    }
+
     public function __construct(
         ConfigurationInterface $configuration,
         StoreRegistry $storeRegistry,

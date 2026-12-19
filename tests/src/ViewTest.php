@@ -10,11 +10,14 @@ use PHPCensor\Form\Element\Text;
 use PHPCensor\Form\Element\TextArea;
 use PHPCensor\Model\Build;
 use PHPCensor\Model\BuildError;
+use PHPCensor\Model\User;
 use PHPCensor\StoreRegistry;
 use PHPCensor\View;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
+use function define;
+use function defined;
 use function substr_count;
 
 /**
@@ -26,6 +29,63 @@ class ViewTest extends TestCase
     {
         $view = new View('simple', ROOT_DIR . 'tests/data/View/');
         $this->assertTrue('Hello' === $view->render());
+    }
+
+    public function testLayoutRendersBreadcrumbWithLinksAndCurrentPage(): void
+    {
+        if (!defined('REALTIME_UI')) {
+            define('REALTIME_UI', false);
+        }
+
+        $user = $this->createStub(User::class);
+        $user->method('getIsAdmin')->willReturn(false);
+
+        $view = new View('layout');
+        $view->title = 'Build 26';
+        $view->subtitle = '';
+        $view->version = '1.0';
+        $view->content = '';
+        $view->skin = 'black';
+        $view->user = $user;
+        $view->csrfToken = '';
+        $view->groups = [];
+        $view->archivedProjects = [];
+        $view->isLoginDisabled = true;
+        $view->breadcrumb = [
+            ['label' => 'Projects', 'url' => '/'],
+            ['label' => 'Example <b>', 'url' => '/project/view/1'],
+            ['label' => 'Build 26', 'url' => null],
+        ];
+
+        $rendered = $view->render();
+
+        $this->assertStringContainsString('<a href="/">Projects</a>', $rendered);
+        $this->assertStringContainsString('<a href="/project/view/1">Example &lt;b&gt;</a>', $rendered);
+        $this->assertStringContainsString('<li aria-current="page">Build 26</li>', $rendered);
+    }
+
+    public function testLayoutWithoutBreadcrumbRendersNoNav(): void
+    {
+        if (!defined('REALTIME_UI')) {
+            define('REALTIME_UI', false);
+        }
+
+        $user = $this->createStub(User::class);
+        $user->method('getIsAdmin')->willReturn(false);
+
+        $view = new View('layout');
+        $view->title = 'Dashboard';
+        $view->subtitle = '';
+        $view->version = '1.0';
+        $view->content = '';
+        $view->skin = 'black';
+        $view->user = $user;
+        $view->csrfToken = '';
+        $view->groups = [];
+        $view->archivedProjects = [];
+        $view->isLoginDisabled = true;
+
+        $this->assertStringNotContainsString('class="ap-breadcrumb"', $view->render());
     }
 
     public function testInvalidView(): void

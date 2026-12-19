@@ -54,6 +54,10 @@ class SecretController extends WebController
         }
 
         $this->layout->title = Lang::get('secrets');
+        $this->setBreadcrumb([
+            ['label' => Lang::get('dashboard'), 'url' => APP_URL],
+            ['label' => Lang::get('secrets'), 'url' => null],
+        ]);
         $this->view->secrets = $secrets;
         $this->view->user = $this->getUser();
     }
@@ -74,6 +78,13 @@ class SecretController extends WebController
         } else {
             $secret = new Secret($this->storeRegistry);
         }
+
+        $this->layout->title = null !== $secretId ? (string) $secret->getName() : Lang::get('secret_add');
+        $this->setBreadcrumb([
+            ['label' => Lang::get('dashboard'), 'url' => APP_URL],
+            ['label' => Lang::get('secrets'), 'url' => APP_URL . 'secret'],
+            ['label' => $this->layout->title, 'url' => null],
+        ]);
 
         if ('POST' === $this->request->getMethod()) {
             $secret->setName($this->getParam('name'));

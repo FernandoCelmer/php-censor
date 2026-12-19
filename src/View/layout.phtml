@@ -18,6 +18,7 @@ $initials = \strtoupper(\implode('', \array_map(static fn (string $part): string
  * @var string $csrfToken
  * @var array  $groups
  * @var array  $archivedProjects
+ * @var array  $breadcrumb
  */
 
 ?>
@@ -197,6 +198,20 @@ $initials = \strtoupper(\implode('', \array_map(static fn (string $part): string
         </header>
 
         <main class="ap-content">
+            <?php if (!empty($breadcrumb)): ?>
+                <nav class="ap-breadcrumb" aria-label="<?= $this->e(Lang::get('breadcrumb_label')); ?>">
+                    <ol>
+                        <?php foreach ($breadcrumb as $crumb): ?>
+                            <?php if (!empty($crumb['url'])): ?>
+                                <li><a href="<?= $this->e($crumb['url']); ?>"><?= $this->e($crumb['label']); ?></a></li>
+                            <?php else: ?>
+                                <li aria-current="page"><?= $this->e($crumb['label']); ?></li>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
+                    </ol>
+                </nav>
+            <?php endif; ?>
+
             <div class="ap-page-header">
                 <div class="ap-page-title">
                     <h1>
