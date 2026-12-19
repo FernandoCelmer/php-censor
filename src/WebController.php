@@ -48,6 +48,22 @@ abstract class WebController extends Controller
         $this->layout->breadcrumb = $crumbs;
     }
 
+    protected function setProjectContext(int $projectId): void
+    {
+        $project = $this->storeRegistry->get('Project')->getById($projectId);
+
+        if (null === $project) {
+            return;
+        }
+
+        $this->layout->contextProject = [
+            'id' => $project->getId(),
+            'title' => $project->getTitle(),
+            'public' => (bool) $project->getAllowPublicStatus(),
+            'defaultBranch' => (string) $project->getDefaultBranch(),
+        ];
+    }
+
     public function __construct(
         ConfigurationInterface $configuration,
         StoreRegistry $storeRegistry,

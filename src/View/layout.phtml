@@ -7,6 +7,34 @@ $currentPath = (string) \parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH)
 $isCurrent = static fn (string $path): bool => \rtrim($currentPath, '/') === \rtrim(\parse_url(APP_URL . $path, PHP_URL_PATH) ?: '/', '/');
 $userName = $this->isLoginDisabled ? '' : (string) $user->getName();
 $initials = \strtoupper(\implode('', \array_map(static fn (string $part): string => \mb_substr($part, 0, 1), \array_slice(\preg_split('/\s+/', \trim($userName)) ?: [], 0, 2))));
+$railExpanded = 'expanded' === ($_COOKIE['ap_rail'] ?? '');
+$hasContext = isset($this->contextProject) && \is_array($this->contextProject);
+$contextProject = $hasContext ? $this->contextProject : [];
+$contextItems = [];
+
+if ($hasContext) {
+    $projectBase = 'project/view/' . $contextProject['id'];
+    $contextItems[] = [APP_URL . $projectBase, 'hammer', Lang::get('builds'), $isCurrent($projectBase) || \str_starts_with($currentPath, \rtrim((string) \parse_url(APP_URL, PHP_URL_PATH), '/') . '/build/')];
+
+    if ($contextProject['public']) {
+        $statusPath = 'build-status/view/' . $contextProject['id'];
+        $contextItems[] = [APP_URL . $statusPath . '?branch=' . \rawurlencode($contextProject['defaultBranch']), 'globe', Lang::get('public_status_title'), false];
+    }
+
+    if ($user->getIsAdmin()) {
+        $editPath = 'project/edit/' . $contextProject['id'];
+        $contextItems[] = [APP_URL . $editPath, 'settings', Lang::get('nav_project_settings'), $isCurrent($editPath)];
+    }
+}
+
+$railItem = function (string $path, string $icon, string $label, string $short, bool $active): void {
+    $title = Lang::get($label);
+    echo '<a href="' . $this->e(APP_URL . $path) . '" class="ap-rail-link' . ($active ? ' is-active' : '') . '" data-tooltip="' . $this->e($title) . '"' . ($active ? ' aria-current="page"' : '') . '>'
+        . $this->icon($icon, 'ap-icon')
+        . '<span class="ap-rail-text">' . $this->e($title) . '</span>'
+        . '<span class="ap-rail-short" aria-hidden="true">' . $this->e(Lang::get($short)) . '</span>'
+        . '</a>';
+};
 
 /**
  * @var string $title
@@ -76,93 +104,128 @@ $initials = \strtoupper(\implode('', \array_map(static fn (string $part): string
     </script>
 
 </head>
-<body class="app-layout ap-shell ap-ui <?= (!empty($skin) ? 'skin-' . $this->e($skin) : 'skin-black'); ?>">
+<body class="app-layout ap-shell ap-ui<?= $railExpanded ? ' ap-rail-expanded' : ''; ?> <?= (!empty($skin) ? 'skin-' . $this->e($skin) : 'skin-black'); ?>">
 <div class="ap-app">
-    <aside class="ap-sidebar" id="ap-sidebar" aria-label="<?= Lang::get('toggle_navigation'); ?>">
-        <div class="ap-brand">
-            <a href="<?= APP_URL; ?>" class="ap-brand-link" title="Action CI PHP">
-                <svg class="ap-logo" viewBox="0 0 1254 1254" aria-hidden="true"><g transform="translate(0,1254) scale(0.1,-0.1)" fill="currentColor"><path d="M0 6270 m6603 3465 c46 -24 121 -96 393 -375 759 -778 1430 -1475 1969 -2045 203 -214 415 -437 470 -495 313 -324 375 -395 395 -448 30 -78 26 -154 -9 -227 -26 -54 -205 -236 -1662 -1692 -1353 -1352 -1643 -1636 -1684 -1655 l-50 -23 -1144 -3 -1143 -2 33 37 c18 21 341 353 719 738 377 385 771 790 875 900 104 110 306 324 450 475 385 404 515 544 515 552 0 5 -567 9 -1259 10 l-1259 3 237 246 c130 135 393 410 585 612 l349 367 906 2 905 3 -309 330 c-314 334 -730 780 -975 1045 -74 80 -355 382 -625 670 -269 289 -577 620 -684 735 -107 116 -208 225 -225 243 l-30 32 1099 -2 1100 -3 58 -30z m-2243 -589 c9 -6 148 -150 310 -321 162 -170 381 -400 487 -510 l192 -200 1 -602 0 -603 -1160 0 c-1121 0 -1162 1 -1198 19 -20 10 -87 70 -149 133 -96 99 -113 122 -127 168 -14 47 -16 156 -16 905 l0 851 28 55 c18 35 42 64 70 84 l44 30 701 5 c729 6 792 4 817 -14z m987 -4291 l3 -280 -413 -415 c-227 -228 -578 -583 -781 -788 -278 -282 -380 -379 -415 -395 -45 -21 -59 -22 -488 -25 -490 -3 -495 -3 -533 60 -19 32 -20 49 -20 538 0 330 4 519 11 545 9 34 80 109 472 503 254 255 482 475 507 490 83 50 100 51 905 49 l750 -2 2 -280z"/></g></svg>
-                <span>Action CI PHP</span>
-            </a>
-            <button type="button" class="ap-icon-button ap-sidebar-close" data-sidebar-close aria-label="<?= Lang::get('toggle_navigation'); ?>">
-                <i class="fa fa-times" aria-hidden="true"></i>
-            </button>
-        </div>
+    <div class="ap-sidebar" id="ap-sidebar">
+        <div class="ap-rail">
+            <div class="ap-rail-head">
+                <a href="<?= APP_URL; ?>" class="ap-rail-brand" title="Action CI PHP">
+                    <svg class="ap-logo" viewBox="0 0 1254 1254" aria-hidden="true"><g transform="translate(0,1254) scale(0.1,-0.1)" fill="currentColor"><path d="M0 6270 m6603 3465 c46 -24 121 -96 393 -375 759 -778 1430 -1475 1969 -2045 203 -214 415 -437 470 -495 313 -324 375 -395 395 -448 30 -78 26 -154 -9 -227 -26 -54 -205 -236 -1662 -1692 -1353 -1352 -1643 -1636 -1684 -1655 l-50 -23 -1144 -3 -1143 -2 33 37 c18 21 341 353 719 738 377 385 771 790 875 900 104 110 306 324 450 475 385 404 515 544 515 552 0 5 -567 9 -1259 10 l-1259 3 237 246 c130 135 393 410 585 612 l349 367 906 2 905 3 -309 330 c-314 334 -730 780 -975 1045 -74 80 -355 382 -625 670 -269 289 -577 620 -684 735 -107 116 -208 225 -225 243 l-30 32 1099 -2 1100 -3 58 -30z m-2243 -589 c9 -6 148 -150 310 -321 162 -170 381 -400 487 -510 l192 -200 1 -602 0 -603 -1160 0 c-1121 0 -1162 1 -1198 19 -20 10 -87 70 -149 133 -96 99 -113 122 -127 168 -14 47 -16 156 -16 905 l0 851 28 55 c18 35 42 64 70 84 l44 30 701 5 c729 6 792 4 817 -14z m987 -4291 l3 -280 -413 -415 c-227 -228 -578 -583 -781 -788 -278 -282 -380 -379 -415 -395 -45 -21 -59 -22 -488 -25 -490 -3 -495 -3 -533 60 -19 32 -20 49 -20 538 0 330 4 519 11 545 9 34 80 109 472 503 254 255 482 475 507 490 83 50 100 51 905 49 l750 -2 2 -280z"/></g></svg>
+                    <span class="ap-rail-brand-text">
+                        <span class="ap-rail-brand-name">Action CI PHP</span>
+                        <span class="ap-rail-brand-sub">v<?= $this->e($version); ?></span>
+                    </span>
+                </a>
+                <button type="button" class="ap-icon-button ap-sidebar-close" data-sidebar-close aria-label="<?= Lang::get('toggle_navigation'); ?>">
+                    <?= $this->icon('x', 'ap-icon'); ?>
+                </button>
+            </div>
 
-        <nav class="ap-nav" aria-label="Main">
-            <a href="<?= APP_URL; ?>" class="ap-nav-link<?= $isCurrent('') ? ' is-active' : ''; ?>"<?= $isCurrent('') ? ' aria-current="page"' : ''; ?>>
-                <i class="fa fa-dashboard" aria-hidden="true"></i>
-                <span><?= Lang::get('dashboard'); ?></span>
-            </a>
-
-            <?php if ($user->getIsAdmin()): ?>
-                <div class="ap-nav-group" role="group" aria-label="<?= $this->e(Lang::get('admin_options')); ?>">
-                    <div class="ap-nav-label"><?= Lang::get('admin_options'); ?></div>
-                    <?php foreach ([['project/add', 'plus', 'add_project'], ['group', 'object-group', 'project_groups'], ['secret', 'key', 'secrets'], ['user', 'users', 'manage_users']] as [$path, $icon, $label]): ?>
-                        <a href="<?= APP_URL . $path; ?>" class="ap-nav-link<?= $isCurrent($path) ? ' is-active' : ''; ?>"<?= $isCurrent($path) ? ' aria-current="page"' : ''; ?>>
-                            <i class="fa fa-<?= $icon; ?>" aria-hidden="true"></i>
-                            <span><?= Lang::get($label); ?></span>
-                        </a>
-                    <?php endforeach; ?>
+            <nav class="ap-rail-nav" aria-label="<?= $this->e(Lang::get('toggle_navigation')); ?>">
+                <div class="ap-rail-group" role="group" aria-label="<?= $this->e(Lang::get('nav_workspace')); ?>">
+                    <div class="ap-rail-label"><?= Lang::get('nav_workspace'); ?></div>
+                    <?php $railItem('', 'layout-dashboard', 'dashboard', 'dashboard', $isCurrent('')); ?>
                 </div>
-            <?php endif; ?>
 
-            <?php foreach ($groups as $group): ?>
-                <details class="ap-nav-group" open>
-                    <summary class="ap-nav-label">
-                        <span><?= $this->e($group['title']); ?></span>
-                        <i class="fa fa-angle-down" aria-hidden="true"></i>
+                <?php if ($user->getIsAdmin()): ?>
+                    <div class="ap-rail-group" role="group" aria-label="<?= $this->e(Lang::get('admin_options')); ?>">
+                        <div class="ap-rail-label"><?= Lang::get('admin_options'); ?></div>
+                        <?php foreach ([['project/add', 'plus', 'add_project', 'nav_short_add'], ['group', 'layers', 'project_groups', 'nav_short_groups'], ['secret', 'key-round', 'secrets', 'secrets'], ['user', 'users', 'manage_users', 'nav_short_users']] as [$path, $icon, $label, $short]): ?>
+                            <?php $railItem($path, $icon, $label, $short, $isCurrent($path)); ?>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+
+                <?php foreach ($groups as $group): ?>
+                    <details class="ap-rail-group ap-rail-projects" open>
+                        <summary class="ap-rail-label">
+                            <span><?= $this->e($group['title']); ?></span>
+                            <?= $this->icon('chevron-down', 'ap-icon ap-rail-chevron'); ?>
+                        </summary>
+
+                        <?php foreach ($group['projects'] as $project): ?>
+                            <?php $projectPath = 'project/view/' . $project->getId(); ?>
+                            <a href="<?= APP_URL . $projectPath; ?>" class="ap-rail-link<?= $isCurrent($projectPath) ? ' is-active' : ''; ?>" data-tooltip="<?= $this->e($project->getTitle()); ?>"<?= $isCurrent($projectPath) ? ' aria-current="page"' : ''; ?>>
+                                <?= $this->icon('folder-git-2', 'ap-icon'); ?>
+                                <span class="ap-rail-text"><?= $this->e($project->getTitle()); ?></span>
+                            </a>
+                        <?php endforeach; ?>
+                    </details>
+                <?php endforeach; ?>
+
+                <details class="ap-rail-group ap-rail-projects">
+                    <summary class="ap-rail-label">
+                        <span><?= Lang::get('archived_menu'); ?></span>
+                        <?= $this->icon('chevron-down', 'ap-icon ap-rail-chevron'); ?>
                     </summary>
 
-                    <?php foreach ($group['projects'] as $project): ?>
-                        <?php $projectPath = 'project/view/' . $project->getId(); ?>
-                        <a href="<?= APP_URL . $projectPath; ?>" class="ap-nav-link<?= $isCurrent($projectPath) ? ' is-active' : ''; ?>"<?= $isCurrent($projectPath) ? ' aria-current="page"' : ''; ?>>
-                            <i class="fa fa-<?= $this->e($project->getIcon()); ?>" aria-hidden="true"></i>
-                            <span><?= $this->e($project->getTitle()); ?></span>
+                    <?php foreach ($archivedProjects as $archivedProject): ?>
+                        <a href="<?= APP_URL; ?>project/view/<?= $archivedProject->getId(); ?>" class="ap-rail-link" data-tooltip="<?= $this->e($archivedProject->getTitle()); ?>">
+                            <?= $this->icon('archive', 'ap-icon'); ?>
+                            <span class="ap-rail-text"><?= $this->e($archivedProject->getTitle()); ?></span>
                         </a>
                     <?php endforeach; ?>
                 </details>
-            <?php endforeach; ?>
+            </nav>
 
-            <details class="ap-nav-group">
-                <summary class="ap-nav-label">
-                    <span><?= Lang::get('archived_menu'); ?></span>
-                    <i class="fa fa-angle-down" aria-hidden="true"></i>
-                </summary>
+            <div class="ap-rail-foot">
+                <button type="button" class="ap-rail-toggle" data-rail-toggle aria-expanded="<?= $railExpanded ? 'true' : 'false'; ?>" aria-keyshortcuts="[" aria-label="<?= $this->e(Lang::get($railExpanded ? 'nav_collapse_menu' : 'nav_expand_menu')); ?>" data-tooltip="<?= $this->e(Lang::get($railExpanded ? 'nav_collapse_menu' : 'nav_expand_menu')); ?>" data-tooltip-key="[" data-label-collapse="<?= $this->e(Lang::get('nav_collapse_menu')); ?>" data-label-expand="<?= $this->e(Lang::get('nav_expand_menu')); ?>">
+                    <?= $this->icon('panel-left-close', 'ap-icon ap-icon-collapse'); ?>
+                    <?= $this->icon('panel-left-open', 'ap-icon ap-icon-expand'); ?>
+                    <span class="ap-rail-text"><?= Lang::get('nav_collapse'); ?></span>
+                    <kbd class="ap-kbd">[</kbd>
+                </button>
 
-                <?php foreach ($archivedProjects as $archivedProject): ?>
-                    <a href="<?= APP_URL; ?>project/view/<?= $archivedProject->getId(); ?>" class="ap-nav-link">
-                        <i class="fa fa-<?= $this->e($archivedProject->getIcon()); ?>" aria-hidden="true"></i>
-                        <span><?= $this->e($archivedProject->getTitle()); ?></span>
+                <?php if (!$this->isLoginDisabled): ?>
+                    <div class="ap-user-menu" data-user-menu>
+                        <button type="button" class="ap-user-button" id="ap-user-button" aria-haspopup="menu" aria-expanded="false" aria-controls="ap-user-popover" aria-label="<?= $this->e(Lang::get('nav_account') . ': ' . $userName); ?>" data-tooltip="<?= $this->e($userName); ?>">
+                            <span class="ap-avatar"><?= $this->e($initials); ?></span>
+                            <span class="ap-user-name"><?= $this->e($userName); ?></span>
+                        </button>
+
+                        <div class="ap-user-popover" id="ap-user-popover" role="menu" aria-labelledby="ap-user-button" hidden>
+                            <div class="ap-user-popover-head">
+                                <div class="ap-user-popover-name"><?= $this->e($userName); ?></div>
+                                <div class="ap-user-popover-email"><?= $this->e($user->getEmail()); ?></div>
+                            </div>
+                            <div class="ap-divider"></div>
+                            <a href="<?= APP_URL; ?>user/profile" class="ap-user-item" role="menuitem" tabindex="-1">
+                                <?= $this->icon('circle-user', 'ap-icon ap-icon-sm'); ?> <?= Lang::get('edit_profile'); ?>
+                            </a>
+                            <a href="<?= APP_URL; ?>session/logout" class="ap-user-item" role="menuitem" tabindex="-1">
+                                <?= $this->icon('log-out', 'ap-icon ap-icon-sm'); ?> <?= Lang::get('sign_out'); ?>
+                            </a>
+                            <div class="ap-divider"></div>
+                            <div class="ap-user-popover-version">Action CI PHP v<?= $this->e($version); ?> &middot; based on PHP Censor</div>
+                        </div>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
+
+        <?php if ($hasContext): ?>
+            <nav class="ap-panel" aria-label="<?= $this->e($contextProject['title']); ?>">
+                <a href="<?= APP_URL; ?>" class="ap-panel-link">
+                    <?= $this->icon('arrow-left', 'ap-icon'); ?>
+                    <span><?= Lang::get('dashboard'); ?></span>
+                </a>
+                <div class="ap-panel-title" title="<?= $this->e($contextProject['title']); ?>"><?= $this->e($contextProject['title']); ?></div>
+                <?php foreach ($contextItems as [$href, $icon, $label, $active]): ?>
+                    <a href="<?= $this->e($href); ?>" class="ap-panel-link<?= $active ? ' is-active' : ''; ?>"<?= $active ? ' aria-current="page"' : ''; ?>>
+                        <?= $this->icon($icon, 'ap-icon'); ?>
+                        <span><?= $this->e($label); ?></span>
                     </a>
                 <?php endforeach; ?>
-            </details>
-        </nav>
-
-        <?php if (!$this->isLoginDisabled): ?>
-            <div class="ap-user">
-                <a href="<?= APP_URL; ?>user/profile" class="ap-user-link" title="<?= Lang::get('edit_profile'); ?>">
-                    <span class="ap-avatar"><?= $this->e($initials); ?></span>
-                    <span class="ap-user-text">
-                        <span class="ap-user-name"><?= $this->e($user->getName()); ?></span>
-                        <span class="ap-user-email"><?= $this->e($user->getEmail()); ?></span>
-                    </span>
-                </a>
-                <a href="<?= APP_URL; ?>session/logout" class="ap-icon-button" title="<?= Lang::get('sign_out'); ?>" aria-label="<?= Lang::get('sign_out'); ?>">
-                    <i class="fa fa-sign-out" aria-hidden="true"></i>
-                </a>
-            </div>
+            </nav>
         <?php endif; ?>
-
-        <div class="ap-version">Action CI PHP v<?= $this->e($version); ?> &middot; based on PHP Censor</div>
-    </aside>
+    </div>
 
     <div class="ap-backdrop" data-sidebar-close></div>
 
     <div class="ap-main">
         <header class="ap-topbar">
             <button type="button" class="ap-icon-button ap-menu-button" data-sidebar-open aria-controls="ap-sidebar" aria-label="<?= Lang::get('toggle_navigation'); ?>">
-                <i class="fa fa-bars" aria-hidden="true"></i>
+                <?= $this->icon('menu'); ?>
             </button>
 
             <a href="<?= APP_URL; ?>" class="ap-topbar-brand">Action CI PHP</a>
@@ -170,7 +233,7 @@ $initials = \strtoupper(\implode('', \array_map(static fn (string $part): string
             <div class="ap-topbar-tools">
                 <div class="dropdown ap-builds-menu app-pending">
                     <button type="button" class="ap-icon-button dropdown-toggle" data-toggle="dropdown" aria-label="<?= $this->e(Lang::get('n_builds_pending', 0)); ?>">
-                        <i class="fa fa-clock-o" aria-hidden="true"></i>
+                        <?= $this->icon('clock'); ?>
                         <span class="ap-count app-pending-count"></span>
                     </button>
                     <div class="dropdown-menu dropdown-menu-right ap-menu">
@@ -181,7 +244,7 @@ $initials = \strtoupper(\implode('', \array_map(static fn (string $part): string
 
                 <div class="dropdown ap-builds-menu app-running">
                     <button type="button" class="ap-icon-button dropdown-toggle" data-toggle="dropdown" aria-label="<?= $this->e(Lang::get('n_builds_running', 0)); ?>">
-                        <i class="fa fa-cogs" aria-hidden="true"></i>
+                        <?= $this->icon('activity'); ?>
                         <span class="ap-count app-running-count"></span>
                     </button>
                     <div class="dropdown-menu dropdown-menu-right ap-menu">
