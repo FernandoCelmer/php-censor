@@ -112,6 +112,10 @@ complete:
 
 More details about [configuring project](docs/en/configuring_project.md) in documentation.
 
+## Error reporting
+
+Set `SENTRY_DSN` (or `php-censor.sentry.dsn` in `app/config.yml`) to send unhandled errors from the web app and the console commands to Sentry. `SENTRY_ENVIRONMENT` (or `php-censor.sentry.environment`) names the environment, `production` by default. Without a DSN nothing is sent.
+
 ## Migrations
 
 Run to apply latest migrations:
