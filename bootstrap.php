@@ -5,6 +5,7 @@ declare(strict_types=1);
 use PHPCensor\Configuration;
 use PHPCensor\DatabaseManager;
 use PHPCensor\Helper\Lang;
+use PHPCensor\Monitoring\SentryReporter;
 use PHPCensor\StoreRegistry;
 use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -20,6 +21,9 @@ require_once ROOT_DIR . 'vendor/autoload.php';
 
 $configurationPath = APP_DIR . 'config.yml';
 $configuration = new Configuration($configurationPath);
+
+SentryReporter::init($configuration, trim((string) file_get_contents(ROOT_DIR . 'VERSION.md')));
+
 $databaseManager = new DatabaseManager($configuration);
 $storeRegistry = new StoreRegistry($databaseManager);
 $session = new Session(new NativeSessionStorage([
