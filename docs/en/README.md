@@ -19,6 +19,7 @@ Security
 * [Login throttling and session protection](security/login.md)
 * [Webhook verification](security/webhooks.md)
 * [Secrets](security/secrets.md)
+* [Audit log](security/audit-log.md)
 
 Using Action CI PHP
 ----------------

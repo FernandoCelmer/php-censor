@@ -17,6 +17,7 @@ use PHPCensor\Helper\Lang;
 use PHPCensor\Model\Secret;
 use PHPCensor\Model\User;
 use PHPCensor\Security\RequirePost;
+use PHPCensor\Service\AuditLog;
 use PHPCensor\Store\SecretStore;
 use PHPCensor\WebController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -103,6 +104,7 @@ class SecretController extends WebController
             }
 
             $this->secretStore->save($secret);
+            $this->audit(null === $secretId ? AuditLog::SECRET_CREATED : AuditLog::SECRET_UPDATED, null, ['name' => $secret->getName()]);
 
             return new RedirectResponse(APP_URL . 'secret');
         }
@@ -157,6 +159,7 @@ class SecretController extends WebController
         }
 
         $this->secretStore->delete($secret);
+        $this->audit(AuditLog::SECRET_DELETED, null, ['name' => $secret->getName()]);
 
         return new RedirectResponse(APP_URL . 'secret');
     }

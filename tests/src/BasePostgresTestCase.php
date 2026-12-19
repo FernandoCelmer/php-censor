@@ -126,6 +126,7 @@ class BasePostgresTestCase extends TestCase
         $this->connection->exec('DROP TABLE IF EXISTS "secrets"');
         $this->connection->exec('DROP TABLE IF EXISTS "user_identities"');
         $this->connection->exec('DROP TABLE IF EXISTS "login_attempts"');
+        $this->connection->exec('DROP TABLE IF EXISTS "audit_log"');
         $this->connection->exec('DROP TABLE IF EXISTS "users"');
     }
 

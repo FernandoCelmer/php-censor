@@ -12,6 +12,7 @@ use PHPCensor\DatabaseManager;
 use PHPCensor\Exception\HttpException;
 use PHPCensor\Model\Build;
 use PHPCensor\Model\Project;
+use PHPCensor\Service\AuditLog;
 use PHPCensor\Service\BuildService;
 use PHPCensor\Store\EnvironmentStore;
 use PHPCensor\Store\ProjectStore;
@@ -92,7 +93,7 @@ class CreateBuildCommand extends Command
         }
 
         try {
-            $this->buildService->createBuild(
+            $build = $this->buildService->createBuild(
                 $project,
                 $environmentId,
                 $commitId,
@@ -102,6 +103,7 @@ class CreateBuildCommand extends Command
                 $ciMessage,
                 Build::SOURCE_MANUAL_CONSOLE
             );
+            new AuditLog($this->storeRegistry)->record(AuditLog::BUILD_TRIGGERED, AuditLog::RESULT_SUCCESS, null, $project->getId(), ['build_id' => $build->getId()], AuditLog::ACTOR_CONSOLE);
 
             $output->writeln('Build Created');
 

@@ -15,6 +15,7 @@ use PHPCensor\Helper\Lang;
 use PHPCensor\Model\Build;
 use PHPCensor\Model\User;
 use PHPCensor\Security\RequirePost;
+use PHPCensor\Service\AuditLog;
 use PHPCensor\Service\BuildService;
 use PHPCensor\Store\BuildErrorStore;
 use PHPCensor\Store\BuildStore;
@@ -337,6 +338,8 @@ class BuildController extends WebController
         if ($this->buildService->queueError) {
             $this->session->set('global_error', Lang::get('add_to_queue_failed'));
         }
+
+        $this->audit(AuditLog::BUILD_TRIGGERED, $build->getProjectId(), ['build_id' => $build->getId(), 'rebuild_of' => $buildId]);
 
         return new RedirectResponse(APP_URL . 'build/view/' . $build->getId());
     }

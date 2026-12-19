@@ -21,6 +21,7 @@ use PHPCensor\Model\Build;
 use PHPCensor\Model\Project;
 use PHPCensor\Security\RequirePost;
 use PHPCensor\Security\WebhookVerifier;
+use PHPCensor\Service\AuditLog;
 use PHPCensor\Service\BuildService;
 use PHPCensor\Service\ProjectService;
 use PHPCensor\Store\BuildStore;
@@ -315,6 +316,8 @@ class ProjectController extends WebController
             $this->session->set('global_error', Lang::get('add_to_queue_failed'));
         }
 
+        $this->audit(AuditLog::BUILD_TRIGGERED, $project->getId(), ['build_id' => $build->getId(), 'branch' => $branch], AuditLog::RESULT_SUCCESS, $user);
+
         return new RedirectResponse(APP_URL . 'build/view/' . $build->getId());
     }
 
@@ -339,6 +342,7 @@ class ProjectController extends WebController
         }
 
         $this->projectService->deleteProject($project);
+        $this->audit(AuditLog::PROJECT_DELETED, $project->getId(), ['title' => $project->getTitle()]);
 
         return new RedirectResponse(APP_URL);
     }
@@ -371,6 +375,7 @@ class ProjectController extends WebController
         $project->setWebhookSecret(WebhookVerifier::generateSecret());
 
         $project = $this->projectStore->save($project);
+        $this->audit(AuditLog::PROJECT_CREATED, $project->getId(), ['title' => $project->getTitle(), 'clone_of' => $projectId], AuditLog::RESULT_SUCCESS, $user);
 
         return new RedirectResponse(APP_URL . 'project/view/' . $project->getId());
     }
@@ -388,6 +393,7 @@ class ProjectController extends WebController
 
         $project->setWebhookSecret(WebhookVerifier::generateSecret());
         $this->projectStore->save($project);
+        $this->audit(AuditLog::TOKEN_REVOKED, $projectId, ['token' => 'webhook_secret']);
 
         return new RedirectResponse(APP_URL . 'project/view/' . $projectId);
     }
@@ -481,6 +487,7 @@ class ProjectController extends WebController
         /** @var PHPCensor\Model\User $user */
         $user = $this->getUser();
         $project = $this->projectService->createProject($title, $type, $reference, $user->getId(), $options);
+        $this->audit(AuditLog::PROJECT_CREATED, $project->getId(), ['title' => $title, 'type' => $type], AuditLog::RESULT_SUCCESS, $user);
 
         return new RedirectResponse(APP_URL . 'project/view/' . $project->getId());
     }
@@ -577,6 +584,7 @@ class ProjectController extends WebController
         $options = array_merge($options, $this->getPostedKeys() ?? []);
 
         $project = $this->projectService->updateProject($project, $title, $type, $reference, $options);
+        $this->audit(AuditLog::PIPELINE_UPDATED, $project->getId(), ['title' => $title, 'build_config_changed' => null !== $options['build_config']]);
 
         return new RedirectResponse(APP_URL . 'project/view/' . $project->getId());
     }

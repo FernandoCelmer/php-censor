@@ -203,6 +203,7 @@ class SessionControllerSessionIdTest extends TestCase
     public function testLogoutChangesTheSessionId(): void
     {
         $this->session->set('php-censor-user-id', 7);
+        $this->userStore->getById(7)->willReturn($this->user);
         $sessionId = $this->session->getId();
 
         $this->controller(new Request())->handleAction('logout', []);

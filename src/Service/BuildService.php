@@ -320,6 +320,7 @@ class BuildService
             $build->setFinishDate(new DateTime());
             $build->setLog((string) $build->getLog() . \PHP_EOL . sprintf(self::STUCK_BUILD_MESSAGE, $stuckAfter) . \PHP_EOL);
             $this->buildStore->save($build);
+            new AuditLog($this->storeRegistry)->record(AuditLog::BUILD_CANCELLED, AuditLog::RESULT_SUCCESS, null, $build->getProjectId(), ['build_id' => $build->getId(), 'reason' => 'stuck']);
             ++$cancelled;
 
             $logger?->warning(sprintf('Build #%s was stuck in running and has been cancelled.', $build->getId()));

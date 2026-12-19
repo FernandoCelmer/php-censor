@@ -9,6 +9,7 @@ use Override;
 use PHPCensor\Common\Application\ConfigurationInterface;
 use PHPCensor\DatabaseManager;
 use PHPCensor\Model\Secret;
+use PHPCensor\Service\AuditLog;
 use PHPCensor\Store\SecretStore;
 use PHPCensor\StoreRegistry;
 use Psr\Log\LoggerInterface;
@@ -90,6 +91,14 @@ class AddSecretCommand extends Command
         $secret->setValue($secretValue);
 
         $this->secretStore->save($secret);
+        new AuditLog($this->storeRegistry)->record(
+            $secrets ? AuditLog::SECRET_UPDATED : AuditLog::SECRET_CREATED,
+            AuditLog::RESULT_SUCCESS,
+            null,
+            null,
+            ['name' => $secretName],
+            AuditLog::ACTOR_CONSOLE
+        );
 
         return 0;
     }
