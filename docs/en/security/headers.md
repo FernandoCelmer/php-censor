@@ -36,9 +36,9 @@ Content Security Policy
 ```
 default-src 'self';
 script-src 'self' 'unsafe-inline';
-style-src 'self' 'unsafe-inline';
+style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
 img-src 'self' data: https://www.gravatar.com;
-font-src 'self' data:;
+font-src 'self' data: https://fonts.gstatic.com;
 connect-src 'self';
 object-src 'none';
 base-uri 'self';
@@ -50,6 +50,7 @@ frame-ancestors 'none'
 * `'unsafe-inline'` is needed for `script-src` and `style-src` because several views embed inline `<script>` blocks
   (page configuration, build view, project edit) and `style` attributes. Removing it requires moving those blocks to
   files under `public/assets/js` or adding per-request nonces; until then it stays.
+* `style-src` and `font-src` also allow `https://fonts.googleapis.com` and `https://fonts.gstatic.com`: the AdminLTE stylesheet imports the Source Sans Pro web font from Google Fonts.
 * `img-src` allows `data:` (inline SVG backgrounds) and `https://www.gravatar.com` (committer avatars on the build page).
 * `frame-ancestors 'none'` and `X-Frame-Options: DENY` forbid embedding the UI in a frame. Status images
   (`build-status/image/...`) are plain images and are not affected.
