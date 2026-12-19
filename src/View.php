@@ -6,6 +6,7 @@ namespace PHPCensor;
 
 use JsonException;
 use PHPCensor\Common\Exception\RuntimeException;
+use PHPCensor\Helper\Asset;
 
 use function extract;
 use function file_exists;
@@ -68,6 +69,11 @@ class View
     public function __set(string $key, mixed $value): void
     {
         $this->data[$key] = $value;
+    }
+
+    public function asset(string $path): string
+    {
+        return Asset::url($path);
     }
 
     public function e(mixed $value): string

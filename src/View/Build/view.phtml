@@ -319,7 +319,7 @@ use PHPCensor\Model\Environment;
     </div>
 </div>
 
-<script src="<?= APP_URL; ?>assets/js/build.js"></script>
+<script src="<?= $this->e($this->asset('js/build.js')); ?>"></script>
 <script>
     var PER_PAGE       = <?= $this->js((int) $perPage); ?>;
     var PAGE           = <?= $this->js((int) $page); ?>;
@@ -343,7 +343,7 @@ use PHPCensor\Model\Environment;
 
 <?php
 foreach ($uiPlugins as $uiPlugin) {
-    print '<script src="' . $this->e(APP_URL . 'assets/js/build-plugins/' . $uiPlugin) . '"></script>' . PHP_EOL;
+    print '<script src="' . $this->e($this->asset('js/build-plugins/' . $uiPlugin)) . '"></script>' . PHP_EOL;
 }
 ?>
 

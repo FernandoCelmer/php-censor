@@ -13,12 +13,12 @@
     <link rel="icon" type="image/png" sizes="64x64" href="<?= APP_URL; ?>assets/img/icon.png">
 
 
-    <script src="<?= APP_URL; ?>assets/js/theme.js"></script>
+    <script src="<?= $this->e($this->asset('js/theme.js')); ?>"></script>
 
-    <link href="<?= APP_URL; ?>assets/vendor/admin-lte/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
-    <link href="<?= APP_URL; ?>assets/css/tokens.css" rel="stylesheet" type="text/css" />
-    <link href="<?= APP_URL; ?>assets/css/components.css" rel="stylesheet" type="text/css" />
-    <link href="<?= APP_URL; ?>assets/css/login.css" rel="stylesheet" type="text/css" />
+    <link href="<?= $this->e($this->asset('vendor/admin-lte/bootstrap/css/bootstrap.min.css')); ?>" rel="stylesheet" type="text/css" />
+    <link href="<?= $this->e($this->asset('css/tokens.css')); ?>" rel="stylesheet" type="text/css" />
+    <link href="<?= $this->e($this->asset('css/components.css')); ?>" rel="stylesheet" type="text/css" />
+    <link href="<?= $this->e($this->asset('css/login.css')); ?>" rel="stylesheet" type="text/css" />
 </head>
 <body class="ap-ui ap-session">
 <div class="session-theme">
@@ -41,8 +41,8 @@
     </div>
 </main>
 
-<script src="<?= APP_URL; ?>assets/vendor/admin-lte/plugins/jQuery/jquery-2.2.3.min.js"></script>
-<script src="<?= APP_URL; ?>assets/vendor/admin-lte/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+<script src="<?= $this->e($this->asset('vendor/admin-lte/plugins/jQuery/jquery-2.2.3.min.js')); ?>"></script>
+<script src="<?= $this->e($this->asset('vendor/admin-lte/bootstrap/js/bootstrap.min.js')); ?>" type="text/javascript"></script>
 
 </body>
 </html>
