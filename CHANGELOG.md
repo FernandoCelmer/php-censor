@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.2.0 — 2026-12-19
+
+### Features
+- **security:** add per-project roles with a single authorization check (#61) (#91)
+- **security:** record sensitive operations in an audit log (#58) (#90)
+- **security:** mask secrets in build logs and scrub Sentry events (#57) (#89)
+- **worker:** enforce build execution limits (#56) (#88)
+
+### Bug Fixes
+- **build:** never answer 500 from GET /build/ajax-meta (#79) (#87)
+
+### Docs
+- **security:** add SECURITY.md, threat model, Gitleaks and Scorecard (#62) (#92)
+- rewrite the README around real dark-theme screenshots (#93) (#94)
+
 ## v0.1.1 — 2026-12-19
 
 ### Bug Fixes
