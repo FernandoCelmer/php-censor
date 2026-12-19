@@ -1,4 +1,4 @@
-FROM php:8.4-alpine
+FROM php:8.4-alpine@sha256:956b490b27ee583db3b5dc85b23dcec5103e03a87bdc32504350490349489f02
 
 LABEL org.opencontainers.image.authors="Dmitry Khomutov <poisoncorpsee@gmail.com>"
 
