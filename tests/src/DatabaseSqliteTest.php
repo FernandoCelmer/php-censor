@@ -100,8 +100,65 @@ class DatabaseSqliteTest extends TestCase
         }
 
         $this->assertSame(
-            7,
+            8,
             (int) $pdo->query('SELECT COUNT(*) FROM migrations')->fetchColumn()
         );
+    }
+
+    public function testWebhookSecretBackfillFillsOnlyMissingSecrets(): void
+    {
+        $configuration = $this->createConfiguration();
+        $databaseManager = new DatabaseManager($configuration);
+        $application = new Application($configuration, $databaseManager, new StoreRegistry($databaseManager));
+
+        restore_error_handler();
+        restore_exception_handler();
+
+        $this->migrate($application, ['--target' => '20261219000001']);
+
+        $pdo = $databaseManager->getConnection('write')->getPdo();
+        $pdo->exec("INSERT INTO project_groups (id, title, create_date) VALUES (1, 'Default', '2026-12-19 00:00:00')");
+
+        $insert = $pdo->prepare(
+            'INSERT INTO projects (title, reference, default_branch, type, create_date, webhook_secret) VALUES (?, ?, ?, ?, ?, ?)'
+        );
+
+        $insert->execute(['null', 'a/a', 'main', 'github', '2026-12-19 00:00:00', null]);
+        $insert->execute(['empty', 'b/b', 'main', 'github', '2026-12-19 00:00:00', '']);
+        $insert->execute(['kept', 'c/c', 'main', 'github', '2026-12-19 00:00:00', 'existing-secret']);
+
+        $this->migrate($application, []);
+
+        $secrets = $pdo->query('SELECT title, webhook_secret FROM projects')->fetchAll(PDO::FETCH_KEY_PAIR);
+
+        $this->assertMatchesRegularExpression('/^[0-9a-f]{64}$/', $secrets['null']);
+        $this->assertMatchesRegularExpression('/^[0-9a-f]{64}$/', $secrets['empty']);
+        $this->assertNotSame($secrets['null'], $secrets['empty']);
+        $this->assertSame('existing-secret', $secrets['kept']);
+
+        $this->migrate($application, []);
+
+        $this->assertSame(
+            $secrets,
+            $pdo->query('SELECT title, webhook_secret FROM projects')->fetchAll(PDO::FETCH_KEY_PAIR)
+        );
+    }
+
+    /**
+     * @param array<string, string> $options
+     */
+    private function migrate(Application $application, array $options): void
+    {
+        $input = [];
+
+        foreach ($options as $name => $value) {
+            $input[] = $name . '=' . $value;
+        }
+
+        new Migrate()
+            ->setConfig($application->createPhinxConfig())
+            ->setName('php-censor-migrations:migrate')
+            ->run(new ArgvInput($input), new ConsoleOutput(OutputInterface::VERBOSITY_QUIET))
+        ;
     }
 }

@@ -35,11 +35,12 @@ Secret management
 Migration for existing projects
 -------------------------------
 
-The migration adds the column empty, so every project created before it refuses webhooks with `403` until a secret is
-set. For each project that receives webhooks:
+The upgrade generates a random 256-bit secret for every project that has none, so existing projects keep a secret
+without any admin action. Until the provider is updated with it, deliveries are refused with `401 Unauthorized`. For
+each project that receives webhooks:
 
 1. Run the migrations (`./bin/console php-censor-migrations:migrate`).
-2. Open the project page as an administrator, expand "Webhooks" and click "Generate secret".
+2. Open the project page as an administrator and expand "Webhooks".
 3. Copy the secret into the provider:
    * GitHub: repository settings, Webhooks, edit the hook, "Secret".
    * GitLab: project settings, Webhooks, edit the hook, "Secret token".
