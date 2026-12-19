@@ -1,0 +1,85 @@
+.ap-commit-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.ap-commit-chip-sha {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 7px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-hover);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-decoration: none !important;
+    transition: border-color 150ms, background-color 150ms;
+}
+
+.ap-commit-chip-sha:hover,
+.ap-commit-chip-sha:focus {
+    border-color: var(--border-hover);
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.ap-commit-chip-copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 150ms, background-color 150ms, border-color 150ms;
+}
+
+.ap-commit-chip-copy:hover {
+    border-color: var(--border);
+    background: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+.ap-commit-chip-copy .ap-icon {
+    width: 14px;
+    height: 14px;
+}
+
+[data-ap-copy] .ap-copy-done,
+[data-ap-copy].is-copied .ap-copy-idle {
+    display: none;
+}
+
+[data-ap-copy].is-copied .ap-copy-done {
+    display: inline-block;
+    color: var(--status-ok);
+}
+
+.ap-tooltip {
+    position: fixed;
+    z-index: 2000;
+    max-width: 360px;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+    color: var(--text-primary);
+    font-size: var(--text-xs);
+    line-height: 1.45;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+}
+
+.ap-tooltip[hidden] {
+    display: none;
+}

@@ -76,6 +76,9 @@ $railItem = function (string $path, string $icon, string $label, string $short, 
     <link href="<?= $this->e($this->asset('css/tokens.css')); ?>" rel="stylesheet" type="text/css" />
     <link href="<?= $this->e($this->asset('css/components.css')); ?>" rel="stylesheet" type="text/css" />
     <link href="<?= $this->e($this->asset('css/shell.css')); ?>" rel="stylesheet" type="text/css" />
+    <link href="<?= $this->e($this->asset('css/ap-status-badge.css')); ?>" rel="stylesheet" type="text/css" />
+    <link href="<?= $this->e($this->asset('css/ap-commit-chip.css')); ?>" rel="stylesheet" type="text/css" />
+    <link href="<?= $this->e($this->asset('css/ap-row-menu.css')); ?>" rel="stylesheet" type="text/css" />
 
     <link href="<?= $this->e($this->asset('vendor/font-awesome/css/font-awesome.min.css')); ?>" rel="stylesheet" type="text/css" />
     <link href="<?= $this->e($this->asset('vendor/ionicons/css/ionicons.min.css')); ?>" rel="stylesheet" type="text/css" />
@@ -93,6 +96,7 @@ $railItem = function (string $path, string $icon, string $label, string $short, 
 
     <script src="<?= $this->e($this->asset('js/app.js')); ?>" type="text/javascript"></script>
     <script src="<?= $this->e($this->asset('js/shell.js')); ?>" defer></script>
+    <script src="<?= $this->e($this->asset('js/ap-ui.js')); ?>" defer></script>
     <script src="<?= $this->e($this->asset('js/forms.js')); ?>" defer></script>
 
     <script>
@@ -214,6 +218,9 @@ $railItem = function (string $path, string $icon, string $label, string $short, 
                     <a href="<?= $this->e($href); ?>" class="ap-panel-link<?= $active ? ' is-active' : ''; ?>"<?= $active ? ' aria-current="page"' : ''; ?>>
                         <?= $this->icon($icon, 'ap-icon'); ?>
                         <span><?= $this->e($label); ?></span>
+                        <?php if ($icon === 'hammer' && isset($contextProject['builds'])): ?>
+                            <span class="ap-panel-count"><?= (int) $contextProject['builds']; ?></span>
+                        <?php endif; ?>
                     </a>
                 <?php endforeach; ?>
             </nav>

@@ -1,0 +1,37 @@
+<?php
+
+use PHPCensor\Helper\Lang;
+use PHPCensor\Model\Build;
+use PHPCensor\Model\User;
+
+/**
+ * @var Build $build
+ * @var User  $user
+ * @var bool  $archived
+ */
+
+$buildUrl = APP_URL . 'build/view/' . $build->getId();
+$rebuildUrl = APP_URL . 'build/rebuild/' . $build->getId();
+$menuId = 'ap-row-menu-' . $build->getId();
+
+?>
+<div class="ap-row-menu">
+    <button type="button" class="ap-row-menu-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="<?= $menuId; ?>" aria-label="<?= $this->e(Lang::get('build_actions', $build->getId())); ?>">
+        <?= $this->icon('ellipsis'); ?>
+    </button>
+    <div class="ap-row-menu-list" id="<?= $menuId; ?>" role="menu" hidden>
+        <a role="menuitem" href="<?= $this->e($buildUrl); ?>"><?= $this->icon('eye'); ?><?= Lang::get('view_build'); ?></a>
+        <a role="menuitem" href="<?= $this->e($buildUrl . '#log'); ?>"><?= $this->icon('file-text'); ?><?= Lang::get('view_logs'); ?></a>
+        <?php if (empty($archived)): ?>
+            <a role="menuitem" href="<?= $this->e($rebuildUrl); ?>"><?= $this->icon('rotate-ccw'); ?><?= Lang::get('rebuild_now'); ?></a>
+            <?php if ($user->getIsAdmin()): ?>
+                <a role="menuitem" href="<?= $this->e($rebuildUrl . '?debug=1'); ?>"><?= $this->icon('bug'); ?><?= Lang::get('rebuild_now_debug'); ?></a>
+            <?php endif; ?>
+        <?php endif; ?>
+        <button type="button" role="menuitem" data-ap-copy="<?= $this->e($buildUrl); ?>"><?= $this->icon('link'); ?><span data-ap-copy-label data-ap-copied="<?= $this->e(Lang::get('copied')); ?>"><?= Lang::get('copy_build_link'); ?></span></button>
+        <?php if ($user->getIsAdmin()): ?>
+            <div class="ap-row-menu-divider" role="separator"></div>
+            <a role="menuitem" class="ap-row-menu-danger" href="<?= $this->e(APP_URL . 'build/delete/' . $build->getId()); ?>" data-ap-delete-build><?= $this->icon('trash-2'); ?><?= Lang::get('delete_build'); ?></a>
+        <?php endif; ?>
+    </div>
+</div>

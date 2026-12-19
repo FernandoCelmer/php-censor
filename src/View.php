@@ -82,6 +82,24 @@ class View
         return Icon::svg($name, $class);
     }
 
+    /**
+     * Render another view file with its own data, for shared fragments.
+     *
+     * @param array<string, mixed> $data
+     *
+     * @throws RuntimeException
+     */
+    public function partial(string $file, array $data = []): string
+    {
+        $view = new self($file);
+
+        foreach ($data as $key => $value) {
+            $view->{$key} = $value;
+        }
+
+        return $view->render();
+    }
+
     public function e(mixed $value): string
     {
         if (null === $value) {

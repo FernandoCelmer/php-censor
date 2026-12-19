@@ -1,0 +1,19 @@
+<?php
+
+use PHPCensor\Helper\Lang;
+use PHPCensor\Model\Build;
+
+/**
+ * @var Build $build
+ */
+
+[$modifier, $icon, $label] = match ((int) $build->getStatus()) {
+    Build::STATUS_PENDING => ['pending', 'clock', Lang::get('pending')],
+    Build::STATUS_RUNNING => ['running', 'loader-circle', Lang::get('running')],
+    Build::STATUS_SUCCESS => ['success', 'check', Lang::get('success')],
+    Build::STATUS_FAILED => ['failed', 'x', Lang::get('failed')],
+    default => ['unknown', 'circle-x', (string) $build->getStatus()],
+};
+
+?>
+<span class="ap-status-badge ap-status-badge--<?= $modifier; ?>"><?= $this->icon($icon, 'ap-icon ap-status-badge-icon'); ?><span><?= $this->e($label); ?></span></span>

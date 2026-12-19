@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace PHPCensor\Controller;
 
 use DateTime;
-use JasonGrimes\Paginator;
 use Override;
 use PHPCensor;
 use PHPCensor\BuildFactory;
@@ -15,6 +14,7 @@ use PHPCensor\Exception\SshKeygenUnavailableException;
 use PHPCensor\Form;
 use PHPCensor\Form\Element\Csrf;
 use PHPCensor\Helper\Branch;
+use PHPCensor\Helper\BuildFilter;
 use PHPCensor\Helper\Lang;
 use PHPCensor\Helper\SshKey;
 use PHPCensor\Model\Build;
@@ -27,13 +27,13 @@ use PHPCensor\Store\EnvironmentStore;
 use PHPCensor\Store\ProjectStore;
 use PHPCensor\View;
 use PHPCensor\WebController;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
 
 use function array_keys;
 use function array_merge;
-use function ceil;
-use function http_build_query;
+use function count;
 use function implode;
 use function in_array;
 use function is_dir;
@@ -41,9 +41,7 @@ use function is_string;
 use function ltrim;
 use function preg_match;
 use function sprintf;
-use function str_replace;
 use function trim;
-use function urldecode;
 
 /**
  * @author Dan Cryer <dan@block8.co.uk>
@@ -113,24 +111,28 @@ class ProjectController extends WebController
         );
     }
 
+    /**
+     * Rows and footer of the builds list, for the search, filters, sort, pagination and live refresh.
+     *
+     * @throws NotFoundException
+     */
     public function ajaxBuilds(int $projectId): Response
     {
-        $branch = $this->getParam('branch', '');
-        $environment = $this->getParam('environment', '');
-        $page = (int) $this->getParam('page', 1);
-        $perPage = (int) $this->getParam('per_page', 10);
-        $builds = $this->getLatestBuildsHtml(
-            $projectId,
-            $branch,
-            $environment,
-            ($page - 1) * $perPage,
-            $perPage
-        );
+        $project = $this->projectStore->getById($projectId);
 
-        $response = new Response();
-        $response->setContent($builds[0]);
+        if (empty($project)) {
+            throw new NotFoundException(Lang::get('project_x_not_found', $projectId));
+        }
 
-        return $response;
+        $list = $this->getBuildsList($project);
+
+        return new JsonResponse([
+            'rows' => $list['rows'],
+            'footer' => $list['footer'],
+            'total' => $list['total'],
+            'active' => $list['active'],
+            'query' => $list['filter']->toQuery(),
+        ]);
     }
 
     /**
@@ -142,9 +144,6 @@ class ProjectController extends WebController
      */
     public function view(int $projectId): string
     {
-        $branch = $this->getParam('branch', '');
-        $environment = $this->getParam('environment', '');
-        $page = (int) $this->getParam('page', 1);
         $project = $this->projectStore->getById($projectId);
 
         if (empty($project)) {
@@ -153,36 +152,27 @@ class ProjectController extends WebController
 
         /** @var PHPCensor\Model\User $user */
         $user = $this->getUser();
-        $perPage = $user->getFinalPerPage($this->configuration);
-        $builds = $this->getLatestBuildsHtml($projectId, $branch, $environment, ($page - 1) * $perPage, $perPage);
-        $pages = (0 === $builds[1])
-            ? 1
-            : (int) ceil($builds[1] / $perPage);
+        $list = $this->getBuildsList($project);
+        $filter = $list['filter'];
 
-        if ($page > $pages) {
-            $page = $pages;
-        }
-
-        $this->view->builds = $builds[0];
-        $this->view->total = $builds[1];
+        $this->view->rows = $list['rows'];
+        $this->view->footer = $list['footer'];
+        $this->view->total = $list['total'];
+        $this->view->active = $list['active'];
+        $this->view->filter = $filter;
         $this->view->project = $project;
-        $this->view->branch = urldecode((string) $branch);
         $this->view->branches = $this->projectStore->getKnownBranches($projectId);
-        $this->view->environment = urldecode((string) $environment);
         $this->view->environments = $project->getEnvironmentsNames();
-        $this->view->page = $page;
-        $this->view->perPage = $perPage;
-        $this->view->paginator = $this->getPaginatorHtml(
-            $projectId,
-            $branch,
-            $environment,
-            $builds[1],
-            $perPage,
-            $page
-        );
-        $this->view->user = $this->getUser();
+        $this->view->user = $user;
+
+        $header = new View('Project/view-actions');
+        $header->project = $project;
+        $header->user = $user;
+        $header->filter = $filter;
+        $header->csrfToken = $this->view->csrfToken ?? '';
 
         $this->layout->title = $project->getTitle();
+        $this->layout->actions = $header->render();
         $this->setProjectContext($projectId);
         $this->layout->subtitle = '';
         $this->layout->subtitleIcon = '';
@@ -191,45 +181,64 @@ class ProjectController extends WebController
             ['label' => $project->getTitle(), 'url' => null],
         ]);
 
-        if (!empty($this->view->environment)) {
-            $this->layout->subtitleIcon = 'gear';
-            $this->layout->subtitle = $this->view->environment;
-        } elseif (!empty($this->view->branch)) {
-            $this->layout->subtitleIcon = 'code-fork';
-            $this->layout->subtitle = $this->view->branch;
-        }
-
         return $this->view->render();
     }
 
-    protected function getPaginatorHtml(
-        int $projectId,
-        string $branch,
-        string $environment,
-        int $total,
-        int $perPage,
-        int $page,
-    ): string {
-        $view = new View('pagination');
+    /**
+     * Rendered rows and footer of the builds list for the current query string.
+     *
+     * @return array{filter: BuildFilter, rows: string, footer: string, total: int, active: bool}
+     */
+    protected function getBuildsList(Project $project): array
+    {
+        /** @var PHPCensor\Model\User $user */
+        $user = $this->getUser();
+        $filter = BuildFilter::fromParams($this->request->query->all(), $user->getFinalPerPage($this->configuration));
+        $environmentId = null;
 
-        $urlPattern = APP_URL . 'project/view/' . $projectId;
-        $params = [];
-        if (!empty($branch)) {
-            $params['branch'] = $branch;
+        if ('' !== $filter->environment) {
+            /** @var EnvironmentStore $environmentStore */
+            $environmentStore = $this->storeRegistry->get('Environment');
+            $environmentId = $environmentStore->getByNameAndProjectId($filter->environment, (int) $project->getId())?->getId();
         }
 
-        if (!empty($environment)) {
-            $params['environment'] = $environment;
+        $result = $this->buildStore->getProjectBuilds((int) $project->getId(), $filter, $environmentId);
+        $pages = $filter->pageCount($result['count']);
+
+        if ($filter->page > $pages) {
+            $filter = $filter->withPage($pages);
+            $result = $this->buildStore->getProjectBuilds((int) $project->getId(), $filter, $environmentId);
         }
 
-        $urlPattern = $urlPattern . '?' . str_replace(
-            '%28%3Anum%29',
-            '(:num)',
-            http_build_query(array_merge($params, ['page' => '(:num)']))
-        );
-        $view->paginator = new Paginator($total, $perPage, $page, $urlPattern);
+        $builds = [];
+        $active = false;
 
-        return $view->render();
+        foreach ($result['items'] as $item) {
+            $build = $this->buildFactory->getBuild($item);
+            $builds[] = $build;
+            $active = $active || in_array($build->getStatus(), [Build::STATUS_PENDING, Build::STATUS_RUNNING], true);
+        }
+
+        $rows = new View('Project/ajax-builds');
+        $rows->builds = $builds;
+        $rows->project = $project;
+        $rows->filter = $filter;
+        $rows->environmentStore = $this->storeRegistry->get('Environment');
+        $rows->user = $user;
+
+        $footer = new View('Project/builds-footer');
+        $footer->filter = $filter;
+        $footer->total = $result['count'];
+        $footer->count = count($builds);
+        $footer->baseUrl = APP_URL . 'project/view/' . $project->getId();
+
+        return [
+            'filter' => $filter,
+            'rows' => $rows->render(),
+            'footer' => $footer->render(),
+            'total' => $result['count'],
+            'active' => $active,
+        ];
     }
 
     /**
@@ -388,52 +397,6 @@ class ProjectController extends WebController
         $this->buildService->deleteOldByProject($projectId);
 
         return new RedirectResponse(APP_URL . 'project/view/' . $projectId);
-    }
-
-    /**
-     * Render latest builds for project as HTML table.
-     *
-     * @param int    $projectId
-     * @param string $branch      a urldecoded branch name
-     * @param string $environment a urldecoded environment name
-     * @param int    $start
-     * @param int    $perPage
-     *
-     * @return array
-     */
-    protected function getLatestBuildsHtml($projectId, $branch = '', $environment = '', $start = 0, $perPage = 10)
-    {
-        $criteria = ['project_id' => $projectId];
-
-        if (!empty($environment)) {
-            /** @var EnvironmentStore $environmentStore */
-            $environmentStore = $this->storeRegistry->get('Environment');
-            $environmentObject = $environmentStore->getByNameAndProjectId($environment, $projectId);
-            if ($environmentObject) {
-                $criteria['environment_id'] = $environmentObject->getId();
-            }
-        }
-
-        if (!empty($branch)) {
-            $criteria['branch'] = $branch;
-        }
-
-        $order = ['id' => 'DESC'];
-        $builds = $this->buildStore->getWhere($criteria, $perPage, $start, $order);
-        $view = new View('Project/ajax-builds');
-
-        foreach ($builds['items'] as &$build) {
-            $build = $this->buildFactory->getBuild($build);
-        }
-
-        $view->builds = $builds['items'];
-        $view->environmentStore = $this->storeRegistry->get('Environment');
-        $view->user = $this->getUser();
-
-        return [
-            $view->render(),
-            (int) $builds['count'],
-        ];
     }
 
     /**

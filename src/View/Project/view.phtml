@@ -1,270 +1,262 @@
 <?php
 
-use JasonGrimes\Paginator;
+use PHPCensor\Helper\BuildFilter;
 use PHPCensor\Helper\Lang;
 use PHPCensor\Helper\SshKey;
 use PHPCensor\Model\Project;
 use PHPCensor\Model\User;
 
 /**
- * @var Paginator $paginator
- * @var User      $user
- * @var string    $csrfToken
+ * @var Project     $project
+ * @var User        $user
+ * @var BuildFilter $filter
+ * @var string      $rows
+ * @var string      $footer
+ * @var int         $total
+ * @var bool        $active
+ * @var string[]    $branches
+ * @var string[]    $environments
  */
 
-?>
-<script>
-    var PROJECT_ID          = <?= $this->js((int) $project->getId()); ?>;
-    var PROJECT_ENVIRONMENT = <?= $this->js((string) $environment); ?>;
-    var PROJECT_BRANCH      = <?= $this->js((string) $branch); ?>;
-    var PER_PAGE            = <?= $this->js((int) $perPage); ?>;
-    var PAGE                = <?= $this->js((int) $page); ?>;
-</script>
+$baseUrl = APP_URL . 'project/view/' . $project->getId();
+$filterUrl = static function (array $overrides) use ($filter, $baseUrl): string {
+    $query = $filter->toQuery($overrides + ['page' => '']);
 
-<?php
-$buildUrl   = APP_URL . 'project/build/' . $project->getId();
-$buildQuery = !empty($environment)
-    ? ['type' => 'environment', 'id' => $environment]
-    : (!empty($branch) ? ['type' => 'branch', 'id' => $branch] : []);
-$buildLink = static function (array $extra = []) use ($buildUrl, $buildQuery): string {
-    $query = \array_merge($buildQuery, $extra);
-
-    return $buildUrl . ($query ? '?' . \http_build_query($query) : '');
+    return $baseUrl . ($query ? '?' . \http_build_query($query) : '');
 };
+$columns = [
+    'build' => [Lang::get('build_column'), true],
+    'status' => [Lang::get('status'), true],
+    'branch' => [Lang::get('branch'), true],
+    'commit' => [Lang::get('commit'), true],
+    'started' => [Lang::get('started'), true],
+    'duration' => [Lang::get('duration'), true],
+    'errors' => [Lang::get('errors_column'), true],
+    'new_errors' => [Lang::get('new_errors'), false],
+    'coverage' => [Lang::get('builds_coverage'), true],
+    'environment' => [Lang::get('environment'), false],
+    'source' => [Lang::get('build_source'), false],
+    'author' => [Lang::get('author'), false],
+];
+$statusLabels = [
+    'success' => [Lang::get('success'), 'check'],
+    'failed' => [Lang::get('failed'), 'x'],
+    'running' => [Lang::get('running'), 'loader-circle'],
+    'pending' => [Lang::get('pending'), 'clock'],
+];
+$branchLabel = '' !== $filter->environment
+    ? $filter->environment
+    : ('' !== $filter->branch ? $filter->branch : Lang::get('builds_all_branches'));
+$statusLabel = '' !== $filter->status ? $statusLabels[$filter->status][0] : Lang::get('all_statuses');
+$publicKey = $project->hasSshPrivateKey() ? (string) $project->getSshPublicKey() : '';
+$fingerprint = '' !== $publicKey ? SshKey::getFingerprint($publicKey) : null;
+$algorithm = '' !== $publicKey ? SshKey::getAlgorithm($publicKey) : null;
+$webhookTypes = [
+    Project::TYPE_GITHUB => ['github', 'webhooks_help_github'],
+    Project::TYPE_GITLAB => ['gitlab', 'webhooks_help_gitlab'],
+    Project::TYPE_BITBUCKET => ['bitbucket', 'webhooks_help_bitbucket'],
+    Project::TYPE_BITBUCKET_HG => ['bitbucket', 'webhooks_help_bitbucket'],
+    Project::TYPE_GOGS => ['gogs', 'webhooks_help_gogs'],
+];
+$webhook = $webhookTypes[$project->getType()] ?? null;
+$statusUrl = APP_URL . 'build-status/view/' . $project->getId() . '?branch=' . \rawurlencode((string) $project->getDefaultBranch());
+$statusImage = APP_URL . 'build-status/image/' . $project->getId() . '?branch=' . \rawurlencode((string) $project->getDefaultBranch()) . '&label=PHPCensor&style=flat-square';
+
 ?>
-<div class="ap-toolbar">
-    <div class="ap-toolbar-filter btn-group branch-btn">
-        <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <i class="fa fa-code-fork" aria-hidden="true"></i>
-            <?php if (!empty($environment)) {
-                echo $this->e(Lang::get('environment_x', $environment));
-            } elseif (!empty($branch)) {
-                echo $this->e(Lang::get('branch_x', $branch));
-            } else {
-                echo Lang::get('all');
-            } ?>
-            <span class="caret"></span>
-        </button>
+<link href="<?= $this->e($this->asset('css/project-builds.css')); ?>" rel="stylesheet" type="text/css" />
 
-        <ul class="dropdown-menu" role="menu">
-            <li><a href="<?= APP_URL; ?>project/view/<?= $project->getId(); ?>"><?= Lang::get('all'); ?></a></li>
-            <li class="divider"></li>
+<div class="ap-builds-page ap-plain-links"
+     data-builds-url="<?= $this->e(APP_URL . 'project/ajax-builds/' . $project->getId()); ?>"
+     data-base-url="<?= $this->e($baseUrl); ?>"
+     data-columns-key="<?= $this->e('ap.builds.columns.' . $user->getId()); ?>"
+     data-active="<?= $active ? '1' : '0'; ?>"
+     data-load-error="<?= $this->e(Lang::get('builds_load_failed')); ?>">
 
-            <?php if (!empty($environments)): ?>
-                <?php foreach ($environments as $currentEnvironment) : ?>
-                    <li <?= ($currentEnvironment == $environment) ? 'class="active"' : ''; ?>>
-                        <a href="<?= APP_URL; ?>project/view/<?= $project->getId(); ?>?environment=<?= urlencode($currentEnvironment); ?>">
-                            <i class="fa fa-cog"></i><?= $this->e($currentEnvironment); ?>
-                        </a>
-                    </li>
-                <?php endforeach; ?>
-                <li class="divider"></li>
+    <form class="ap-builds-toolbar" method="get" action="<?= $this->e($baseUrl); ?>" role="search">
+        <label class="ap-builds-search">
+            <?= $this->icon('search'); ?>
+            <span class="sr-only"><?= Lang::get('search_builds'); ?></span>
+            <input type="search" name="q" value="<?= $this->e($filter->search); ?>" placeholder="<?= $this->e(Lang::get('search_builds')); ?>" autocomplete="off" maxlength="<?= BuildFilter::MAX_SEARCH_LENGTH; ?>" data-builds-search>
+        </label>
+        <?php foreach (['branch' => $filter->branch, 'environment' => $filter->environment, 'status' => $filter->status, 'order' => BuildFilter::ORDER_ASC === $filter->order ? $filter->order : ''] as $name => $value): ?>
+            <?php if ('' !== $value): ?>
+                <input type="hidden" name="<?= $name; ?>" value="<?= $this->e($value); ?>">
             <?php endif; ?>
+        <?php endforeach; ?>
 
-            <?php foreach ($branches as $currentBranch) : ?>
-                <li <?= ($currentBranch == $branch) ? 'class="active"' : ''; ?>>
-                    <a href="<?= APP_URL; ?>project/view/<?= $project->getId(); ?>?branch=<?= urlencode($currentBranch); ?>">
-                        <i class="fa fa-code-fork"></i><?= $this->e($currentBranch); ?>
-                    </a>
-                </li>
-            <?php endforeach; ?>
-        </ul>
-    </div>
-
-    <div class="ap-toolbar-actions">
-        <?php if (!$project->getArchived()): ?>
-            <a class="btn btn-success" id="build-now" href="<?= $this->e($buildLink()); ?>">
-                <i class="fa fa-play" aria-hidden="true"></i>
-                <?= Lang::get('build_now'); ?>
-            </a>
-
-            <?php if ($user->getIsAdmin()): ?>
-                <a class="btn btn-default" href="<?= $this->e($buildLink(['debug' => 1])); ?>">
-                    <?= Lang::get('build_now_debug'); ?>
-                </a>
-            <?php endif; ?>
-        <?php endif; ?>
-
-        <a class="btn btn-default" href="<?= APP_URL . 'project/edit/' . $project->getId(); ?>">
-            <?= Lang::get('edit_project'); ?>
-        </a>
-
-        <div class="btn-group">
-            <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                <i class="fa fa-ellipsis-h" aria-hidden="true"></i>
-                <?= Lang::get('more_actions'); ?>
+        <div class="btn-group ap-builds-filter">
+            <button type="button" class="ap-btn ap-btn-secondary dropdown-toggle<?= '' !== $filter->branch || '' !== $filter->environment ? ' is-filtered' : ''; ?>" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <?= $this->icon('git-branch'); ?><span class="ap-btn-label"><?= $this->e($branchLabel); ?></span><?= $this->icon('chevron-down', 'ap-icon ap-caret'); ?>
             </button>
-
-            <ul class="dropdown-menu dropdown-menu-right" role="menu">
-                <li>
-                    <form method="POST" action="<?= APP_URL . 'project/clone/' . $project->getId(); ?>" class="ap-inline">
-                        <input type="hidden" name="_csrf" value="<?= $this->e($csrfToken ?? ''); ?>">
-                        <button type="submit" class="btn btn-default"><?= Lang::get('clone_project'); ?></button>
-                    </form>
-                </li>
-
-                <?php if ($user->getIsAdmin()): ?>
-                    <li class="divider"></li>
-                    <li><a href="#" id="delete-old-builds"><?= Lang::get('delete_old_builds'); ?></a></li>
-                    <li><a href="#" id="delete-all-builds"><?= Lang::get('delete_all_builds'); ?></a></li>
-                    <li class="divider"></li>
-                    <li class="ap-menu-danger"><a href="#" id="delete-project"><?= Lang::get('delete_project'); ?></a></li>
+            <ul class="dropdown-menu ap-menu-list ap-menu-scroll">
+                <li<?= '' === $filter->branch && '' === $filter->environment ? ' class="active"' : ''; ?>><a href="<?= $this->e($filterUrl(['branch' => '', 'environment' => ''])); ?>" data-builds-link><?= Lang::get('builds_all_branches'); ?></a></li>
+                <?php if ($environments): ?>
+                    <li class="divider" role="separator"></li>
+                    <li class="dropdown-header"><?= Lang::get('environment'); ?></li>
+                    <?php foreach ($environments as $name): ?>
+                        <li<?= $name === $filter->environment ? ' class="active"' : ''; ?>><a href="<?= $this->e($filterUrl(['environment' => $name, 'branch' => ''])); ?>" data-builds-link><?= $this->icon('settings'); ?><?= $this->e($name); ?></a></li>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+                <?php if ($branches): ?>
+                    <li class="divider" role="separator"></li>
+                    <li class="dropdown-header"><?= Lang::get('branch'); ?></li>
+                    <?php foreach ($branches as $name): ?>
+                        <li<?= $name === $filter->branch ? ' class="active"' : ''; ?>><a href="<?= $this->e($filterUrl(['branch' => $name, 'environment' => ''])); ?>" data-builds-link><?= $this->icon('git-branch'); ?><span class="ap-truncate"><?= $this->e($name); ?></span></a></li>
+                    <?php endforeach; ?>
                 <?php endif; ?>
             </ul>
         </div>
-    </div>
-</div>
 
-<div class="ap-project-layout">
-    <div class="ap-project-main">
-        <div class="box ap-builds">
-            <div class="box-header">
-                <h3 class="box-title"><?= Lang::get('builds'); ?> (<?= $total; ?>)</h3>
+        <div class="btn-group ap-builds-filter">
+            <button type="button" class="ap-btn ap-btn-secondary dropdown-toggle<?= '' !== $filter->status ? ' is-filtered' : ''; ?>" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <?= $this->icon('circle-check'); ?><span class="ap-btn-label"><?= $this->e($statusLabel); ?></span><?= $this->icon('chevron-down', 'ap-icon ap-caret'); ?>
+            </button>
+            <ul class="dropdown-menu ap-menu-list">
+                <li<?= '' === $filter->status ? ' class="active"' : ''; ?>><a href="<?= $this->e($filterUrl(['status' => ''])); ?>" data-builds-link><?= Lang::get('all_statuses'); ?></a></li>
+                <li class="divider" role="separator"></li>
+                <?php foreach ($statusLabels as $key => [$label, $icon]): ?>
+                    <li<?= $key === $filter->status ? ' class="active"' : ''; ?>><a href="<?= $this->e($filterUrl(['status' => $key])); ?>" data-builds-link><?= $this->icon($icon, 'ap-icon ap-status-icon ap-status-icon--' . $key); ?><?= $this->e($label); ?></a></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+
+        <?php if ($filter->hasFilters()): ?>
+            <a class="ap-btn ap-btn-ghost" href="<?= $this->e($baseUrl); ?>" data-builds-clear><?= $this->icon('x'); ?><span><?= Lang::get('clear_filters'); ?></span></a>
+        <?php endif; ?>
+
+        <div class="btn-group ap-builds-columns">
+            <button type="button" class="ap-btn ap-btn-secondary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <?= $this->icon('columns-3'); ?><span class="ap-btn-label"><?= Lang::get('columns'); ?></span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-right ap-menu-list ap-columns-menu">
+                <?php foreach ($columns as $key => [$label, $visible]): ?>
+                    <label class="ap-columns-option">
+                        <input type="checkbox" value="<?= $key; ?>" data-column-toggle data-default="<?= $visible ? '1' : '0'; ?>"<?= $visible ? ' checked' : ''; ?>>
+                        <span><?= $this->e($label); ?></span>
+                    </label>
+                <?php endforeach; ?>
+                <div class="ap-row-menu-divider" role="separator"></div>
+                <button type="button" class="ap-columns-reset" data-columns-reset><?= $this->icon('rotate-ccw'); ?><?= Lang::get('reset_to_default'); ?></button>
             </div>
-            <div class="ap-table-scroll">
-            <table class="table table-hover ap-table-stack">
+        </div>
+    </form>
+
+    <div class="ap-builds-card">
+        <div class="ap-builds-scroll">
+            <table class="ap-builds-table<?php foreach ($columns as $key => [, $visible]) { echo $visible ? '' : ' hide-' . $key; } ?>" data-builds-table>
                 <thead>
                 <tr>
-                    <th><?= Lang::get('id'); ?></th>
-                    <th><?= Lang::get('status'); ?></th>
-                    <th><?= Lang::get('date'); ?></th>
-                    <th><?= Lang::get('build_source'); ?></th>
-                    <th><?= Lang::get('commit'); ?></th>
-                    <th><?= Lang::get('branch'); ?></th>
-                    <th><?= Lang::get('environment'); ?></th>
-                    <th><?= Lang::get('duration'); ?></th>
-                    <th><?= Lang::get('total_errors'); ?></th>
-                    <th><?= Lang::get('new_errors'); ?></th>
-                    <th><?= Lang::get('test_coverage'); ?></th>
-                    <th></th>
+                    <?php foreach ($columns as $key => [$label]): ?>
+                        <?php if ('started' === $key): ?>
+                            <th data-col="started" aria-sort="<?= BuildFilter::ORDER_ASC === $filter->order ? 'ascending' : 'descending'; ?>">
+                                <a class="ap-sort" href="<?= $this->e($filterUrl(['order' => BuildFilter::ORDER_ASC === $filter->order ? '' : BuildFilter::ORDER_ASC])); ?>" data-builds-link data-ap-tooltip="<?= $this->e(Lang::get('sort_by_started')); ?>">
+                                    <?= $this->e($label); ?><?= $this->icon(BuildFilter::ORDER_ASC === $filter->order ? 'arrow-up' : 'arrow-down'); ?>
+                                </a>
+                            </th>
+                        <?php else: ?>
+                            <th data-col="<?= $key; ?>"><?= $this->e($label); ?></th>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                    <th data-col="actions"><span class="sr-only"><?= Lang::get('builds_actions'); ?></span></th>
                 </tr>
                 </thead>
-                <tbody id="latest-builds">
-                    <?= $builds; ?>
+                <tbody id="latest-builds" aria-live="polite">
+                    <?= $rows; ?>
                 </tbody>
             </table>
-            </div>
-            <?php if (!$project->getArchived()): ?>
-                <div class="ap-empty-action ap-builds-cta">
-                    <a class="btn btn-success" href="<?= $this->e($buildLink()); ?>">
-                        <i class="fa fa-play" aria-hidden="true"></i>
-                        <?= Lang::get('build_now'); ?>
-                    </a>
-                </div>
-            <?php endif; ?>
         </div>
-        <div id="paginator">
-            <?= $paginator; ?>
+        <div class="ap-builds-footer" data-builds-footer>
+            <?= $footer; ?>
         </div>
     </div>
 
-    <div class="ap-project-side">
-
-        <?php if ($project->getAllowPublicStatus()): ?>
-            <div class="box">
-                <div class="box-header">
-                    <h4 class="box-title"><?= Lang::get('public_status_title'); ?></h4>
-                </div>
-
-                <div class="box-body">
-                    <span class="ap-break">
-                        <a href="<?= $this->e(APP_URL . 'build-status/view/' . $project->getId() . '?branch=' . $project->getDefaultBranch()); ?>">
-                            <img src="<?= $this->e(APP_URL . 'build-status/image/' . $project->getId() . '?branch=' . $project->getDefaultBranch() . '&label=PHPCensor&style=flat-square'); ?>" />
-                        </a>
-
-                        <br /><br />
-                        <?= Lang::get('public_status_image'); ?>:<br /><strong><?= $this->e(APP_URL . 'build-status/image/' . $project->getId() . '?branch=' . $project->getDefaultBranch() . '&label=PHPCensor&style=flat-square'); ?></strong>
-
-                        <br /><br />
-                        <?= Lang::get('public_status_page'); ?>:<br /><strong><?= $this->e(APP_URL . 'build-status/view/' . $project->getId() . '?branch=' . $project->getDefaultBranch()); ?></strong>
-                    </span>
-                </div>
-            </div>
-        <?php endif; ?>
-
-        <?php if (\in_array($project->getType(), [
-            Project::TYPE_GITHUB,
-            Project::TYPE_GITLAB,
-            Project::TYPE_BITBUCKET,
-            Project::TYPE_BITBUCKET_HG,
-            Project::TYPE_GOGS,
-        ])): ?>
-            <div class="box">
-                <div class="box-header">
-                    <h4 class="box-title"><?= Lang::get('webhooks'); ?></h4>
-                </div>
-
-                <div class="box-body">
-                    <?php switch ($project->getType()) {
-                        case Project::TYPE_GITHUB:
-                            $url = APP_URL . 'webhook/github/' . $project->getId();
-                            echo Lang::get('webhooks_help_github', $this->e($project->getReference()));
-                            break;
-
-                        case Project::TYPE_GITLAB:
-                            $url = APP_URL. 'webhook/gitlab/' . $project->getId();
-                            echo Lang::get('webhooks_help_gitlab');
-                            break;
-
-                        case Project::TYPE_BITBUCKET:
-                        case Project::TYPE_BITBUCKET_HG:
-                            $url = APP_URL . 'webhook/bitbucket/' . $project->getId();
-                            echo Lang::get('webhooks_help_bitbucket', $this->e($project->getReference()));
-                            break;
-                        case Project::TYPE_GOGS:
-                            $url = APP_URL . 'webhook/gogs/' . $project->getId();
-                            echo Lang::get('webhooks_help_gogs', $this->e($project->getReference()));
-                            break;
-                    } ?>
-                    <br><br><strong class="ap-break"><?= $this->e($url); ?></strong>
-                </div>
-            </div>
-        <?php endif; ?>
-
-        <?php if ($project->hasSshPrivateKey() && $project->getSshPublicKey()): ?>
-            <div class="box">
-                <div class="box-header">
-                    <h3 class="box-title"><?= Lang::get('public_key'); ?></h3>
-                </div>
-                <div class="box-body">
-                    <p id="project-ssh-public-key" class="ap-break"><?= $this->e($project->getSshPublicKey()); ?></p>
-                    <?php if ($fingerprint = SshKey::getFingerprint($project->getSshPublicKey())): ?>
-                        <p><strong><?= Lang::get('public_key_fingerprint'); ?></strong> <code><?= $this->e($fingerprint); ?></code></p>
+    <?php if ('' !== $publicKey): ?>
+        <section class="ap-accordion" data-accordion>
+            <div class="ap-accordion-head">
+                <button type="button" class="ap-accordion-toggle" aria-expanded="false" aria-controls="ap-public-key">
+                    <?= $this->icon('chevron-right', 'ap-icon ap-accordion-chevron'); ?>
+                    <?= $this->icon('key-round'); ?>
+                    <span class="ap-accordion-title"><?= Lang::get('public_key'); ?></span>
+                    <?php if ($algorithm): ?>
+                        <span class="ap-chip"><?= $this->e($algorithm); ?></span>
                     <?php endif; ?>
-                    <button type="button" class="btn btn-default btn-sm js-copy-to-clipboard" data-copy-target="#project-ssh-public-key"
-                        data-copied-caption="<?= $this->e(Lang::get('copied')); ?>">
-                        <i class="fa fa-clipboard"></i> <?= Lang::get('copy_to_clipboard'); ?>
-                    </button>
-                </div>
+                </button>
+                <button type="button" class="ap-btn ap-btn-secondary ap-btn-sm" data-ap-copy="<?= $this->e($publicKey); ?>">
+                    <?= $this->icon('copy', 'ap-icon ap-copy-idle'); ?><?= $this->icon('check', 'ap-icon ap-copy-done'); ?>
+                    <span data-ap-copy-label data-ap-copied="<?= $this->e(Lang::get('copied')); ?>"><?= Lang::get('copy_key'); ?></span>
+                </button>
             </div>
-        <?php endif; ?>
-    </div>
+            <div class="ap-accordion-body" id="ap-public-key" hidden>
+                <pre class="ap-key-block"><?= $this->e($publicKey); ?></pre>
+                <?php if ($fingerprint): ?>
+                    <div class="ap-key-fingerprint">
+                        <span class="ap-key-label"><?= Lang::get('public_key_fingerprint'); ?></span>
+                        <code><?= $this->e($fingerprint); ?></code>
+                        <button type="button" class="ap-btn ap-btn-secondary ap-btn-sm" data-ap-copy="<?= $this->e($fingerprint); ?>">
+                            <?= $this->icon('copy', 'ap-icon ap-copy-idle'); ?><?= $this->icon('check', 'ap-icon ap-copy-done'); ?>
+                            <span data-ap-copy-label data-ap-copied="<?= $this->e(Lang::get('copied')); ?>"><?= Lang::get('copy_fingerprint'); ?></span>
+                        </button>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </section>
+    <?php endif; ?>
+
+    <?php if ($webhook): ?>
+        <?php $webhookUrl = APP_URL . 'webhook/' . $webhook[0] . '/' . $project->getId(); ?>
+        <section class="ap-accordion" data-accordion>
+            <div class="ap-accordion-head">
+                <button type="button" class="ap-accordion-toggle" aria-expanded="false" aria-controls="ap-webhooks">
+                    <?= $this->icon('chevron-right', 'ap-icon ap-accordion-chevron'); ?>
+                    <?= $this->icon('webhook'); ?>
+                    <span class="ap-accordion-title"><?= Lang::get('webhooks'); ?></span>
+                </button>
+                <button type="button" class="ap-btn ap-btn-secondary ap-btn-sm" data-ap-copy="<?= $this->e($webhookUrl); ?>">
+                    <?= $this->icon('copy', 'ap-icon ap-copy-idle'); ?><?= $this->icon('check', 'ap-icon ap-copy-done'); ?>
+                    <span data-ap-copy-label data-ap-copied="<?= $this->e(Lang::get('copied')); ?>"><?= Lang::get('copy_to_clipboard'); ?></span>
+                </button>
+            </div>
+            <div class="ap-accordion-body" id="ap-webhooks" hidden>
+                <p><?= Lang::get($webhook[1], $this->e($project->getReference())); ?></p>
+                <pre class="ap-key-block"><?= $this->e($webhookUrl); ?></pre>
+            </div>
+        </section>
+    <?php endif; ?>
+
+    <?php if ($project->getAllowPublicStatus()): ?>
+        <section class="ap-accordion" data-accordion>
+            <div class="ap-accordion-head">
+                <button type="button" class="ap-accordion-toggle" aria-expanded="false" aria-controls="ap-public-status">
+                    <?= $this->icon('chevron-right', 'ap-icon ap-accordion-chevron'); ?>
+                    <?= $this->icon('globe'); ?>
+                    <span class="ap-accordion-title"><?= Lang::get('public_status_title'); ?></span>
+                </button>
+            </div>
+            <div class="ap-accordion-body" id="ap-public-status" hidden>
+                <a href="<?= $this->e($statusUrl); ?>"><img src="<?= $this->e($statusImage); ?>" alt="<?= $this->e(Lang::get('public_status_title')); ?>"></a>
+                <p class="ap-key-label"><?= Lang::get('public_status_image'); ?></p>
+                <pre class="ap-key-block"><?= $this->e($statusImage); ?></pre>
+                <p class="ap-key-label"><?= Lang::get('public_status_page'); ?></p>
+                <pre class="ap-key-block"><?= $this->e($statusUrl); ?></pre>
+            </div>
+        </section>
+    <?php endif; ?>
 </div>
 
+<script src="<?= $this->e($this->asset('js/project-builds.js')); ?>" defer></script>
 <script>
-    $(function() {
-        $('#delete-project').on('click', function (e) {
-            e.preventDefault();
-            confirmDelete(<?= $this->js(APP_URL . 'project/delete/' . $project->getId()); ?>)
-                .onCloseConfirmed = function () {window.location = '/'};
-        });
+    $(function () {
+        var confirmAndLeave = function (selector, url, target) {
+            $(selector).on('click', function (e) {
+                e.preventDefault();
+                confirmDelete(url).onCloseConfirmed = function () {
+                    window.location = target;
+                };
+            });
+        };
 
-        $('#delete-page-builds').on('click', function (e) {
-            e.preventDefault();
-            confirmDelete(<?= $this->js(APP_URL . 'project/delete/' . $project->getId()); ?>)
-                .onCloseConfirmed = function () {window.location = '/'};
-        });
-
-        $('#delete-old-builds').on('click', function (e) {
-            e.preventDefault();
-            confirmDelete(<?= $this->js(APP_URL . 'project/delete-old-builds/' . $project->getId()); ?>)
-                .onCloseConfirmed = function () {window.location = '/'};
-        });
-
-        $('#delete-all-builds').on('click', function (e) {
-            e.preventDefault();
-            confirmDelete(<?= $this->js(APP_URL . 'project/delete-all-builds/' . $project->getId()); ?>)
-                .onCloseConfirmed = function () {window.location = '/'};
-        });
-    })
+        confirmAndLeave('#delete-project', <?= $this->js(APP_URL . 'project/delete/' . $project->getId()); ?>, <?= $this->js(APP_URL); ?>);
+        confirmAndLeave('#delete-old-builds', <?= $this->js(APP_URL . 'project/delete-old-builds/' . $project->getId()); ?>, <?= $this->js($baseUrl); ?>);
+        confirmAndLeave('#delete-all-builds', <?= $this->js(APP_URL . 'project/delete-all-builds/' . $project->getId()); ?>, <?= $this->js($baseUrl); ?>);
+    });
 </script>

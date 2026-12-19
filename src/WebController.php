@@ -61,6 +61,7 @@ abstract class WebController extends Controller
             'title' => $project->getTitle(),
             'public' => (bool) $project->getAllowPublicStatus(),
             'defaultBranch' => (string) $project->getDefaultBranch(),
+            'builds' => $this->storeRegistry->get('Build')->countByProject($projectId),
         ];
     }
 

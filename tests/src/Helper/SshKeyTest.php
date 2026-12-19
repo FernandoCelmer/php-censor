@@ -343,4 +343,15 @@ class SshKeyTest extends TestCase
         $this->assertSame("a\nb\n", SshKey::normalizePrivateKey("a\r\nb"));
         $this->assertSame("a\nb\n", SshKey::normalizePrivateKey("\na\nb\n\n"));
     }
+
+    public function testGetAlgorithm(): void
+    {
+        $this->assertSame('ED25519', SshKey::getAlgorithm('ssh-ed25519 AAAAC3Nza key@host'));
+        $this->assertSame('RSA', SshKey::getAlgorithm('ssh-rsa AAAAB3Nza'));
+        $this->assertSame('ECDSA', SshKey::getAlgorithm('ecdsa-sha2-nistp256 AAAAE2Vj'));
+        $this->assertSame('ED25519-SK', SshKey::getAlgorithm('sk-ssh-ed25519@openssh.com AAAA'));
+        $this->assertNull(SshKey::getAlgorithm(''));
+        $this->assertNull(SshKey::getAlgorithm(null));
+        $this->assertNull(SshKey::getAlgorithm('unknown AAAA'));
+    }
 }

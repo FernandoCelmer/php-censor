@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Tests\PHPCensor;
 
 use DateTime;
-use JasonGrimes\Paginator;
+use PHPCensor\Helper\BuildFilter;
 use PHPCensor\Model\Build;
 use PHPCensor\Model\Project;
 use PHPCensor\Model\User;
@@ -111,30 +111,38 @@ class ViewCsrfTest extends TestCase
         $view = new View('Project/view');
         $view->project = $project;
         $view->user = $user;
-        $view->environment = '';
-        $view->branch = '';
+        $view->filter = new BuildFilter();
         $view->environments = [];
         $view->branches = [];
-        $view->builds = '';
+        $view->rows = '';
+        $view->footer = '';
         $view->total = 0;
-        $view->paginator = new Paginator(0, 10, 1, '?page=(:num)');
-        $view->perPage = 10;
-        $view->page = 1;
-        $view->csrfToken = 'clone-csrf-token';
+        $view->active = false;
 
         $rendered = $view->render();
 
+        $this->assertStringContainsString('confirmDelete(', $rendered);
+        $this->assertStringContainsString('#delete-all-builds', $rendered);
+
+        $actions = new View('Project/view-actions');
+        $actions->project = $project;
+        $actions->user = $user;
+        $actions->filter = new BuildFilter();
+        $actions->csrfToken = 'clone-csrf-token';
+
+        $header = $actions->render();
+
         $this->assertStringContainsString(
-            '<form method="POST" action="' . APP_URL . 'project/clone/7" class="ap-inline">',
-            $rendered
+            '<form method="POST" action="' . APP_URL . 'project/clone/7">',
+            $header
         );
         $this->assertStringContainsString(
             '<input type="hidden" name="_csrf" value="clone-csrf-token">',
-            $rendered
+            $header
         );
-        $this->assertStringContainsString('<button type="submit" class="btn btn-default">', $rendered);
-        $this->assertStringNotContainsString('href="' . APP_URL . 'project/clone/7"', $rendered);
-        $this->assertStringContainsString('confirmDelete(', $rendered);
+        $this->assertStringContainsString('<button type="submit">', $header);
+        $this->assertStringNotContainsString('href="' . APP_URL . 'project/clone/7"', $header);
+        $this->assertStringContainsString('id="delete-project"', $header);
     }
 
     public function testUserIndexViewRemovesDataCsrfAndUsesUnifiedConfirmDelete(): void
@@ -202,11 +210,12 @@ class ViewCsrfTest extends TestCase
 
         $ajaxBuildsView = new View('Project/ajax-builds');
         $ajaxBuildsView->user = $admin;
+        $ajaxBuildsView->project = $this->createStub(Project::class);
+        $ajaxBuildsView->filter = new BuildFilter();
         $ajaxBuildsView->builds = [$build];
         $ajaxBuildsView->environmentStore = $this->createStub(EnvironmentStore::class);
         $ajaxBuildsHtml = $ajaxBuildsView->render();
 
-        $this->assertStringContainsString('href="' . APP_URL . 'build/delete/11"', $ajaxBuildsHtml);
-        $this->assertStringContainsString('confirmDelete(e.currentTarget.href)', $ajaxBuildsHtml);
+        $this->assertStringContainsString('href="' . APP_URL . 'build/delete/11" data-ap-delete-build', $ajaxBuildsHtml);
     }
 }

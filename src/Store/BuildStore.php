@@ -7,6 +7,7 @@ namespace PHPCensor\Store;
 use Exception;
 use PDO;
 use PHPCensor\Exception\HttpException;
+use PHPCensor\Helper\BuildFilter;
 use PHPCensor\Model\Build;
 use PHPCensor\Model\BuildMeta;
 use PHPCensor\Model\Project;
@@ -17,6 +18,7 @@ use function array_filter;
 use function array_map;
 use function array_reverse;
 use function count;
+use function implode;
 use function json_decode;
 
 /**
@@ -273,6 +275,46 @@ class BuildStore extends Store
         }
 
         return ['items' => [], 'count' => 0];
+    }
+
+    public function countByProject(int $projectId): int
+    {
+        $stmt = $this->databaseManager->getConnection('read')->prepare(
+            'SELECT COUNT(*) FROM {{' . $this->tableName . '}} WHERE {{project_id}} = ?'
+        );
+        $stmt->execute([$projectId]);
+
+        return (int) $stmt->fetchColumn();
+    }
+
+    /**
+     * Builds of a project matching the search, filters, sort and page of the builds list.
+     *
+     * @return array{items: list<Build>, count: int}
+     */
+    public function getProjectBuilds(int $projectId, BuildFilter $filter, ?int $environmentId = null): array
+    {
+        [$where, $params] = $filter->conditions($projectId, $environmentId);
+        $whereSql = ' WHERE ' . implode(' AND ', $where);
+        $direction = BuildFilter::ORDER_ASC === $filter->order ? 'ASC' : 'DESC';
+        $connection = $this->databaseManager->getConnection('read');
+
+        $stmt = $connection->prepare('SELECT COUNT(*) AS {{count}} FROM {{' . $this->tableName . '}}' . $whereSql);
+        $stmt->execute($params);
+        $count = (int) $stmt->fetchColumn();
+
+        $query = 'SELECT * FROM {{' . $this->tableName . '}}' . $whereSql
+            . ' ORDER BY {{create_date}} ' . $direction . ', {{id}} ' . $direction
+            . ' LIMIT ' . $filter->perPage . ' OFFSET ' . $filter->offset();
+        $stmt = $connection->prepare($query);
+        $stmt->execute($params);
+        $items = [];
+
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $data) {
+            $items[] = new Build($this->storeRegistry, $data);
+        }
+
+        return ['items' => $items, 'count' => $count];
     }
 
     /**
