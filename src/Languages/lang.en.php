@@ -11,6 +11,7 @@ return [
     // Log in:
     'log_in_to_app' => 'Log in to Action CI PHP',
     'login_error' => 'Incorrect email address or password',
+    'login_throttled' => 'Too many failed sign-in attempts. Please wait and try again later.',
     'forgotten_password_link' => 'Forgotten your password?',
     'login_with' => 'Sign in with %s',
     'openid_error_generic' => 'Sign-in via %s failed. Please try again.',

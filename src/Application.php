@@ -11,6 +11,7 @@ use PHPCensor\Http\ActionArguments;
 use PHPCensor\Http\Router;
 use PHPCensor\Model\User;
 use PHPCensor\Security\SecurityHeaders;
+use PHPCensor\Security\SessionPolicy;
 use PHPCensor\Store\UserStore;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -63,9 +64,17 @@ class Application
         $session = $this->session;
 
         // Inlined as a closure to fix "using $this when not in object context" on 5.3
-        $validateSession = function () use ($session) {
+        $sessionPolicy = SessionPolicy::fromConfiguration($this->configuration);
+
+        $validateSession = function () use ($session, $sessionPolicy) {
             $sessionUserId = $session->get('php-censor-user-id');
             if (!empty($sessionUserId)) {
+                if ($sessionPolicy->isExpired($session)) {
+                    $session->invalidate();
+
+                    return false;
+                }
+
                 $user = $this->storeRegistry->get('User')->getById((int) $sessionUserId);
 
                 if ($user) {

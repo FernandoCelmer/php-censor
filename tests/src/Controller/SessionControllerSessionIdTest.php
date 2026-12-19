@@ -13,6 +13,7 @@ use PHPCensor\Model\User;
 use PHPCensor\Security\Authentication\Service;
 use PHPCensor\Security\Authentication\UserProvider\Internal;
 use PHPCensor\Security\CsrfTokenManager;
+use PHPCensor\Security\LoginThrottle\LoginThrottle;
 use PHPCensor\Store\UserStore;
 use PHPCensor\StoreRegistry;
 use PHPCensor\View;
@@ -24,6 +25,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
+use Tests\PHPCensor\Security\LoginThrottle\InMemoryAttemptStorage;
 
 use function date;
 use function md5;
@@ -86,6 +88,7 @@ class SessionControllerSessionIdTest extends TestCase
             public function init(): void
             {
                 $this->userStore = $this->storeRegistry->get('User');
+                $this->loginThrottle = new LoginThrottle(new InMemoryAttemptStorage());
                 $this->authentication = new Service($this->configuration, $this->storeRegistry, [
                     'internal' => new Internal($this->storeRegistry, 'internal', ['type' => 'internal']),
                 ]);
