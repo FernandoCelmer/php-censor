@@ -111,3 +111,15 @@ php -S 127.0.0.1:8080 -t public public/index.php
 
 If you want to install Action CI PHP as a Docker container, you can use
 [php-censor/docker-php-censor](https://github.com/php-censor/docker-php-censor) project.
+
+### Image pinning
+
+The Dockerfiles and the compose files in `docker/` reference every base image by tag and SHA-256 digest, so a build always pulls the same bytes. Dependabot opens a weekly pull request when a newer image exists.
+
+To refresh a digest by hand:
+
+```bash
+docker buildx imagetools inspect mysql:lts | grep '^Digest:'
+```
+
+Replace the digest after the `@` in the Dockerfile or compose file and run the stack once before merging.

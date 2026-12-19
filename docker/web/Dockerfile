@@ -1,4 +1,4 @@
-FROM php:8.4-fpm-alpine
+FROM php:8.4-fpm-alpine@sha256:ff9e382560ae37f74671aacae0803d72bb60604a6b06e196be4adc3bf80a9b5c
 
 LABEL org.opencontainers.image.authors="Dmitry Khomutov <poisoncorpsee@gmail.com>"
 

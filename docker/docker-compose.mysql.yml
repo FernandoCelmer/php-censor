@@ -2,7 +2,7 @@ name: php-censor-mysql
 
 services:
   db:
-    image: mysql:lts
+    image: mysql:lts@sha256:2649e23cc0ddb47550b1d4159662390e43a2326a190ae40365479ef94bded9c0
     restart: unless-stopped
     env_file:
       - ./env/database.mysql.env
@@ -16,7 +16,7 @@ services:
     networks:
       - php-censor
   queue:
-    image: "schickling/beanstalkd"
+    image: "schickling/beanstalkd@sha256:19a928e3563973219e44f6c29df2a71103c7db894692ae94b7d0760837877e73"
     restart: unless-stopped
     networks:
       - php-censor
